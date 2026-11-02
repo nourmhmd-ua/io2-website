@@ -58,7 +58,7 @@ def render(d, prefix="assets/"):
         {"@type": "ListItem", "position": n, "item": {
             "@type": "VideoObject", "name": f"{(en, ar)[i]} | io2", "description": f"{TAGS[tag][0]} by io2, Muscat",
             "thumbnailUrl": f"{base}assets/work/{slug}.webp", "contentUrl": f"{base}assets/work/{slug}.mp4",
-            "uploadDate": "2026-10-29", "publisher": {"@id": base + "#agency"}}}
+            "uploadDate": "2026-10-29T12:00:00+04:00", "publisher": {"@id": base + "#agency"}}}
         for n, (slug, en, ar, tag) in enumerate(WORK, 1)]}
     return f'''<section class="work" id="work" data-theme="light" aria-label="{d["label"]}">
   <div class="wrap work__head">
