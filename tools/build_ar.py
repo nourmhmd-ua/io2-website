@@ -82,6 +82,7 @@ R('<nav class="nav__links" aria-label="Primary">', '<nav class="nav__links" aria
 for en, ar in [("Services", "الخدمات"), ("Design", "التصميم"), ("System", "النظام"), ("Growth", "النمو"), ("AI Agents", "الوكلاء الأذكياء"), ("Process", "المنهجية"), ("Packages", "الباقات"), ("Markets", "الأسواق"), ("Contact", "تواصل")]:
     h = h.replace(f'</span>{en}</a>', f'</span>{ar}</a>')
     h = re.sub(rf'(<a href="#[a-z]+">){re.escape(en)}(</a>)', rf'\g<1>{ar}\g<2>', h)
+R('<a href="design/">Design</a>', '<a href="design/">التصميم</a>')
 R('<a class="lang-switch" href="ar/" hreflang="ar" lang="ar" aria-label="العربية">ع</a>',
   '<a class="lang-switch" href="../" hreflang="en" lang="en" aria-label="English">EN</a>')
 R('aria-label="Switch to light mode"', 'aria-label="التبديل إلى الوضع الفاتح"')

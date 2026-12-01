@@ -55,20 +55,43 @@ LOGOS = [
 EN = {"lang": 0, "eyebrow": "Design work", "h2a": "Brands we built.", "h2b": "Identity to campaign.",
       "lead": "Brand identities, logos and campaign concepts from our design team. Tap a project to see more of it.",
       "by": "Design", "open": "View project", "label": "Design projects", "logos": "Logos and marks",
-      "close": "Close gallery", "pnext": "Next image", "pprev": "Previous image"}
+      "close": "Close gallery", "pnext": "Next image", "pprev": "Previous image", "all": "See all design work"}
 AR = {"lang": 1, "eyebrow": "أعمال التصميم", "h2a": "علامات صمّمناها.", "h2b": "من الهوية إلى الحملة.",
       "lead": "هويات بصرية وشعارات وأفكار حملات من فريق التصميم لدينا. اضغط على أي مشروع لمشاهدة المزيد منه.",
       "by": "تصميم", "open": "عرض المشروع", "label": "مشاريع التصميم", "logos": "شعارات وعلامات",
-      "close": "إغلاق المعرض", "pnext": "الصورة التالية", "pprev": "الصورة السابقة"}
+      "close": "إغلاق المعرض", "pnext": "الصورة التالية", "pprev": "الصورة السابقة", "all": "شاهد كل أعمال التصميم"}
+
+# the /design/ and /ar/design/ pages (built by tools/build_services.py)
+PAGE = {
+    "en": {"title": "Brand Identity and Design Work | io2 Agency, Muscat",
+           "desc": "Brand identities, logos and campaign concepts designed by io2 in Muscat, Oman, for brands in fashion, beauty, jewellery, real estate, sport and more.",
+           "crumb": "Design", "eyebrow": "Design work", "h1": "Brand identity and design work.",
+           "intro": "Logos, visual identities and campaign concepts from our design team in Muscat. Tap any project to see more of it.",
+           "service": "Our branding service",
+           "cta_h2": "Need a brand identity?",
+           "cta_p": "We design logos, brand identities and campaign creative for businesses in Oman and the GCC, then put them to work in your marketing."},
+    "ar": {"title": "أعمال الهوية البصرية والتصميم | io2، مسقط",
+           "desc": "هويات بصرية وشعارات وأفكار حملات صمّمتها io2 في مسقط، عُمان، لعلامات في الأزياء والتجميل والمجوهرات والعقارات والرياضة وغيرها.",
+           "crumb": "التصميم", "eyebrow": "أعمال التصميم", "h1": "أعمال الهوية البصرية والتصميم.",
+           "intro": "شعارات وهويات بصرية وأفكار حملات من فريق التصميم لدينا في مسقط. اضغط على أي مشروع لمشاهدة المزيد منه.",
+           "service": "خدمة الهوية البصرية",
+           "cta_h2": "تحتاج إلى هوية لعلامتك؟",
+           "cta_p": "نصمّم الشعارات والهويات البصرية ومواد الحملات للشركات في عُمان والخليج، ثم نوظّفها في تسويقك."},
+}
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
-def render(d, prefix="assets/"):
+PREVIEW = 3  # projects shown on the home page; the rest are on /design/
+
+
+def render(d, prefix="assets/", page=False):
+    """Home page (page=False): heading, first PREVIEW projects and a link to the design page.
+    Design page (page=True, under its own hero): every project, no heading."""
     i = d["lang"]
     credit = f'{d["by"]}: {CREDIT[i]}'
     cards = []
-    for slug, en, ar, tag, imgs in DESIGN:
+    for slug, en, ar, tag, imgs in (DESIGN if page else DESIGN[:PREVIEW]):
         assert re.fullmatch(r'[a-z0-9-]+', slug)  # data-images is split on spaces
         title = escape((en, ar)[i])
         srcs = ' '.join(f'{prefix}design/{slug}/{k:02d}.webp' for k in range(1, len(imgs) + 1))
@@ -79,16 +102,19 @@ def render(d, prefix="assets/"):
         </button>
       </li>''')
     rows = logo_rows([(slug, escape(name)) for slug, name, _, _ in LOGOS], 'design/logos', prefix, count=1)
-    return f'''<section class="design" id="design" data-theme="dark" aria-label="{d["label"]}">
-  <div class="wrap">
+    head = '' if page else f'''
     <div class="design__head">
       <p class="eyebrow mono"><span class="idx">●</span> {d["eyebrow"]}</p>
       <h2 class="h2"><span class="split">{d["h2a"]}</span><br><span class="slash" aria-hidden="true"></span><span class="split">{d["h2b"]}</span></h2>
       <p class="lead">{d["lead"]}</p>
-    </div>
+    </div>'''
+    more = '' if page else f'''
+    <div class="design__more"><a class="btn btn--yellow btn--lg magnetic" href="design/"><span>{d["all"]}</span>{ARROW}</a></div>'''
+    return f'''<section class="design{' design--page' if page else ''}" id="design" data-theme="dark" aria-label="{d["label"]}">
+  <div class="wrap">{head}
     <ul class="design__grid">
 {chr(10).join(cards)}
-    </ul>
+    </ul>{more}
     <h3 class="design__sub mono">{d["logos"]}</h3>
   </div>
   <div class="clients__rows design__logos" aria-label="{d["logos"]}">

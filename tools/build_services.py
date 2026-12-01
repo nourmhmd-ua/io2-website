@@ -7,6 +7,7 @@ import html, json, os, re, shutil
 from urllib.parse import quote
 from services_data import ICONS, EN as SVC_EN, AR as SVC_AR, SLUGS
 from service_pages_data import ORDER, UI, PAGES
+import design_data
 
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://io2.agency'
@@ -341,6 +342,69 @@ def hub_page(lang):
     return head(lang, u['hub_title'], u['hub_desc'], url, alt, ver, schema, ga) + body + tail(foot), ver
 
 
+def creators(slug):
+    """schema.org creator(s) per design project, matching the credits shown in its gallery."""
+    if slug == 'shifters':
+        return [{"@type": "Person", "name": design_data.CREDIT[0]}, {"@type": "Organization", "name": "Brandskool"}]
+    names = design_data.GALLERY_CREDIT.get(slug, design_data.CREDIT)[0].split(' and ')
+    return [{"@type": "Person", "name": n} for n in names]
+
+
+def design_page(lang):
+    u, p = UI[lang], design_data.PAGE[lang]
+    other = 'en' if lang == 'ar' else 'ar'
+    url, alt = SITE + base(lang) + 'design/', SITE + base(other) + 'design/'
+    ga, nav, menu, foot, ver = chrome(lang, base(other) + 'design/')
+    trail = [(u['home'], base(lang)), (p['crumb'], base(lang) + 'design/')]
+    i = 1 if lang == 'ar' else 0
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": html.unescape(p['title']),
+         "description": p['desc'], "inLanguage": lang, "about": {"@id": SITE + "/#agency"},
+         "hasPart": [{"@type": "CreativeWork", "name": (en, ar)[i], "image": f"{SITE}/assets/design/{slug}/cover.webp",
+                      "creator": creators(slug), "publisher": {"@id": SITE + "/#agency"}}
+                     for slug, en, ar, _, _ in design_data.DESIGN]},
+        crumbs_schema(trail),
+    ]}
+    d = design_data.AR if lang == 'ar' else design_data.EN
+    section = design_data.render(d, '/assets/', page=True)
+    brand = path(lang, 'brand')
+    body = f'''{nav}
+
+{menu}
+
+<main id="main">
+<section class="sp-hero sp-hero--hub" id="top" data-theme="dark">
+  <div class="sp-hero__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    {crumbs_html(lang, trail)}
+    <p class="eyebrow mono"><span class="idx">io2</span> {p["eyebrow"]}</p>
+    <h1 class="sp-hero__title">{p["h1"]}</h1>
+    <p class="sp-hero__lead">{p["intro"]}</p>
+    <div class="sp-hero__ctas">
+      <a href="{base(lang)}#consultation" class="btn btn--yellow btn--lg magnetic" data-calendly data-src="design-hero"><span>{u["book"]}</span>{ARROW}</a>
+      <a href="{brand}" class="btn btn--ghost btn--lg"><span>{p["service"]}</span></a>
+    </div>
+  </div>
+</section>
+
+{section}
+
+<section class="sp-cta" data-theme="yellow">
+  <div class="wrap sp-cta__in">
+    <h2 class="h2">{p["cta_h2"]}</h2>
+    <p>{p["cta_p"]}</p>
+    <div class="sp-cta__btns">
+      <a href="{base(lang)}#consultation" class="btn btn--dark btn--lg" data-calendly data-src="design-cta"><span>{u["book"]}</span>{ARROW}</a>
+      <a href="{brand}" class="sp-cta__wa">{p["service"]}</a>
+    </div>
+  </div>
+</section>
+</main>
+
+'''
+    return head(lang, p['title'], p['desc'], url, alt, ver, schema, ga) + body + tail(foot), ver
+
+
 def write(rel, content, ver):
     os.makedirs(os.path.dirname(rel), exist_ok=True)
     open(rel, 'w', encoding='utf-8').write(content.replace('page.min.js?v=VER', f'page.min.js?v={ver}'))
@@ -352,6 +416,9 @@ for d in ('services', 'ar/services'):
 
 for lang in ('en', 'ar'):
     pre = 'ar/' if lang == 'ar' else ''
+    page, ver = design_page(lang)
+    write(f'{pre}design/index.html', page, ver)
+    assert '—' not in page, f'em dash in {lang}/design'
     page, ver = hub_page(lang)
     write(f'{pre}services/index.html', page, ver)
     for i, key in enumerate(ORDER, 1):
@@ -363,4 +430,4 @@ for lang in ('en', 'ar'):
             print(f'  warn {lang}/{key}: title {tl} chars, description {dl} chars')
         assert '—' not in page, f'em dash in {lang}/{key}'
 
-print(f'service pages: {2 * (len(ORDER) + 1)} written')
+print(f'service pages: {2 * (len(ORDER) + 1)} written, design pages: 2')

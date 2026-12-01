@@ -13,7 +13,7 @@
     ? { openMenu: "فتح القائمة", closeMenu: "إغلاق القائمة", toLight: "التبديل إلى الوضع الفاتح", toDark: "التبديل إلى الوضع الداكن" }
     : { openMenu: "Open menu", closeMenu: "Close menu", toLight: "Switch to light mode", toDark: "Switch to dark mode" };
   const trackEvent = (name, params = {}) => { try { if (typeof window.gtag === "function") window.gtag("event", name, Object.assign({ page_language: RTL ? "ar" : "en" }, params)); } catch (e) {} };
-  const page = location.pathname.replace(/^\/(ar\/)?services\/?/, "").replace(/\/$/, "") || "hub";
+  const page = location.pathname.replace(/^\/(ar\/)?(services\/?)?/, "").replace(/\/$/, "") || "hub";
 
   $$(".js-year").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
@@ -114,6 +114,40 @@
 
   /* WhatsApp clicks from a service page */
   $$('a[href^="https://wa.me/"]').forEach((a) => a.addEventListener("click", () => trackEvent("whatsapp_click", { service_page: page })));
+
+  /* design page: project cards open an image gallery (same markup and behaviour as initDesign in main.js) */
+  const gbox = $(".design .gbox");
+  if (gbox) {
+    const img = $(".gbox__img", gbox), title = $(".gbox__title", gbox), count = $(".gbox__count", gbox), by = $(".gbox__by", gbox);
+    let images = [];
+    let current = 0;
+    const show = (i) => {
+      current = (i + images.length) % images.length;
+      img.src = images[current];
+      count.textContent = `${current + 1} / ${images.length}`;
+      img.alt = `${title.textContent} ${count.textContent}`;
+      new Image().src = images[(current + 1) % images.length];
+    };
+    $$(".design__card").forEach((c) => c.addEventListener("click", () => {
+      images = c.dataset.images.split(" ");
+      if (typeof gbox.showModal !== "function") { window.open(images[0], "_blank", "noopener"); return; }
+      title.textContent = c.dataset.title;
+      by.textContent = c.dataset.credit;
+      gbox.showModal();
+      show(0);
+      trackEvent("design_view", { project_title: c.dataset.title });
+    }));
+    const close = () => { if (gbox.open) gbox.close(); };
+    gbox.addEventListener("close", () => img.removeAttribute("src"));
+    gbox.addEventListener("click", (e) => { if (e.target === gbox) close(); });
+    $(".vbox__close", gbox).addEventListener("click", close);
+    $(".vbox__step--prev", gbox).addEventListener("click", () => show(current - 1));
+    $(".vbox__step--next", gbox).addEventListener("click", () => show(current + 1));
+    gbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(current + (RTL ? -1 : 1));
+      if (e.key === "ArrowLeft") show(current + (RTL ? 1 : -1));
+    });
+  }
 
   /* scroll reveal */
   const items = $$(".sp-inc__item, .sp-step, .sp-who__list li, .faq__list details, .svc, .sp-cta__in");

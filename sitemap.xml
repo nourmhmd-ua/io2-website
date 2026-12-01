@@ -10,13 +10,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/"/>
     <image:image><image:loc>https://io2.agency/assets/design/cardoo-spotify/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/design/colanium/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/creative-multi-solutions/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/khebrio/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/logos-marks/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/madinet-eldahab/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/nancy-jewellery/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/design/shifters/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/smash-padel/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/doha-skyline-qatar-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/dubai-downtown-uae-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/kuwait-towers-kuwait-1440.webp</image:loc></image:image>
@@ -36,13 +30,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/"/>
     <image:image><image:loc>https://io2.agency/assets/design/cardoo-spotify/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/design/colanium/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/creative-multi-solutions/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/khebrio/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/logos-marks/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/madinet-eldahab/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/nancy-jewellery/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/design/shifters/cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://io2.agency/assets/design/smash-padel/cover.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/doha-skyline-qatar-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/dubai-downtown-uae-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/kuwait-towers-kuwait-1440.webp</image:loc></image:image>
@@ -50,6 +38,42 @@
     <image:image><image:loc>https://io2.agency/assets/img/muscat-muttrah-corniche-oman-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/omani-contact-centre-voice-ai-agents-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/riyadh-kingdom-centre-saudi-arabia-1440.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/design/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/design/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/design/"/>
+    <image:image><image:loc>https://io2.agency/assets/design/cardoo-spotify/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/colanium/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/creative-multi-solutions/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/khebrio/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/logos-marks/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/madinet-eldahab/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/nancy-jewellery/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/shifters/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/smash-padel/cover.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/design/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/design/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/design/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/design/"/>
+    <image:image><image:loc>https://io2.agency/assets/design/cardoo-spotify/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/colanium/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/creative-multi-solutions/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/khebrio/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/logos-marks/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/madinet-eldahab/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/nancy-jewellery/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/shifters/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/design/smash-padel/cover.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://io2.agency/services/</loc>

@@ -18,7 +18,7 @@ def url(loc, prio, page, en, ar):
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n{alt}{imgs}\n  </url>'
 
 # (path without language prefix, EN priority, AR priority)
-PAGES = [('', '1.0', '0.9'), ('services/', '0.8', '0.7')] + [(f'services/{SLUGS[k]}/', '0.8', '0.7') for k in ORDER]
+PAGES = [('', '1.0', '0.9'), ('design/', '0.8', '0.7'), ('services/', '0.8', '0.7')] + [(f'services/{SLUGS[k]}/', '0.8', '0.7') for k in ORDER]
 urls = []
 for p, pe, pa in PAGES:
     en, ar = B + p, B + 'ar/' + p

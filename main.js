@@ -362,7 +362,7 @@
     const links = $$(".nav__links a");
     let lastY = window.scrollY;
 
-    const linkTargets = links.map((a) => document.querySelector(a.getAttribute("href")));
+    const linkTargets = links.map((a) => { const h = a.getAttribute("href"); return h.startsWith("#") ? document.querySelector(h) : null; }); // page links (design/) have no section
     const onScroll = () => {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
