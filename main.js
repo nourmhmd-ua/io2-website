@@ -443,6 +443,7 @@
     initCalendly(setMenu);
 
     initWork(lenis);
+    initDesign(lenis);
 
     /* service rows accordion */
     const rows = $$(".row");
@@ -778,6 +779,44 @@
       if (e.key === "ArrowLeft") show(current + (RTL ? 1 : -1));
     });
     video.addEventListener("ended", () => show(current + 1));
+  }
+
+  /* ---------- Design: project cards open an image gallery in the shared lightbox ---------- */
+  function initDesign(lenis) {
+    const sec = $(".design");
+    if (!sec) return;
+    const box = $(".gbox", sec);
+    const img = $(".gbox__img", box);
+    const title = $(".gbox__title", box);
+    const count = $(".gbox__count", box);
+    let images = [];
+    let current = 0;
+    const show = (i) => {
+      current = (i + images.length) % images.length;
+      img.src = images[current];
+      count.textContent = `${current + 1} / ${images.length}`;
+      img.alt = `${title.textContent} ${count.textContent}`;
+      new Image().src = images[(current + 1) % images.length]; // warm the next image so stepping feels instant
+    };
+    $$(".design__card", sec).forEach((c) => c.addEventListener("click", () => {
+      images = c.dataset.images.split(" ");
+      if (typeof box.showModal !== "function") { window.open(images[0], "_blank", "noopener"); return; }
+      title.textContent = c.dataset.title;
+      box.showModal();
+      if (lenis) lenis.stop();
+      show(0);
+      trackEvent("design_view", { project_title: c.dataset.title });
+    }));
+    const close = () => { if (box.open) box.close(); };
+    box.addEventListener("close", () => { img.removeAttribute("src"); if (lenis) lenis.start(); });
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    $(".vbox__close", box).addEventListener("click", close);
+    $(".vbox__step--prev", box).addEventListener("click", () => show(current - 1));
+    $(".vbox__step--next", box).addEventListener("click", () => show(current + 1));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(current + (RTL ? -1 : 1));
+      if (e.key === "ArrowLeft") show(current + (RTL ? 1 : -1));
+    });
   }
 
   /* ---------- Text scramble ---------- */

@@ -1372,8 +1372,7 @@ body, .hero, .manifesto, .agents, .reach, .footer, .stat, .card, .demo, .console
 /* ==========================================================================
    v10 Clients: two rows of logos scrolling in opposite directions (pause on hover)
    ========================================================================== */
-.clients { background: var(--surface); color: var(--on-surface); padding: clamp(100px, 12vw, 170px) 0 clamp(90px, 11vw, 150px); overflow: hidden; }
-.clients__head { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.clients, .clients__head { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .clients__head .h2 { margin-top: 18px; }
 .clients__head .lead { margin-left: auto; margin-right: auto; }
 .clients__rows { display: grid; gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(56px, 7vw, 96px); direction: ltr;
@@ -1485,3 +1484,27 @@ html.intro-lock, html.menu-open, html:has(.vbox[open]) { overflow: hidden; }
   .results__case { padding: 22px 20px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .results__case { transition: none; } }
+
+/* ============ v14 Design work: project grid, image gallery (shares the .vbox lightbox), logo strip ============ */
+.design__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(44px, 6vw, 72px); }
+.design__card { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); color: #fff; text-align: start; isolation: isolate; border: 1.5px solid var(--ink-line); transition: transform .6s var(--ease), border-color .4s, box-shadow .6s var(--ease); }
+.design__card:hover, .design__card:focus-visible { transform: translateY(-6px); border-color: var(--yellow); box-shadow: 0 40px 70px -40px rgba(94,45,247,.65); }
+.design__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.design__card:hover .design__img { transform: scale(1.04); }
+.design__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,8,33,0) 40%, rgba(11,8,33,.88) 100%); }
+.design__meta { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; display: grid; gap: 4px; }
+.design__tag { font-size: 11.5px; color: var(--yellow); letter-spacing: .06em; text-transform: uppercase; }
+.design__title { font-size: 1.12rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.design__by { font-size: .82rem; color: rgba(255,255,255,.72); }
+.design__sub { margin-top: clamp(64px, 8vw, 104px); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-light); text-align: center; }
+.design__logos { margin-top: clamp(28px, 3.4vw, 44px); }
+.gbox__img { display: block; max-width: calc(100vw - 150px); max-height: 80dvh; width: auto; height: auto; border-radius: 14px; background: #000; }
+.gbox .vbox__title { text-align: center; line-height: 1.5; }
+.gbox__count { color: var(--yellow); font-size: .85rem; margin-inline-start: 6px; }
+.gbox__by { font-weight: 500; font-size: .85rem; color: rgba(255,255,255,.6); }
+@media (max-width: 1100px) { .design__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) {
+  .design__grid { grid-template-columns: 1fr; }
+  .gbox__img { max-width: calc(100vw - 24px); max-height: 66dvh; }
+}
+@media (prefers-reduced-motion: reduce) { .design__card, .design__img { transition: none; } }

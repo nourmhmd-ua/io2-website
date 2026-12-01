@@ -1,0 +1,101 @@
+"""Design section (EN + AR): brand identity and campaign design projects, a click-through image gallery,
+and a scrolling strip of logos in the same style as the clients section.
+Images are made by tools/design_images.py from ../io2 portfolio/design/<slug>/NN.jpg into assets/design/
+(<slug>/cover.webp, <slug>/NN.webp, logos/<slug>.webp). Run that script before tools/build.sh: the build reads the logo sizes."""
+import re
+from html import escape
+from clients_data import logo_rows
+
+TAGS = {
+    "identity": ("Brand identity", "هوية العلامة"),
+    "strategy": ("Brand strategy and identity", "استراتيجية العلامة وهويتها"),
+    "campaign": ("Campaign concept", "فكرة حملة"),
+    "logos": ("Logo design", "تصميم الشعارات"),
+}
+
+CREDIT = ("Mostafa Aboulnour", "مصطفى أبو النور")
+
+# slug, EN title, AR title, tag, source images (first one is the cover; all of them open in the gallery)
+DESIGN = [
+    ("colanium", "Colanium", "Colanium", "identity", [2, 4, 7, 8, 9, 11, 13]),
+    ("shifters", "Shifters Podcast", "بودكاست Shifters", "strategy", [1, 4, 8, 10, 12, 17, 18, 19]),
+    ("cardoo-spotify", "cardoo x Spotify", "cardoo x Spotify", "campaign", [11, 13, 15, 17, 18, 19, 1]),
+    ("khebrio", "Khebrio", "Khebrio", "identity", [6, 3, 2, 8, 10, 11, 14]),
+    ("madinet-eldahab", "Madinet Eldahab", "مدينة الذهب", "identity", [14, 2, 6, 9, 12, 15]),
+    ("nancy-jewellery", "Nancy Jewellery", "مجوهرات نانسي", "identity", [11, 2, 7, 9, 10, 12]),
+    ("creative-multi-solutions", "Creative Multi Solutions", "Creative Multi Solutions", "identity", [4, 1, 6, 8, 11, 14]),
+    ("smash-padel", "Smash Padel Club", "نادي Smash Padel", "identity", [3, 6, 7, 9, 10, 12]),
+    ("logos-marks", "Logos and marks, 2026", "شعارات وعلامات 2026", "logos", [9, 5, 3, 13, 17, 21, 23, 25, 27, 29, 7, 19, 15, 11]),
+]
+
+# logo strip: slug, name (alt text), source project, source image. Marks are keyed off their plain background.
+LOGOS = [
+    ("noir-essence", "Noir Essence", "logos-marks", 2),
+    ("educater", "educater", "logos-marks", 4),
+    ("twenty-two-cafe", "Twenty Two Cafe", "logos-marks", 6),
+    ("hogbit", "Hogbit", "logos-marks", 8),
+    ("colanium", "Colanium", "logos-marks", 10),
+    ("the-boyz", "The Boyz", "logos-marks", 12),
+    ("the-north", "The North", "logos-marks", 14),
+    ("svf-league", "SVF League", "logos-marks", 16),
+    ("next-red", "Next Red", "logos-marks", 18),
+    ("mama-toys", "Mama Toys", "logos-marks", 20),
+    ("rizz", "Rizz", "logos-marks", 22),
+    ("yusr", "yusr", "logos-marks", 24),
+    ("imovo", "imovo", "logos-marks", 26),
+    ("revai", "Revai", "logos-marks", 28),
+    ("madinet-eldahab", "Madinet Eldahab", "madinet-eldahab", 2),
+]
+
+EN = {"lang": 0, "eyebrow": "Design work", "h2a": "Brands we built.", "h2b": "Identity to campaign.",
+      "lead": "Brand identities, logos and campaign concepts from our design team. Tap a project to see more of it.",
+      "by": "Design", "open": "View project", "label": "Design projects", "logos": "Logos and marks",
+      "close": "Close gallery", "pnext": "Next image", "pprev": "Previous image"}
+AR = {"lang": 1, "eyebrow": "أعمال التصميم", "h2a": "علامات صمّمناها.", "h2b": "من الهوية إلى الحملة.",
+      "lead": "هويات بصرية وشعارات وأفكار حملات من فريق التصميم لدينا. اضغط على أي مشروع لمشاهدة المزيد منه.",
+      "by": "تصميم", "open": "عرض المشروع", "label": "مشاريع التصميم", "logos": "شعارات وعلامات",
+      "close": "إغلاق المعرض", "pnext": "الصورة التالية", "pprev": "الصورة السابقة"}
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
+def render(d, prefix="assets/"):
+    i = d["lang"]
+    credit = f'{d["by"]}: {CREDIT[i]}'
+    cards = []
+    for slug, en, ar, tag, imgs in DESIGN:
+        assert re.fullmatch(r'[a-z0-9-]+', slug)  # data-images is split on spaces
+        title = escape((en, ar)[i])
+        srcs = ' '.join(f'{prefix}design/{slug}/{k:02d}.webp' for k in range(1, len(imgs) + 1))
+        cards.append(f'''      <li class="design__item">
+        <button type="button" class="design__card" data-images="{srcs}" data-title="{title}" aria-label="{d["open"]}: {title}">
+          <img class="design__img" src="{prefix}design/{slug}/cover.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+          <span class="design__meta"><span class="mono design__tag">{TAGS[tag][i]} · {len(imgs)}</span><span class="design__title">{title}</span><span class="design__by">{credit}</span></span>
+        </button>
+      </li>''')
+    rows = logo_rows([(slug, escape(name)) for slug, name, _, _ in LOGOS], 'design/logos', prefix)
+    return f'''<section class="design" id="design" data-theme="dark" aria-label="{d["label"]}">
+  <div class="wrap">
+    <div class="design__head">
+      <p class="eyebrow mono"><span class="idx">●</span> {d["eyebrow"]}</p>
+      <h2 class="h2"><span class="split">{d["h2a"]}</span><br><span class="slash" aria-hidden="true"></span><span class="split">{d["h2b"]}</span></h2>
+      <p class="lead">{d["lead"]}</p>
+    </div>
+    <ul class="design__grid">
+{chr(10).join(cards)}
+    </ul>
+    <h3 class="design__sub mono">{d["logos"]}</h3>
+  </div>
+  <div class="clients__rows design__logos" aria-label="{d["logos"]}">
+{rows}
+  </div>
+  <dialog class="vbox gbox" aria-label="{d["label"]}">
+    <div class="vbox__frame">
+      <img class="gbox__img" alt="">
+      <p class="vbox__title"><span class="gbox__title"></span> <span class="gbox__count mono" dir="ltr"></span><br><span class="gbox__by">{credit}</span></p>
+    </div>
+    <button type="button" class="vbox__close" aria-label="{d["close"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="vbox__step vbox__step--prev" aria-label="{d["pprev"]}">{ARROW}</button>
+    <button type="button" class="vbox__step vbox__step--next" aria-label="{d["pnext"]}">{ARROW}</button>
+  </dialog>
+</section>'''

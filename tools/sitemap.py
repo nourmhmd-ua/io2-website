@@ -7,14 +7,14 @@ from service_pages_data import ORDER
 B = 'https://io2.agency/'
 
 def used(f):
-    return sorted(set(re.findall(r'assets/img/([\w-]+)-1440\.webp', open(f, encoding='utf-8').read())))
+    return sorted(set(re.findall(r'assets/(img/[\w-]+-1440|design/[\w-]+/cover)\.webp', open(f, encoding='utf-8').read())))
 
 today = datetime.date.today().isoformat()
 
 def url(loc, prio, page, en, ar):
     alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>'
                     for l, u in (('en', en), ('ar', ar), ('x-default', en)))
-    imgs = ''.join(f'\n    <image:image><image:loc>{B}assets/img/{n}-1440.webp</image:loc></image:image>' for n in used(page))
+    imgs = ''.join(f'\n    <image:image><image:loc>{B}assets/{n}.webp</image:loc></image:image>' for n in used(page))
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n{alt}{imgs}\n  </url>'
 
 # (path without language prefix, EN priority, AR priority)

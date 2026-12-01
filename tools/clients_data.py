@@ -48,29 +48,36 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 AREA = 8200  # visual size: every logo gets about the same area, so wide and square marks look balanced
 
 
-def size(slug):
-    w, h = Image.open(os.path.join(ROOT, 'assets', 'clients', slug + '.webp')).size
+def size(path):
+    w, h = Image.open(os.path.join(ROOT, path)).size
     r = w / h
     dh = min(76, (AREA / r) ** .5)
     dw = min(190, dh * r)
     return round(dw), round(dw / r)
 
 
-def render(d, prefix="assets/"):
-    half = (len(CLIENTS) + 1) // 2
+def logo_rows(logos, folder, prefix="assets/"):
+    """Two scrolling rows of logos; each track is repeated once (aria-hidden) for the seamless loop.
+    logos: [(slug, alt)], images at assets/<folder>/<slug>.webp. Also used by the design section's logo strip."""
+    half = (len(logos) + 1) // 2
     rows = []
-    for n, row in enumerate((CLIENTS[:half], CLIENTS[half:])):
+    for n, row in enumerate((logos[:half], logos[half:])):
         def items(hidden):
             out = []
             for slug, name in row:
-                w, h = size(slug)
+                w, h = size(f'assets/{folder}/{slug}.webp')
                 alt = '' if hidden else name
-                out.append(f'<li><img src="{prefix}clients/{slug}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
+                out.append(f'<li><img src="{prefix}{folder}/{slug}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
             return ''.join(out)
         rows.append(f'''    <div class="clients__row{' clients__row--rev' if n else ''}">
       <ul class="clients__track">{items(False)}</ul>
       <ul class="clients__track" aria-hidden="true">{items(True)}</ul>
     </div>''')
+    return chr(10).join(rows)
+
+
+def render(d, prefix="assets/"):
+    rows = logo_rows(CLIENTS, 'clients', prefix)
     return f'''<section class="clients" id="clients" data-theme="dark" aria-label="{d["label"]}">
   <div class="wrap clients__head">
     <p class="eyebrow mono"><span class="idx">●</span> {d["eyebrow"]}</p>
@@ -78,6 +85,6 @@ def render(d, prefix="assets/"):
     <p class="lead">{d["lead"]}</p>
   </div>
   <div class="clients__rows">
-{chr(10).join(rows)}
+{rows}
   </div>
 </section>'''

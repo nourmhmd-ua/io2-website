@@ -5,6 +5,7 @@ from services_data import AR as SVC_AR, render as render_services
 from consult_data import AR as CON_AR, render as render_consult
 from clients_data import AR as CLI_AR, render as render_clients
 from work_data import AR as WORK_AR, render as render_work
+from design_data import AR as DESIGN_AR, render as render_design
 from results_data import AR as RES_AR, render as render_results
 root = sys.argv[1]
 h = open(f'{root}/index.html', encoding='utf-8').read()
@@ -78,7 +79,7 @@ R('<a class="skip" href="#main">Skip to content</a>', '<a class="skip" href="#ma
 R('<span class="loader__label">Booting growth system</span>', '<span class="loader__label">تشغيل نظام النمو</span>')
 R('aria-label="io2 Agency home"', 'aria-label="io2، الصفحة الرئيسية"')
 R('<nav class="nav__links" aria-label="Primary">', '<nav class="nav__links" aria-label="القائمة الرئيسية">')
-for en, ar in [("Services", "الخدمات"), ("System", "النظام"), ("Growth", "النمو"), ("AI Agents", "الوكلاء الأذكياء"), ("Process", "المنهجية"), ("Packages", "الباقات"), ("Markets", "الأسواق"), ("Contact", "تواصل")]:
+for en, ar in [("Services", "الخدمات"), ("Design", "التصميم"), ("System", "النظام"), ("Growth", "النمو"), ("AI Agents", "الوكلاء الأذكياء"), ("Process", "المنهجية"), ("Packages", "الباقات"), ("Markets", "الأسواق"), ("Contact", "تواصل")]:
     h = h.replace(f'</span>{en}</a>', f'</span>{ar}</a>')
     h = re.sub(rf'(<a href="#[a-z]+">){re.escape(en)}(</a>)', rf'\g<1>{ar}\g<2>', h)
 R('<a class="lang-switch" href="ar/" hreflang="ar" lang="ar" aria-label="العربية">ع</a>',
@@ -151,6 +152,7 @@ R('<li>Revenue KPIs</li><li>Live dashboards</li><li>Monthly reviews</li>', '<li>
 # ---------- free consultation ----------
 h = re.sub(r'<section class="clients".*?</section>', lambda m: render_clients(CLI_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="work".*?</section>', lambda m: render_work(WORK_AR, '../assets/'), h, count=1, flags=re.S)
+h = re.sub(r'<section class="design".*?</section>', lambda m: render_design(DESIGN_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="results".*?</section>', lambda m: render_results(RES_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="consult".*?</section>', lambda m: render_consult(CON_AR).replace('="assets/', '="../assets/'), h, count=1, flags=re.S)
 
