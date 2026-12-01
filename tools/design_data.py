@@ -73,7 +73,7 @@ def render(d, prefix="assets/"):
           <span class="design__meta"><span class="mono design__tag">{TAGS[tag][i]} · {len(imgs)}</span><span class="design__title">{title}</span><span class="design__by">{credit}</span></span>
         </button>
       </li>''')
-    rows = logo_rows([(slug, escape(name)) for slug, name, _, _ in LOGOS], 'design/logos', prefix)
+    rows = logo_rows([(slug, escape(name)) for slug, name, _, _ in LOGOS], 'design/logos', prefix, count=1)
     return f'''<section class="design" id="design" data-theme="dark" aria-label="{d["label"]}">
   <div class="wrap">
     <div class="design__head">

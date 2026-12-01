@@ -56,12 +56,13 @@ def size(path):
     return round(dw), round(dw / r)
 
 
-def logo_rows(logos, folder, prefix="assets/"):
-    """Two scrolling rows of logos; each track is repeated once (aria-hidden) for the seamless loop.
-    logos: [(slug, alt)], images at assets/<folder>/<slug>.webp. Also used by the design section's logo strip."""
-    half = (len(logos) + 1) // 2
+def logo_rows(logos, folder, prefix="assets/", count=2):
+    """Scrolling rows of logos; each track is repeated once (aria-hidden) for the seamless loop, so a
+    track must be wider than the screen. logos: [(slug, alt)], images at assets/<folder>/<slug>.webp.
+    Also used by the design section's logo strip."""
+    per = -(-len(logos) // count)
     rows = []
-    for n, row in enumerate((logos[:half], logos[half:])):
+    for n, row in enumerate(logos[k:k + per] for k in range(0, len(logos), per)):
         def items(hidden):
             out = []
             for slug, name in row:

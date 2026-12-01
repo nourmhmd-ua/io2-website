@@ -1,19 +1,20 @@
 """Results section (EN + AR): combined campaign numbers with no client names.
-Source: results-lifetime.csv (Meta, Google Ads, TikTok, Snapchat, GA4; lifetime to Oct 2026; Meta capped at 37 months).
+Source: Meta lifetime per account (Meta Ads MCP, 11 accounts, Dec 2026; RWC 2024 spend from Pipeboard account list, impressions etc. not included),
+Google Ads / TikTok / Snapchat and GA4 from results-lifetime.csv (Oct 2026). Video plays = Meta video plays + TikTok plays + YouTube and Snapchat views.
 Every figure is rounded down. Reach is summed per account, so one person reached by two clients counts twice.
 Highlights name the sector only, never the client, the account or the country."""
 
-AS_OF = {"en": "October 2026", "ar": "أكتوبر 2026"}
+AS_OF = {"en": "December 2026", "ar": "ديسمبر 2026"}
 
 # (prefix, number, decimals, suffix, EN label, AR label)
 STATS = [
-    ("$", 323, 0, "K+", "Ad spend managed across Meta, Google, TikTok and Snapchat", "ميزانية إعلانات أدرناها على Meta وGoogle وTikTok وSnapchat"),
-    ("", 424, 0, "M+", "Ad impressions", "ظهور إعلاني"),
-    ("", 88, 0, "M+", "Video views", "مشاهدة فيديو"),
-    ("", 7.1, 1, "M+", "Clicks and swipes to websites, stores and chats", "نقرة وسحبة إلى المواقع والمتاجر والمحادثات"),
-    ("", 28, 0, "M+", "Post engagements on Meta", "تفاعل مع المنشورات على Meta"),
-    ("", 15, 0, "M+", "People reached on Meta, combined across accounts", "شخص وصلنا إليهم على Meta عبر الحسابات مجتمعة"),
-    ("", 40, 0, "K+", "WhatsApp and Messenger conversations started", "محادثة بدأت على واتساب وماسنجر"),
+    ("$", 401, 0, "K+", "Ad spend managed across Meta, Google, TikTok and Snapchat", "ميزانية إعلانات أدرناها على Meta وGoogle وTikTok وSnapchat"),
+    ("", 452, 0, "M+", "Ad impressions", "ظهور إعلاني"),
+    ("", 204, 0, "M+", "Video plays", "تشغيل فيديو"),
+    ("", 7.5, 1, "M+", "Clicks and swipes to websites, stores and chats", "نقرة وسحبة إلى المواقع والمتاجر والمحادثات"),
+    ("", 32, 0, "M+", "Post engagements on Meta", "تفاعل مع المنشورات على Meta"),
+    ("", 18, 0, "M+", "People reached on Meta, combined across accounts", "شخص وصلنا إليهم على Meta عبر الحسابات مجتمعة"),
+    ("", 87, 0, "K+", "WhatsApp and Messenger conversations started", "محادثة بدأت على واتساب وماسنجر"),
     ("", 4, 0, "M+", "Users across a marketplace website and app we market", "مستخدم لمنصة سوق إلكتروني (موقع وتطبيق) نسوّق لها"),
 ]
 

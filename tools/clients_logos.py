@@ -31,7 +31,7 @@ LOGOS = [
     ("kely", "logo (1).png", "alpha", None),
     ("spine-line", "logo-spine-line.png", "alpha", None),
     ("plamore", "logo.png", "alpha", None),
-    ("talabat", "talabat-oman-430x430.webp", "key", None),
+    ("talabat", "talabat-oman-430x430.webp", "key-hard", (60, 175, 356, 250)),  # wordmark only: the flag badge and its shadow key badly
     ("pepsico", "pepsico.webp", "alpha", None),
     ("splash", "splash.jpg", "key", None),
     ("careem", "careem.webp", "alpha", None),
@@ -59,7 +59,7 @@ def mask(im, mode):
         return a0 * smooth(sat * mx / 255, .14, .32)
     border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
     bg = np.median(border, axis=0)
-    lo, hi = (10, 45) if mode == 'key-soft' else (22, 95)  # soft: light gradients inside the mark
+    lo, hi = {'key-soft': (10, 45), 'key-hard': (110, 200)}.get(mode, (22, 95))  # soft: light gradients inside the mark; hard: drop shadows near the mark
     return smooth(np.linalg.norm(rgb - bg, axis=2), lo, hi)
 
 os.makedirs(OUT, exist_ok=True)
