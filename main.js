@@ -789,6 +789,7 @@
     const img = $(".gbox__img", box);
     const title = $(".gbox__title", box);
     const count = $(".gbox__count", box);
+    const by = $(".gbox__by", box);
     let images = [];
     let current = 0;
     const show = (i) => {
@@ -802,6 +803,7 @@
       images = c.dataset.images.split(" ");
       if (typeof box.showModal !== "function") { window.open(images[0], "_blank", "noopener"); return; }
       title.textContent = c.dataset.title;
+      by.textContent = c.dataset.credit;
       box.showModal();
       if (lenis) lenis.stop();
       show(0);

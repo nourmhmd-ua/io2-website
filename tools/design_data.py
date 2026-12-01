@@ -14,6 +14,11 @@ TAGS = {
 }
 
 CREDIT = ("Mostafa Aboulnour", "مصطفى أبو النور")
+# full credit shown inside a project's gallery when more people worked on it (the card keeps CREDIT)
+GALLERY_CREDIT = {
+    "shifters": ("Mostafa Aboulnour with Brandskool", "مصطفى أبو النور مع Brandskool"),
+    "logos-marks": ("Sadik Mohamed and Mostafa Aboulnour", "صادق محمد ومصطفى أبو النور"),
+}
 
 # slug, EN title, AR title, tag, source images (first one is the cover; all of them open in the gallery)
 DESIGN = [
@@ -68,7 +73,7 @@ def render(d, prefix="assets/"):
         title = escape((en, ar)[i])
         srcs = ' '.join(f'{prefix}design/{slug}/{k:02d}.webp' for k in range(1, len(imgs) + 1))
         cards.append(f'''      <li class="design__item">
-        <button type="button" class="design__card" data-images="{srcs}" data-title="{title}" aria-label="{d["open"]}: {title}">
+        <button type="button" class="design__card" data-images="{srcs}" data-title="{title}" data-credit="{d["by"]}: {escape(GALLERY_CREDIT.get(slug, CREDIT)[i])}" aria-label="{d["open"]}: {title}">
           <img class="design__img" src="{prefix}design/{slug}/cover.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
           <span class="design__meta"><span class="mono design__tag">{TAGS[tag][i]} · {len(imgs)}</span><span class="design__title">{title}</span><span class="design__by">{credit}</span></span>
         </button>
