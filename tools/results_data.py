@@ -1,6 +1,7 @@
 """Results section (EN + AR): combined campaign numbers with no client names.
 Source: Meta lifetime per account (Meta Ads MCP, 11 accounts, Dec 2026; RWC 2024 full lifetime from Ads Manager via Cowork, results-lifetime-dec.csv),
-Google Ads / TikTok / Snapchat and GA4 from results-lifetime.csv (Oct 2026). Video plays = Meta video plays + TikTok plays + YouTube and Snapchat views.
+Google Ads / TikTok / Snapchat from results-lifetime.csv (to Oct 2026) plus November 2026 from Pipeboard
+(TikTok Royal World Automobile_adv November not included: not in Pipeboard access). GA4 from results-lifetime.csv. Video plays = Meta video plays + TikTok plays + YouTube and Snapchat views.
 Every figure is rounded down. Reach is summed per account, so one person reached by two clients counts twice.
 Highlights name the sector only, never the client, the account or the country."""
 
@@ -8,10 +9,10 @@ AS_OF = {"en": "December 2026", "ar": "ديسمبر 2026"}
 
 # (prefix, number, decimals, suffix, EN label, AR label)
 STATS = [
-    ("$", 418, 0, "K+", "Ad spend managed across Meta, Google, TikTok and Snapchat", "ميزانية إعلانات أدرناها على Meta وGoogle وTikTok وSnapchat"),
-    ("", 472, 0, "M+", "Ad impressions", "ظهور إعلاني"),
-    ("", 209, 0, "M+", "Video plays", "تشغيل فيديو"),
-    ("", 7.7, 1, "M+", "Clicks and swipes to websites, stores and chats", "نقرة وسحبة إلى المواقع والمتاجر والمحادثات"),
+    ("$", 427, 0, "K+", "Ad spend managed across Meta, Google, TikTok and Snapchat", "ميزانية إعلانات أدرناها على Meta وGoogle وTikTok وSnapchat"),
+    ("", 486, 0, "M+", "Ad impressions", "ظهور إعلاني"),
+    ("", 215, 0, "M+", "Video plays", "تشغيل فيديو"),
+    ("", 8.1, 1, "M+", "Clicks and swipes to websites, stores and chats", "نقرة وسحبة إلى المواقع والمتاجر والمحادثات"),
     ("", 34, 0, "M+", "Post engagements on Meta", "تفاعل مع المنشورات على Meta"),
     ("", 20, 0, "M+", "People reached on Meta, combined across accounts", "شخص وصلنا إليهم على Meta عبر الحسابات مجتمعة"),
     ("", 105, 0, "K+", "WhatsApp and Messenger conversations started", "محادثة بدأت على واتساب وماسنجر"),
