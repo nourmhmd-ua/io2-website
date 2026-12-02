@@ -1,5 +1,5 @@
 """Clients section (EN + AR): two rows of scrolling client logos.
-Logos are made by tools/clients_logos.py (white marks with transparent background in assets/clients/)."""
+Logos are made by tools/clients_logos.py (original colours on a transparent background in assets/clients/, plus a -lt file for light mode)."""
 import hashlib, os
 from PIL import Image
 
@@ -72,7 +72,12 @@ def logo_rows(logos, folder, prefix="assets/", count=2):
                 w, h = size(f'assets/{folder}/{slug}.webp')
                 alt = '' if hidden else name
                 v = hashlib.md5(open(os.path.join(ROOT, f'assets/{folder}/{slug}.webp'), 'rb').read()).hexdigest()[:8]  # cache-bust: logos are cached for a month
-                out.append(f'<li><img src="{prefix}{folder}/{slug}.webp?v={v}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
+                img = f'<img src="{prefix}{folder}/{slug}.webp?v={v}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                lt = os.path.join(ROOT, f'assets/{folder}/{slug}-lt.webp')
+                if os.path.exists(lt):  # colour logo: a second file tuned for light mode (CSS shows one of the two)
+                    vl = hashlib.md5(open(lt, 'rb').read()).hexdigest()[:8]
+                    img = img.replace('<img ', '<img class="logo-dk" ') + f'<img class="logo-lt" src="{prefix}{folder}/{slug}-lt.webp?v={vl}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                out.append(f'<li>{img}</li>')
             return ''.join(out)
         rows.append(f'''    <div class="clients__row{' clients__row--rev' if n else ''}">
       <ul class="clients__track">{items(False)}</ul>

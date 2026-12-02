@@ -1384,7 +1384,10 @@ body, .hero, .manifesto, .agents, .reach, .footer, .stat, .card, .demo, .console
 .clients__track img { height: auto; opacity: .72; transition: opacity .4s, transform .5s var(--ease); }
 .clients__track li:hover img { opacity: 1; transform: scale(1.06); }
 @keyframes clients-scroll { to { transform: translateX(-50%); } }
-[data-mode="light"] .clients__track img { filter: invert(1); opacity: .78; }
+[data-mode="light"] .clients__track img:not(.logo-dk):not(.logo-lt) { filter: invert(1); opacity: .78; }
+.clients__track .logo-dk, .clients__track .logo-lt { opacity: .92; } /* colour logos: original brand colours */
+.clients__track .logo-lt, [data-mode="light"] .clients__track .logo-dk { display: none; }
+[data-mode="light"] .clients__track .logo-lt { display: block; }
 @media (max-width: 699px) {
   .clients__track img { zoom: .78; }
   .clients__track li { padding: 0 22px; margin-right: 10px; }

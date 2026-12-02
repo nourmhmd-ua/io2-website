@@ -1,4 +1,4 @@
-"""Turn the client logos in ../io2 portfolio/logos into clean, transparent, single-colour (white) WebP marks.
+"""Turn the client logos in ../io2 portfolio/logos into clean, transparent WebP marks: single-colour white by default, or original colours with LOGO_COLOUR_OUT=assets/clients (what the site uses).
 Background is removed by colour keying (or gold keying / existing alpha), then the mark is upscaled with
 smoothed edges so small source files stay sharp on retina screens. Output: assets/clients/<slug>.webp
 Usage: python3 tools/clients_logos.py   (needs Pillow + numpy)"""
@@ -63,6 +63,70 @@ def mask(im, mode):
     bg = np.median(border, axis=0)
     lo, hi = {'key-soft': (10, 45), 'key-hard': (110, 200)}.get(mode, (22, 95))  # soft: light gradients inside the mark; hard: drop shadows near the mark
     return smooth(np.linalg.norm(rgb - bg, axis=2), lo, hi)
+
+def colour(im, a, mode):
+    """Original colours under the mask: remove the background colour mixed into edge pixels (un-blend)."""
+    rgba = np.asarray(im.convert('RGBA')).astype(np.float32)
+    rgb = rgba[..., :3]
+    if mode.startswith('alpha'):
+        return rgb
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    bg = np.median(border, axis=0)
+    k = np.maximum(a, .08)[..., None]
+    return np.clip((rgb - (1 - k) * bg) / k, 0, 255)
+
+
+def adapt(rgb, on_dark):
+    """Neutral (black/grey/white) parts flip so they stay readable on the site background; brand colours stay."""
+    mx, mn = rgb.max(2), rgb.min(2)
+    sat = (mx - mn) / np.maximum(mx, 1)
+    lum = (rgb @ np.array([.2126, .7152, .0722])) / 255
+    neutral = smooth(.28 - sat, 0, .12)  # 1 = grey, 0 = coloured
+    flip = neutral * (smooth(.5 - lum, 0, .15) if on_dark else smooth(lum - .62, 0, .15))
+    return rgb * (1 - flip[..., None]) + (255 - rgb) * flip[..., None]
+
+
+def save(rgb, a, path):
+    w, h = a.size
+    s = min(BOX[0] / w, BOX[1] / h)
+    size = (max(1, round(w * s)), max(1, round(h * s)))
+    im = Image.fromarray(np.dstack([rgb, np.asarray(a, np.float32)]).astype(np.uint8))
+    im = im.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')  # premultiplied: no dark fringes
+    al = im.getchannel('A')
+    if s > 1.3:
+        al = al.filter(ImageFilter.GaussianBlur(min(2.5, s * .3))).point(lambda v: int(max(0, min(255, (v - 128) * 1.9 + 128))))
+    im.putalpha(al)
+    im.save(path, 'WEBP', lossless=True, quality=100, method=6)
+    return s
+
+
+# contrast boost for logos whose own colours are faint on one of the backgrounds: slug -> (on dark, on light)
+BOOST = {"doctor-station": (.55, 0), "icem": (.5, 0), "gpo": (.5, 0), "booking": (.45, 0), "wadi-degla": (0, .45), "seapearls": (0, .4)}
+
+
+def boost(rgb, k, on_dark):
+    """Dark parts get lighter on the dark site / light parts get darker in light mode; hue is kept."""
+    if not k: return rgb
+    lum = ((rgb @ np.array([.2126, .7152, .0722])) / 255)[..., None]
+    return rgb + (255 - rgb) * k * (1 - lum) if on_dark else rgb * (1 - k * lum)
+
+
+COLOUR = os.environ.get('LOGO_COLOUR_OUT')  # set to a folder to write the colour versions (<slug>.webp for dark, <slug>-lt.webp for light mode)
+if COLOUR:
+    os.makedirs(COLOUR, exist_ok=True)
+    for slug, f, mode, crop in LOGOS:
+        im = Image.open(os.path.join(SRC, f))
+        if crop: im = im.crop(crop)
+        m = mask(im, mode)
+        if mode == 'key-soft': m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)), np.float32) / 255
+        rgb = colour(im, m, mode)
+        a = Image.fromarray((m * 255).astype(np.uint8))
+        bb = a.point(lambda v: 255 if v > 24 else 0).getbbox()
+        a = a.crop(bb); x0, y0, x1, y1 = bb
+        for suffix, dark in (('', True), ('-lt', False)):
+            save(boost(adapt(rgb[y0:y1, x0:x1], dark), BOOST.get(slug, (0, 0))[0 if dark else 1], dark), a, os.path.join(COLOUR, slug + suffix + '.webp'))
+        print('colour', slug)
+    raise SystemExit
 
 os.makedirs(OUT, exist_ok=True)
 for slug, f, mode, crop in LOGOS:
