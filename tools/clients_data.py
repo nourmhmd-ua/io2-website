@@ -45,6 +45,7 @@ AR = {"eyebrow": "عملاؤنا", "h2a": "علامات تنمو", "h2b": "مع 
       "label": "شعارات العملاء"}
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
+MIN_TRACK = 2800  # px: a track must be wider than any screen, or the loop shows an empty gap
 AREA = 8200  # visual size: every logo gets about the same area, so wide and square marks look balanced
 
 
@@ -58,11 +59,13 @@ def size(path):
 
 def logo_rows(logos, folder, prefix="assets/", count=2):
     """Scrolling rows of logos; each track is repeated once (aria-hidden) for the seamless loop, so a
-    track must be wider than the screen. logos: [(slug, alt)], images at assets/<folder>/<slug>.webp.
+    track must be wider than the screen (short rows are repeated up to MIN_TRACK). logos: [(slug, alt)], images at assets/<folder>/<slug>.webp.
     Also used by the design section's logo strip."""
     per = -(-len(logos) // count)
     rows = []
     for n, row in enumerate(logos[k:k + per] for k in range(0, len(logos), per)):
+        est = sum(size(f'assets/{folder}/{slug}.webp')[0] + 120 for slug, _ in row)  # logo + padding + gap, desktop
+        row = row * -(-MIN_TRACK // est)  # repeat short rows so a track always covers the widest screen (no gap in the loop)
         def items(hidden):
             out = []
             for slug, name in row:
