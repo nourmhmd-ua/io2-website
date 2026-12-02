@@ -1,12 +1,15 @@
 """Make the Design section images from ../io2 portfolio/design/<slug>/NN.jpg:
   assets/design/<slug>/cover.webp  900x506 centre crop (16:9) of the first listed image
   assets/design/<slug>/NN.webp     gallery images, max 1400px wide, numbered in display order
-  assets/design/logos/<slug>.webp  white mark on transparent background (same treatment as the clients strip)
+  assets/design/logos/<slug>.webp  original colours on transparent background, plus <slug>-lt.webp for light mode
+                                   (same treatment as the clients strip, helpers from clients_logos.py)
 Usage: python3 tools/design_images.py   (needs Pillow + numpy)"""
 import os, sys, numpy as np
 from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(__file__))
 from design_data import DESIGN, LOGOS
+from clients_logos import mask, colour, adapt, save, boost
+BOOST = {"colanium": .6, "svf-league": .6}  # dark green marks: lighten on the dark site
 
 SRC = os.path.join(os.path.dirname(__file__), '..', '..', 'io2 portfolio', 'design')
 OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'design')
@@ -33,13 +36,12 @@ for slug, _, _, _, imgs in DESIGN:
 os.makedirs(os.path.join(OUT, 'logos'), exist_ok=True)
 for slug, _, project, n in LOGOS:
     im = src(project, n)
-    rgb = np.asarray(im.crop((im.width // 16, im.height // 16, im.width * 15 // 16, im.height * 15 // 16))).astype(np.float32)  # skip slide edges
-    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
-    a = Image.fromarray((smooth(np.linalg.norm(rgb - np.median(border, axis=0), axis=2), 22, 95) * 255).astype(np.uint8))
-    a = a.crop(a.point(lambda v: 255 if v > 24 else 0).getbbox())
-    s = min(BOX[0] / a.width, BOX[1] / a.height, 1)
-    a = a.resize((max(1, round(a.width * s)), max(1, round(a.height * s))), Image.LANCZOS)
-    out = Image.new('RGBA', a.size, (255, 255, 255, 0))
-    out.putalpha(a)
-    out.save(os.path.join(OUT, 'logos', slug + '.webp'), quality=90, method=6)
+    im = im.crop((im.width // 16, im.height // 16, im.width * 15 // 16, im.height * 15 // 16))  # skip slide edges
+    m = mask(im, 'key')
+    rgb = colour(im, m, 'key')
+    a = Image.fromarray((m * 255).astype(np.uint8))
+    x0, y0, x1, y1 = a.point(lambda v: 255 if v > 24 else 0).getbbox()
+    a = a.crop((x0, y0, x1, y1))
+    for suffix, dark in (('', True), ('-lt', False)):
+        save(boost(adapt(rgb[y0:y1, x0:x1], dark), BOOST.get(slug, 0) if dark else 0, dark), a, os.path.join(OUT, 'logos', slug + suffix + '.webp'))
 print('design images done')

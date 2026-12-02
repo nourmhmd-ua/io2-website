@@ -111,39 +111,40 @@ def boost(rgb, k, on_dark):
     return rgb + (255 - rgb) * k * (1 - lum) if on_dark else rgb * (1 - k * lum)
 
 
-COLOUR = os.environ.get('LOGO_COLOUR_OUT')  # set to a folder to write the colour versions (<slug>.webp for dark, <slug>-lt.webp for light mode)
-if COLOUR:
-    os.makedirs(COLOUR, exist_ok=True)
+if __name__ == '__main__':  # helpers above are also used by tools/design_images.py
+    COLOUR = os.environ.get('LOGO_COLOUR_OUT')  # set to a folder to write the colour versions (<slug>.webp for dark, <slug>-lt.webp for light mode)
+    if COLOUR:
+        os.makedirs(COLOUR, exist_ok=True)
+        for slug, f, mode, crop in LOGOS:
+            im = Image.open(os.path.join(SRC, f))
+            if crop: im = im.crop(crop)
+            m = mask(im, mode)
+            if mode == 'key-soft': m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)), np.float32) / 255
+            rgb = colour(im, m, mode)
+            a = Image.fromarray((m * 255).astype(np.uint8))
+            bb = a.point(lambda v: 255 if v > 24 else 0).getbbox()
+            a = a.crop(bb); x0, y0, x1, y1 = bb
+            for suffix, dark in (('', True), ('-lt', False)):
+                save(boost(adapt(rgb[y0:y1, x0:x1], dark), BOOST.get(slug, (0, 0))[0 if dark else 1], dark), a, os.path.join(COLOUR, slug + suffix + '.webp'))
+            print('colour', slug)
+        raise SystemExit
+
+    os.makedirs(OUT, exist_ok=True)
     for slug, f, mode, crop in LOGOS:
         im = Image.open(os.path.join(SRC, f))
         if crop: im = im.crop(crop)
-        m = mask(im, mode)
-        if mode == 'key-soft': m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)), np.float32) / 255
-        rgb = colour(im, m, mode)
-        a = Image.fromarray((m * 255).astype(np.uint8))
+        a = Image.fromarray((mask(im, mode) * 255).astype(np.uint8))
+        if mode == 'key-soft': a = a.filter(ImageFilter.MedianFilter(3))  # JPEG speckle
         bb = a.point(lambda v: 255 if v > 24 else 0).getbbox()
-        a = a.crop(bb); x0, y0, x1, y1 = bb
-        for suffix, dark in (('', True), ('-lt', False)):
-            save(boost(adapt(rgb[y0:y1, x0:x1], dark), BOOST.get(slug, (0, 0))[0 if dark else 1], dark), a, os.path.join(COLOUR, slug + suffix + '.webp'))
-        print('colour', slug)
-    raise SystemExit
-
-os.makedirs(OUT, exist_ok=True)
-for slug, f, mode, crop in LOGOS:
-    im = Image.open(os.path.join(SRC, f))
-    if crop: im = im.crop(crop)
-    a = Image.fromarray((mask(im, mode) * 255).astype(np.uint8))
-    if mode == 'key-soft': a = a.filter(ImageFilter.MedianFilter(3))  # JPEG speckle
-    bb = a.point(lambda v: 255 if v > 24 else 0).getbbox()
-    a = a.crop(bb)
-    w, h = a.size
-    s = min(BOX[0] / w, BOX[1] / h)
-    a = a.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
-    if s > 1.3:  # upscaled: soften the stair-steps, then re-sharpen the edge
-        a = a.filter(ImageFilter.GaussianBlur(min(2.5, s * .3)))
-        a = a.point(lambda v: int(max(0, min(255, (v - 128) * 1.9 + 128))))
-    out = Image.new('RGBA', a.size, (255, 255, 255, 0))
-    out.putalpha(a)
-    out = Image.composite(Image.new('RGBA', a.size, (255, 255, 255, 255)), out, a)
-    out.save(os.path.join(OUT, slug + '.webp'), 'WEBP', lossless=True, quality=100, method=6)
-    print(f'{slug:22s} {mode:12s} src {w}x{h} -> {a.size[0]}x{a.size[1]} (x{s:.1f})')
+        a = a.crop(bb)
+        w, h = a.size
+        s = min(BOX[0] / w, BOX[1] / h)
+        a = a.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
+        if s > 1.3:  # upscaled: soften the stair-steps, then re-sharpen the edge
+            a = a.filter(ImageFilter.GaussianBlur(min(2.5, s * .3)))
+            a = a.point(lambda v: int(max(0, min(255, (v - 128) * 1.9 + 128))))
+        out = Image.new('RGBA', a.size, (255, 255, 255, 0))
+        out.putalpha(a)
+        out = Image.composite(Image.new('RGBA', a.size, (255, 255, 255, 255)), out, a)
+        out.save(os.path.join(OUT, slug + '.webp'), 'WEBP', lossless=True, quality=100, method=6)
+        print(f'{slug:22s} {mode:12s} src {w}x{h} -> {a.size[0]}x{a.size[1]} (x{s:.1f})')
