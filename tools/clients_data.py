@@ -1,6 +1,6 @@
 """Clients section (EN + AR): two rows of scrolling client logos.
 Logos are made by tools/clients_logos.py (white marks with transparent background in assets/clients/)."""
-import os
+import hashlib, os
 from PIL import Image
 
 # slug, name (alt text). Order = display order; split into two rows.
@@ -71,7 +71,8 @@ def logo_rows(logos, folder, prefix="assets/", count=2):
             for slug, name in row:
                 w, h = size(f'assets/{folder}/{slug}.webp')
                 alt = '' if hidden else name
-                out.append(f'<li><img src="{prefix}{folder}/{slug}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
+                v = hashlib.md5(open(os.path.join(ROOT, f'assets/{folder}/{slug}.webp'), 'rb').read()).hexdigest()[:8]  # cache-bust: logos are cached for a month
+                out.append(f'<li><img src="{prefix}{folder}/{slug}.webp?v={v}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></li>')
             return ''.join(out)
         rows.append(f'''    <div class="clients__row{' clients__row--rev' if n else ''}">
       <ul class="clients__track">{items(False)}</ul>
