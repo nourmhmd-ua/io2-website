@@ -1,6 +1,7 @@
 """Make the Design section images from ../io2 portfolio/design/<slug>/NN.jpg:
   assets/design/<slug>/cover.webp  900x506 centre crop (16:9) of the first listed image
   assets/design/<slug>/NN.webp     gallery images, max 1400px wide, numbered in display order
+  assets/team/mostafa-aboulnour.webp  art director portrait, 4:5 crop of ../io2 portfolio/team/mostafa-aboulnour.jpg
   assets/design/logos/<slug>.webp  original colours on transparent background, plus <slug>-lt.webp for light mode
                                    (same treatment as the clients strip, helpers from clients_logos.py)
 Usage: python3 tools/design_images.py   (needs Pillow + numpy)"""
@@ -44,4 +45,8 @@ for slug, _, project, n in LOGOS:
     a = a.crop((x0, y0, x1, y1))
     for suffix, dark in (('', True), ('-lt', False)):
         save(boost(adapt(rgb[y0:y1, x0:x1], dark), BOOST.get(slug, 0) if dark else 0, dark), a, os.path.join(OUT, 'logos', slug + suffix + '.webp'))
+im = Image.open(os.path.join(SRC, '..', 'team', 'mostafa-aboulnour.jpg')).convert('RGB')
+im = im.crop((0, 190, 720, 1090)).resize((640, 800), Image.LANCZOS)  # 4:5, head and shoulders
+os.makedirs(os.path.join(OUT, '..', 'team'), exist_ok=True)
+im.save(os.path.join(OUT, '..', 'team', 'mostafa-aboulnour.webp'), quality=82, method=6)
 print('design images done')

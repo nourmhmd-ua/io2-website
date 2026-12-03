@@ -363,6 +363,8 @@ def design_page(lang):
          "hasPart": [{"@type": "CreativeWork", "name": (en, ar)[i], "image": f"{SITE}/assets/design/{slug}/cover.webp",
                       "creator": creators(slug), "publisher": {"@id": SITE + "/#agency"}}
                      for slug, en, ar, _, _ in design_data.DESIGN]},
+        {"@type": "Person", "@id": SITE + "/design/#mostafa-aboulnour", "name": design_data.CREDIT[0],
+         "jobTitle": "Art Director", "image": f"{SITE}/assets/team/mostafa-aboulnour.webp", "worksFor": {"@id": SITE + "/#agency"}},
         crumbs_schema(trail),
     ]}
     d = design_data.AR if lang == 'ar' else design_data.EN
@@ -383,6 +385,21 @@ def design_page(lang):
     <div class="sp-hero__ctas">
       <a href="{base(lang)}#consultation" class="btn btn--yellow btn--lg magnetic" data-calendly data-src="design-hero"><span>{u["book"]}</span>{ARROW}</a>
       <a href="{brand}" class="btn btn--ghost btn--lg"><span>{p["service"]}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ad" data-theme="dark" aria-labelledby="ad-name">
+  <div class="wrap ad__in">
+    <figure class="ad__photo">
+      <img src="/assets/team/mostafa-aboulnour.webp" alt="{p["ad_alt"]}" width="640" height="800" decoding="async">
+      <figcaption class="ad__badge mono">{p["ad_role"]}</figcaption>
+    </figure>
+    <div class="ad__text">
+      <p class="eyebrow mono"><span class="idx">●</span> {p["ad_eyebrow"]}</p>
+      <h2 class="h2" id="ad-name">{design_data.CREDIT[i]}</h2>
+      <p class="ad__role"><span class="slash" aria-hidden="true"></span>{p["ad_role"]}</p>
+      <p class="lead">{p["ad_p"]}</p>
     </div>
   </div>
 </section>

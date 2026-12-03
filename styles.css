@@ -1512,3 +1512,20 @@ html.intro-lock, html.menu-open, html:has(.vbox[open]) { overflow: hidden; }
   .gbox__img { max-width: calc(100vw - 24px); max-height: 66dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .design__card, .design__img { transition: none; } }
+
+/* ==========================================================================
+   v15 Design page: art director spotlight
+   ========================================================================== */
+.ad { background: var(--surface); color: var(--on-surface); padding: clamp(40px, 6vw, 90px) 0 0; }
+.ad__in { display: grid; grid-template-columns: minmax(220px, 380px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.ad__photo { position: relative; margin: 0; }
+.ad__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 50px 120px -50px rgba(94,45,247,.9); }
+.ad__badge { position: absolute; inset-inline-start: 18px; bottom: 18px; padding: 9px 14px; border-radius: 999px; background: var(--yellow); color: #0B0821; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.ad__text .h2 { margin-top: 18px; }
+.ad__role { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--yellow); }
+.ad__role .slash { margin: 0; }
+.ad__text .lead { margin-top: 22px; max-width: 34em; }
+@media (max-width: 760px) {
+  .ad__in { grid-template-columns: 1fr; }
+  .ad__photo { max-width: 340px; }
+}
