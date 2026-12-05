@@ -427,24 +427,29 @@ def write(rel, content, ver):
     open(rel, 'w', encoding='utf-8').write(content.replace('page.min.js?v=VER', f'page.min.js?v={ver}'))
 
 
-# fresh output each build (slugs may change)
-for d in ('services', 'ar/services'):
-    shutil.rmtree(d, ignore_errors=True)
+def main():
+    # fresh output each build (slugs may change)
+    for d in ('services', 'ar/services'):
+        shutil.rmtree(d, ignore_errors=True)
 
-for lang in ('en', 'ar'):
-    pre = 'ar/' if lang == 'ar' else ''
-    page, ver = design_page(lang)
-    write(f'{pre}design/index.html', page, ver)
-    assert '—' not in page, f'em dash in {lang}/design'
-    page, ver = hub_page(lang)
-    write(f'{pre}services/index.html', page, ver)
-    for i, key in enumerate(ORDER, 1):
-        page, ver = service_page(lang, key, i)
-        write(f'{pre}services/{SLUGS[key]}/index.html', page, ver)
-        p = PAGES[key][lang]
-        tl, dl = len(html.unescape(p['title'])), len(html.unescape(p['desc']))
-        if tl > 60 or dl > 160:
-            print(f'  warn {lang}/{key}: title {tl} chars, description {dl} chars')
-        assert '—' not in page, f'em dash in {lang}/{key}'
+    for lang in ('en', 'ar'):
+        pre = 'ar/' if lang == 'ar' else ''
+        page, ver = design_page(lang)
+        write(f'{pre}design/index.html', page, ver)
+        assert '—' not in page, f'em dash in {lang}/design'
+        page, ver = hub_page(lang)
+        write(f'{pre}services/index.html', page, ver)
+        for i, key in enumerate(ORDER, 1):
+            page, ver = service_page(lang, key, i)
+            write(f'{pre}services/{SLUGS[key]}/index.html', page, ver)
+            p = PAGES[key][lang]
+            tl, dl = len(html.unescape(p['title'])), len(html.unescape(p['desc']))
+            if tl > 60 or dl > 160:
+                print(f'  warn {lang}/{key}: title {tl} chars, description {dl} chars')
+            assert '—' not in page, f'em dash in {lang}/{key}'
 
-print(f'service pages: {2 * (len(ORDER) + 1)} written, design pages: 2')
+    print(f'service pages: {2 * (len(ORDER) + 1)} written, design pages: 2')
+
+
+if __name__ == '__main__':
+    main()

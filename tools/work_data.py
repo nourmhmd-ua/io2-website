@@ -29,11 +29,13 @@ WORK = [
 EN = {"lang": 0, "eyebrow": "Our work", "h2a": "Made by io2.", "h2b": "Reels, CGI and VFX.",
       "lead": "A selection of reels, CGI and visual effects produced by our studio in Muscat. Tap any video to watch it with sound.",
       "play": "Play video", "prev": "Previous videos", "next": "Next videos", "close": "Close video",
-      "pnext": "Next video", "pprev": "Previous video", "label": "Portfolio videos"}
+      "pnext": "Next video", "pprev": "Previous video", "label": "Portfolio videos",
+      "more": "See the case studies"}
 AR = {"lang": 1, "eyebrow": "أعمالنا", "h2a": "من إنتاج io2.", "h2b": "ريلز وCGI ومؤثرات بصرية.",
       "lead": "مختارات من الريلز وأعمال CGI والمؤثرات البصرية التي أنتجها فريقنا في مسقط. اضغط على أي فيديو لمشاهدته بالصوت.",
       "play": "تشغيل الفيديو", "prev": "الفيديوهات السابقة", "next": "الفيديوهات التالية", "close": "إغلاق الفيديو",
-      "pnext": "الفيديو التالي", "pprev": "الفيديو السابق", "label": "فيديوهات الأعمال"}
+      "pnext": "الفيديو التالي", "pprev": "الفيديو السابق", "label": "فيديوهات الأعمال",
+      "more": "شاهد دراسات الحالة"}
 
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -75,6 +77,7 @@ def render(d, prefix="assets/"):
   <ul class="work__rail">
 {chr(10).join(cards)}
   </ul>
+  <div class="wrap work__more"><a class="btn btn--dark btn--lg" href="work/"><span>{d["more"]}</span>{ARROW}</a></div>
   <dialog class="vbox" aria-label="{d["label"]}">
     <div class="vbox__frame">
       <video class="vbox__video" controls playsinline preload="none"></video>

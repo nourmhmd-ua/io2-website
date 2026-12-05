@@ -56,6 +56,8 @@ agency = {
      "geo": {"@type": "GeoCoordinates", "latitude": 23.5880, "longitude": 58.3829},
      "areaServed": [{"@type": "Country", "name": n} for n in ["عُمان", "الإمارات العربية المتحدة", "المملكة العربية السعودية", "قطر", "الكويت", "البحرين"]],
      "knowsLanguage": ["ar", "en"],
+     "employee": [{"@type": "Person", "@id": B + "design/#mostafa-aboulnour", "name": "Mostafa Aboulnour", "alternateName": "مصطفى أبو النور", "jobTitle": "Art Director", "image": B + "assets/team/mostafa-aboulnour.webp", "url": B + "ar/design/", "worksFor": {"@id": B + "#agency"}}],
+     "subjectOf": [{"@type": "CollectionPage", "name": "دراسات حالة io2 ونتائجها", "url": B + "ar/work/"}, {"@type": "Blog", "name": "مقالات io2 التسويقية", "url": B + "ar/insights/"}],
      "sameAs": ["https://www.instagram.com/io2.agency/", "https://www.linkedin.com/company/io2agency/", "https://www.facebook.com/io2agency/", "https://wa.me/96877220770"]},
     {"@type": "WebPage", "@id": B + "ar/#webpage", "url": B + "ar/", "inLanguage": "ar",
      "name": "io2 | وكالة تسويق للنمو في مسقط، عُمان والخليج", "about": {"@id": B + "#agency"}}
@@ -94,7 +96,7 @@ h = h.replace('>+968 7722 0770</a>', '><bdi dir="ltr">+968 7722 0770</bdi></a>')
 
 # ---------- hero ----------
 R('<span class="scramble">GROWTH MARKETING · DATA · AI · MUSCAT → GCC</span>', '<span class="scramble">تسويق للنمو · بيانات · ذكاء اصطناعي، من مسقط إلى الخليج</span>')
-R('Growth marketing agency in Muscat, Oman. Social media, SEO, paid ads, branding and AI for businesses across the GCC.', 'وكالة تسويق للنمو في مسقط، عُمان، سوشال ميديا وSEO وإعلانات مدفوعة وهوية وذكاء اصطناعي لدول الخليج')
+R('<h1 class="hero__kicker">Growth marketing agency in Muscat, Oman</h1>', '<h1 class="hero__kicker">وكالة تسويق للنمو في مسقط، عُمان</h1>')
 R('<span class="split">From input</span>', '<span class="split">من المُدخل</span>')
 R('<span class="split">to impact.</span>', '<span class="split">إلى الأثر.</span>')
 R("We're a full-service growth marketing agency. <strong>Social media, SEO, paid ads, content, branding and websites</strong>, planned with data, supported by AI and measured by the revenue they bring to GCC businesses.",
@@ -308,8 +310,8 @@ R('name="website_language" value="English"', 'name="website_language" value="Ara
 R('<span class="slash" aria-hidden="true"></span>From input to impact.</p>', '<span class="slash" aria-hidden="true"></span>من المُدخل إلى الأثر.</p>')
 R('<h3 class="mono footer__h">Services</h3><a href="services/social-media-marketing/">Social Media Marketing</a><a href="services/performance-marketing/">Paid Ads &amp; Performance</a><a href="services/seo/">SEO</a><a href="services/content-production/">Content Production</a><a href="services/branding/">Branding</a><a href="services/web-design/">Web Design</a><a href="services/email-crm-automation/">Email &amp; CRM</a><a href="services/marketing-strategy/">Marketing Strategy</a><a href="services/ai-agents/">AI Agents</a><a href="services/">All services</a>',
   '<h3 class="mono footer__h">الخدمات</h3><a href="services/social-media-marketing/">التسويق عبر السوشال ميديا</a><a href="services/performance-marketing/">الإعلانات المدفوعة والأداء</a><a href="services/seo/">تحسين محركات البحث</a><a href="services/content-production/">صناعة المحتوى</a><a href="services/branding/">الهوية التجارية</a><a href="services/web-design/">تصميم المواقع</a><a href="services/email-crm-automation/">البريد وCRM</a><a href="services/marketing-strategy/">الاستراتيجية التسويقية</a><a href="services/ai-agents/">وكلاء الذكاء الاصطناعي</a><a href="services/">كل الخدمات</a>')
-R('<h3 class="mono footer__h">AI Agents</h3><a href="#agents">E-Commerce Agent</a><a href="#agents">Voice Sales Agent</a><a href="#agents">CRM Agent</a><a href="#packages">الباقات</a>',
-  '<h3 class="mono footer__h">الوكلاء الأذكياء</h3><a href="#agents">وكيل التجارة الإلكترونية</a><a href="#agents">وكيل المبيعات الصوتي</a><a href="#agents">وكيل CRM</a><a href="#packages">الباقات</a>')
+R('<h3 class="mono footer__h">Explore</h3><a href="work/">Case studies</a><a href="insights/">Insights</a><a href="design/">Design</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a>',
+  '<h3 class="mono footer__h">استكشف</h3><a href="work/">دراسات الحالة</a><a href="insights/">مقالات</a><a href="design/">التصميم</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a>')
 R('<h3 class="mono footer__h">Contact</h3>', '<h3 class="mono footer__h">تواصل</h3>')
 R('<span>Muscat, Sultanate of Oman</span>', '<span>مسقط، سلطنة عُمان</span>')
 R('<h3 class="mono footer__h">Social</h3>', '<h3 class="mono footer__h">تابعنا</h3>')

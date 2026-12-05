@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://io2.agency/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/"/>
@@ -19,10 +19,22 @@
     <image:image><image:loc>https://io2.agency/assets/img/omani-business-leader-muscat-ai-growth-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/omani-contact-centre-voice-ai-agents-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/riyadh-kingdom-centre-saudi-arabia-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/cars-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/chanel-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/cinema-vfx.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/g-wagon-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-video.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/pagani-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/star-wars-vfx.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/uae-national-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/zomorod-cgi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://io2.agency/ar/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/"/>
@@ -38,10 +50,22 @@
     <image:image><image:loc>https://io2.agency/assets/img/muscat-muttrah-corniche-oman-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/omani-contact-centre-voice-ai-agents-1440.webp</image:loc></image:image>
     <image:image><image:loc>https://io2.agency/assets/img/riyadh-kingdom-centre-saudi-arabia-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/cars-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/chanel-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/cinema-vfx.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/g-wagon-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-video.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/pagani-cgi.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/star-wars-vfx.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/uae-national-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/zomorod-cgi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://io2.agency/design/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/design/"/>
@@ -59,7 +83,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/design/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/design/"/>
@@ -77,7 +101,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/"/>
@@ -86,7 +110,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/"/>
@@ -95,7 +119,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/social-media-marketing/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/social-media-marketing/"/>
@@ -104,7 +128,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/social-media-marketing/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/social-media-marketing/"/>
@@ -113,7 +137,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/performance-marketing/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/performance-marketing/"/>
@@ -122,7 +146,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/performance-marketing/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/performance-marketing/"/>
@@ -131,7 +155,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/seo/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/seo/"/>
@@ -140,7 +164,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/seo/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/seo/"/>
@@ -149,7 +173,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/content-production/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/content-production/"/>
@@ -158,7 +182,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/content-production/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/content-production/"/>
@@ -167,7 +191,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/branding/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/branding/"/>
@@ -176,7 +200,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/branding/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/branding/"/>
@@ -185,7 +209,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/web-design/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/web-design/"/>
@@ -194,7 +218,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/web-design/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/web-design/"/>
@@ -203,7 +227,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/email-crm-automation/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/email-crm-automation/"/>
@@ -212,7 +236,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/email-crm-automation/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/email-crm-automation/"/>
@@ -221,7 +245,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/marketing-strategy/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/marketing-strategy/"/>
@@ -230,7 +254,7 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/marketing-strategy/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/marketing-strategy/"/>
@@ -239,7 +263,7 @@
   </url>
   <url>
     <loc>https://io2.agency/services/ai-agents/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/ai-agents/"/>
@@ -248,11 +272,163 @@
   </url>
   <url>
     <loc>https://io2.agency/ar/services/ai-agents/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/services/ai-agents/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/services/ai-agents/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/services/ai-agents/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/work/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/work/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/work/oman-national-day-cgi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/oman-national-day-cgi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/oman-national-day-cgi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/oman-national-day-cgi/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/work/oman-national-day-cgi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/oman-national-day-cgi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/oman-national-day-cgi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/oman-national-day-cgi/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/work/ministry-of-commerce-hologram/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/ministry-of-commerce-hologram/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/ministry-of-commerce-hologram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/ministry-of-commerce-hologram/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-video.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/work/ministry-of-commerce-hologram/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/ministry-of-commerce-hologram/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/ministry-of-commerce-hologram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/ministry-of-commerce-hologram/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-video.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/work/avenues-mall-labubu-trend/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/avenues-mall-labubu-trend/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/avenues-mall-labubu-trend/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/avenues-mall-labubu-trend/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/work/avenues-mall-labubu-trend/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/work/avenues-mall-labubu-trend/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/work/avenues-mall-labubu-trend/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/work/avenues-mall-labubu-trend/"/>
+    <image:image><image:loc>https://io2.agency/assets/work/avenues-labubu.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/moc-hologram.webp</image:loc></image:image>
+    <image:image><image:loc>https://io2.agency/assets/work/oman-national-day.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://io2.agency/insights/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/insights/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/insights/social-media-marketing-cost-oman/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/social-media-marketing-cost-oman/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/social-media-marketing-cost-oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/social-media-marketing-cost-oman/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/insights/social-media-marketing-cost-oman/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/social-media-marketing-cost-oman/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/social-media-marketing-cost-oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/social-media-marketing-cost-oman/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/insights/whatsapp-ai-agent-business-oman/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/whatsapp-ai-agent-business-oman/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/whatsapp-ai-agent-business-oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/whatsapp-ai-agent-business-oman/"/>
+  </url>
+  <url>
+    <loc>https://io2.agency/ar/insights/whatsapp-ai-agent-business-oman/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://io2.agency/insights/whatsapp-ai-agent-business-oman/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://io2.agency/ar/insights/whatsapp-ai-agent-business-oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://io2.agency/insights/whatsapp-ai-agent-business-oman/"/>
   </url>
 </urlset>

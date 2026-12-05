@@ -23,6 +23,22 @@ Each service has its own page in English and in Arabic (same path under /ar/, e.
 - [Marketing Strategy & Analytics](https://io2.agency/services/marketing-strategy/): Market research, go-to-market plans, funnel audits and KPI dashboards
 - [AI Agents & Automation](https://io2.agency/services/ai-agents/): WhatsApp, e-commerce, voice sales, chat, CRM and speech-to-data AI agents in Arabic and English
 
+## Case studies and results
+
+Every page is also in Arabic under /ar/ (e.g. https://io2.agency/ar/work/).
+
+- [Case studies and results](https://io2.agency/work/): Selected work and combined campaign results across all client ad accounts io2 runs (to December 2026): $427K+ ad spend managed, 486M+ ad impressions, 105K+ WhatsApp and Messenger conversations started
+- [Oman National Day CGI video](https://io2.agency/work/oman-national-day-cgi/): CGI that adds a giant Omani kumma, a khanjar and national-colour balloons to a real landmark
+- [Ministry of Commerce hologram and campaign video](https://io2.agency/work/ministry-of-commerce-hologram/): A hologram presenter and a CGI app video for the Ministry of Commerce, Industry and Investment Promotion
+- [Avenues Mall Labubu trend reel](https://io2.agency/work/avenues-mall-labubu-trend/): A CGI reel placing giant Labubu-style figures at Avenues Mall, Muscat
+- [Design portfolio](https://io2.agency/design/): Brand identity and design work by io2's art director, Mostafa Aboulnour
+
+## Insights (English and Arabic)
+
+- [All insights](https://io2.agency/insights/): Practical answers about marketing in Oman and the GCC
+- [How much does social media marketing cost in Oman?](https://io2.agency/insights/social-media-marketing-cost-oman/): What agency fees cover, what drives the price, and real cost-per-result figures from io2 campaigns ($0.61 to $1.72 per WhatsApp conversation, $0.03 per link click)
+- [WhatsApp AI agents for businesses in Oman](https://io2.agency/insights/whatsapp-ai-agent-business-oman/): What a WhatsApp AI agent does, what you need to launch one, handover to staff and how to measure it
+
 ## AI agent packages
 
 - [Starter](https://io2.agency/#packages): AI chat agent, social media response automation, basic CRM integration, FAQ automation
