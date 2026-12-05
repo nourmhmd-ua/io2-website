@@ -51,7 +51,8 @@ AR = {"lang": "ar", "eyebrow": "النتائج", "h2a": "حملات حقيقية
       "note": "المصدر: مديرو إعلانات Meta وGoogle Ads وTikTok وSnapchat وGoogle Analytics 4. إجماليات كاملة لكل حسابات العملاء التي ندير حتى {d}. تحتفظ Meta ببيانات 37 شهرًا. الأرقام مقرّبة للأسفل، والوصول مجموع لكل حساب."}
 
 
-def render(d, prefix="assets/"):
+def render(d, prefix="assets/", cases_block=True):
+    """cases_block=False leaves out the "Campaign highlights" list (the /work/ hub shows it as its own block, see render_industry)."""
     ar = d["lang"] == "ar"
     stats = []
     for pre, num, dec, suf, en, a in STATS:
@@ -60,6 +61,10 @@ def render(d, prefix="assets/"):
     cases = []
     for se, sa, big, en, a in CASES:
         cases.append(f'<li class="results__case"><span class="results__tag mono">{sa if ar else se}</span><b dir="ltr">{big}</b><p>{a if ar else en}</p></li>')
+    highlights = f'''    <h3 class="results__sub mono">{d["cases"]}</h3>
+    <ul class="results__cases">
+      {"".join(cases)}
+    </ul>''' if cases_block else ''
     return f'''<section class="results" id="results" data-theme="dark" aria-label="{d["label"]}">
   <div class="wrap">
     <div class="results__head">
@@ -70,10 +75,38 @@ def render(d, prefix="assets/"):
     <div class="stats results__stats">
       {"".join(stats)}
     </div>
-    <h3 class="results__sub mono">{d["cases"]}</h3>
-    <ul class="results__cases">
-      {"".join(cases)}
-    </ul>
+{highlights}
     <p class="results__note">{d["note"].format(d=AS_OF[d["lang"]])}</p>
+  </div>
+</section>'''
+
+
+# "Ad results by industry" block on the /work/ hub: the same CASES figures as the homepage, copied as they are.
+# Industry labels only: never client names, and never linked to a case study.
+INDUSTRY = {
+    "en": {"h2": "Ad results by industry", "label": "Ad results by industry",
+           "lead": "Single campaigns from the ad accounts io2 runs, grouped by industry. Client names and account details stay private.",
+           "note": "Source: the Meta, Google Ads, TikTok and Snapchat ad managers, lifetime figures to {d}. These are the same campaign highlights shown on our homepage. Results vary by industry, offer and audience."},
+    "ar": {"h2": "نتائج الإعلانات حسب القطاع", "label": "نتائج الإعلانات حسب القطاع",
+           "lead": "حملات منفردة من حسابات الإعلانات التي تديرها io2، مصنّفة حسب القطاع. أسماء العملاء وتفاصيل الحسابات تبقى خاصة.",
+           "note": "المصدر: مديرو إعلانات Meta وGoogle Ads وTikTok وSnapchat، أرقام كاملة حتى {d}. هذه أبرز الحملات نفسها المعروضة في صفحتنا الرئيسية. تختلف النتائج حسب القطاع والعرض والجمهور."},
+}
+
+
+def render_industry(lang):
+    ar = lang == "ar"
+    t = INDUSTRY[lang]
+    items = "".join(f'<li class="results__case"><span class="results__tag mono">{sa if ar else se}</span><b dir="ltr">{big}</b><p>{a if ar else en}</p></li>'
+                    for se, sa, big, en, a in CASES)
+    return f'''<section class="results results--industry" id="industry-results" data-theme="dark" aria-label="{t["label"]}">
+  <div class="wrap">
+    <div class="results__head">
+      <h2 class="h2">{t["h2"]}</h2>
+      <p class="lead">{t["lead"]}</p>
+    </div>
+    <ul class="results__cases">
+      {items}
+    </ul>
+    <p class="results__note">{t["note"].format(d=AS_OF[lang])}</p>
   </div>
 </section>'''
