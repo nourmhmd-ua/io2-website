@@ -5,7 +5,7 @@ Static site. Live at https://io2.agency (GitHub Pages, repo nourmhmd-ua/io2-webs
 ## Editing workflow
 1. Edit the **sources**: `index.html` (English), `styles.css`, `rtl.css`, `main.js`, and the shared section data in `tools/services_data.py` / `tools/consult_data.py`. Arabic copy lives in `tools/build_ar.py`.
 2. Run `sh tools/build.sh`. It minifies CSS/JS (self-hosted fonts bundled in), stamps a cache-busting version, regenerates `ar/index.html` and `sitemap.xml`. Needs Node (for `npx esbuild`) and Python 3.
-3. Never hand-edit `*.min.css`, `*.min.js`, `ar/index.html`, `services/`, `ar/services/` or `sitemap.xml` (they are generated).
+3. Never hand-edit `*.min.css`, `*.min.js`, `ar/index.html`, `services/`, `ar/services/`, `design/`, `work/`, `insights/` (and their `ar/` copies) or `sitemap.xml` (they are generated).
 4. Commit and push to `main`; GitHub Pages publishes in ~30 seconds.
 
 Preview locally:
@@ -43,6 +43,24 @@ Booking uses https://calendly.com/io2agency/30min, set once per page in
 - Each page has Service + BreadcrumbList + FAQPage schema, hreflang pairs and is listed in `sitemap.xml`.
 - Script: `page.js` (no GSAP): nav, menu, dark/light mode, Calendly popup (utm_content `service-<key>-hero|cta`), scroll reveal, GA4 `consultation_booked` and `whatsapp_click` with `service_page`.
 - The home page service cards and footer link to these pages; `404.html` sends old service URLs to the matching page.
+
+## Case studies, results and reviews (/work/)
+`tools/build_content.py` builds `/work/` (selected work + the combined campaign results from `tools/results_data.py`) and one page per case study, EN + AR, with Article, VideoObject and BreadcrumbList schema.
+- Case copy lives in `tools/cases_data.py`. Each case only states what is visible in its video or already on the site. Add `brief`, `results` (with `source`) and `quote` when io2 has real, approved material; each section appears only when its field is filled. A quote is also published as a schema.org Review.
+- Client reviews: `tools/reviews_data.py`. Empty = no reviews section and no rating markup. Add only real reviews you have permission to publish; the hub then shows them with Review + AggregateRating schema.
+- Homepage "Work" reel links to `/work/`; the footer "Explore" column links to case studies, insights and design.
+
+## Insights blog (/insights/)
+Bilingual articles in `tools/insights_data.py` (one entry = an English and an Arabic page at the same slug, hreflang-paired). Each has an "In short" answer box, sections, an FAQ (FAQPage schema), BlogPosting schema and related-service links.
+- Set `AUTHOR` to a real team member to show a named author with Person schema (until then articles are credited to the io2 team).
+- No made-up prices or statistics: figures about io2's own campaigns come from `tools/results_data.py`.
+- New articles are added to the sitemap and hub automatically; also add them to `llms.txt`.
+
+## Listings and reviews
+`marketing/listings-kit.md`: profile copy (EN + AR), the list of directories, a roundup pitch and review-request messages. Note: GitHub Pages also serves this file publicly.
+
+## www redirect (one hop)
+`http://www.io2.agency` currently takes two hops (http://www → https://www → https://io2.agency). This is set in the DNS/CDN (Cloudflare), not in this repo. In Cloudflare → Rules → Redirect Rules, add a Single Redirect: *When hostname equals `www.io2.agency`* → *Dynamic* `concat("https://io2.agency", http.request.uri.path)`, status 301, preserve query string. If "Always Use HTTPS" still fires first for `http://www`, turn it off and add a second rule for `http://io2.agency` → `https://io2.agency` (same expression). Check with `curl -sIL http://www.io2.agency/`: there should be one 301, then 200.
 
 ## Clients and work sections
 - **Clients:** logo files in `../io2 portfolio/logos` → `python3 tools/clients_logos.py` (removes the background, upscales, white marks in `assets/clients/`). Names and order: `tools/clients_data.py`.

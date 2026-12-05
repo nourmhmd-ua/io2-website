@@ -4,10 +4,12 @@ os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, 'tools')
 from services_data import SLUGS
 from service_pages_data import ORDER
+from cases_data import CASES
+from insights_data import ARTICLES
 B = 'https://io2.agency/'
 
 def used(f):
-    return sorted(set(re.findall(r'assets/(img/[\w-]+-1440|design/[\w-]+/cover)\.webp', open(f, encoding='utf-8').read())))
+    return sorted(set(re.findall(r'assets/(img/[\w-]+-1440|design/[\w-]+/cover|work/[\w-]+)\.webp', open(f, encoding='utf-8').read())))
 
 today = datetime.date.today().isoformat()
 
@@ -18,7 +20,9 @@ def url(loc, prio, page, en, ar):
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n{alt}{imgs}\n  </url>'
 
 # (path without language prefix, EN priority, AR priority)
-PAGES = [('', '1.0', '0.9'), ('design/', '0.8', '0.7'), ('services/', '0.8', '0.7')] + [(f'services/{SLUGS[k]}/', '0.8', '0.7') for k in ORDER]
+PAGES = ([('', '1.0', '0.9'), ('design/', '0.8', '0.7'), ('services/', '0.8', '0.7')] + [(f'services/{SLUGS[k]}/', '0.8', '0.7') for k in ORDER]
+         + [('work/', '0.8', '0.7')] + [(f'work/{c["slug"]}/', '0.7', '0.6') for c in CASES]
+         + [('insights/', '0.7', '0.6')] + [(f'insights/{a["slug"]}/', '0.7', '0.6') for a in ARTICLES])
 urls = []
 for p, pe, pa in PAGES:
     en, ar = B + p, B + 'ar/' + p
