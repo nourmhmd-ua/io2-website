@@ -3,7 +3,7 @@
 Rules (same as the rest of the site): no made-up numbers, quotes or reviews.
 Every case below only states what can be seen in the video or is already on the site (client list, work titles).
 The optional fields stay None until io2 supplies real material; a section is only shown when its field is filled:
-  "brief":   EN/AR paragraph: what the client asked for and why
+  "brief":   EN/AR paragraph shown as "The idea": what the piece sets out to do, described only from what is visible in the work
   "results": [(figure, EN label, AR label), ...]: real numbers from the client's reports, with "source" (EN, AR) saying where they come from
   "quote":   {"en": ..., "ar": ..., "name": ..., "role_en": ..., "role_ar": ...}: a client quote you have written permission to publish
              (it is also published as a schema.org Review of io2, so only use real, approved quotes)
@@ -24,7 +24,9 @@ CASES = [
         "services": ["content", "social"],
         "videos": [("oman-national-day", 24, ("Oman National Day CGI video", "فيديو CGI لليوم الوطني العُماني"))],
         "client": None,
-        "brief": None, "results": None, "quote": None,
+        "brief": {'en': 'Mark Oman National Day with a short piece people stop for and share. The national symbols (the embroidered kumma, the khanjar and the red, white and green of the flag) are shown at a scale only CGI makes possible, and placed on a real landmark so the video feels local. It is made in a vertical frame for social media.', 'ar': 'الاحتفاء باليوم الوطني العُماني بعمل قصير يتوقف عنده الناس ويشاركونه. تظهر الرموز الوطنية (الكمّة المطرزة والخنجر والأحمر والأبيض والأخضر من ألوان العلم) بحجم لا تتيحه إلا تقنية CGI، وتوضع على معلم حقيقي ليبدو الفيديو قريبًا من الناس. صُنع بإطار عمودي للسوشال ميديا.'},
+        "results": None,  # needs the client's real campaign numbers
+        "quote": None,  # needs a real, approved client quote
         "en": {
             "name": "Oman National Day",
             "title": "Oman National Day CGI Video | io2 Case Study",
@@ -59,7 +61,9 @@ CASES = [
         "videos": [("moc-hologram", 19, ("Ministry of Commerce hologram video", "فيديو الهولوغرام لوزارة التجارة")),
                    ("moc-video", 16, ("Ministry of Commerce campaign video", "فيديو حملة وزارة التجارة"))],
         "client": ("Ministry of Commerce, Industry and Investment Promotion", "وزارة التجارة والصناعة وترويج الاستثمار"),
-        "brief": None, "results": None, "quote": None,
+        "brief": {'en': "Present the Ministry's message and a digital service in a way that holds attention on social media. In the first video, a presenter is shown as a life-size hologram in a public square. In the second, the app appears as a giant floating screen that a visitor uses, so the service is explained with pictures rather than long text.", 'ar': 'تقديم رسالة الوزارة وخدمة رقمية بطريقة تشد الانتباه على السوشال ميديا. في الفيديو الأول تظهر مقدّمة كهولوغرام بالحجم الطبيعي في ساحة عامة، وفي الثاني يظهر التطبيق كشاشة عملاقة تطفو في الهواء ويستخدمها زائر، فتُشرح الخدمة بالصورة بدل النص الطويل.'},
+        "results": None,  # needs the client's real campaign numbers
+        "quote": None,  # needs a real, approved client quote
         "en": {
             "name": "Ministry of Commerce",
             "title": "Ministry of Commerce Hologram Video | io2 Case Study",
@@ -95,7 +99,9 @@ CASES = [
         "services": ["social", "content"],
         "videos": [("avenues-labubu", 8, ("Avenues Mall Labubu trend reel", "ريل ترند لابوبو في أفنيوز مول"))],
         "client": None,
-        "brief": None, "results": None, "quote": None,
+        "brief": {'en': 'Link a global collectibles trend to a place people in Muscat know. Two giant Labubu-style figures, with gift boxes and balloons, stand at the entrance of Avenues Mall. The reel is kept to eight seconds so it could go out quickly while the trend was being talked about.', 'ar': 'ربط ترند عالمي للمجسمات بمكان يعرفه الناس في مسقط. يقف مجسمان عملاقان على طراز لابوبو، مع صناديق الهدايا والبالونات، عند مدخل أفنيوز مول. اقتصر الريل على ثماني ثوانٍ ليُنشر بسرعة بينما كان الناس يتحدثون عن الترند.'},
+        "results": None,  # needs the client's real campaign numbers
+        "quote": None,  # needs a real, approved client quote
         "en": {
             "name": "Avenues Mall, Labubu trend",
             "title": "Avenues Mall Labubu Trend CGI Reel | io2 Case Study",
@@ -131,7 +137,7 @@ UI = {
         "eyebrow": "Case study", "client": "Client", "format": "Format", "services": "Services",
         "format_v": "Vertical video, 9:16", "seconds": "{n} seconds",
         "watch": "Watch the work", "made_h2": "What we made", "why_h2": "Why it works",
-        "brief_h2": "The brief", "results_h2": "Results", "quote_h2": "What the client says",
+        "brief_h2": "The idea", "results_h2": "Results", "quote_h2": "What the client says",
         "how_eyebrow": "How we make it", "how_h2": "From idea to finished video",
         "how": [
             ("Idea", "A concept tied to a moment people already care about: a national day, a launch or a trend."),
@@ -157,7 +163,7 @@ UI = {
         "eyebrow": "دراسة حالة", "client": "العميل", "format": "الصيغة", "services": "الخدمات",
         "format_v": "فيديو عمودي، 9:16", "seconds": "{n} ثانية",
         "watch": "شاهد العمل", "made_h2": "ماذا صنعنا", "why_h2": "لماذا ينجح",
-        "brief_h2": "المطلوب", "results_h2": "النتائج", "quote_h2": "ماذا يقول العميل",
+        "brief_h2": "الفكرة", "results_h2": "النتائج", "quote_h2": "ماذا يقول العميل",
         "how_eyebrow": "كيف نصنعه", "how_h2": "من الفكرة إلى الفيديو النهائي",
         "how": [
             ("الفكرة", "فكرة مرتبطة بلحظة يهتم بها الناس أصلًا: يوم وطني أو إطلاق أو ترند."),
