@@ -264,7 +264,8 @@ def work_hub(lang):
 </section>'''
     schema = {"@context": "https://schema.org", "@graph": graph}
     cards = '\n'.join(case_card(lang, c) for c in cd.CASES)
-    res = results_data.render(results_data.AR if lang == 'ar' else results_data.EN, '/assets/')
+    res = results_data.render(results_data.AR if lang == 'ar' else results_data.EN, '/assets/', cases_block=False)
+    res += '\n\n' + results_data.render_industry(lang)  # homepage figures, industry labels only, not linked to any case study
     body = f'''{hero(lang, trail, u["work"], u["hub_h1"], u["hub_intro"])}
 
 <section class="case-more case-more--hub" data-theme="dark">
