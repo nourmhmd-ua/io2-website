@@ -7,6 +7,8 @@ The optional fields stay None until io2 supplies real material; a section is onl
   "results": [(figure, EN label, AR label), ...]: real numbers from the client's reports, with "source" (EN, AR) saying where they come from
   "quote":   {"en": ..., "ar": ..., "name": ..., "role_en": ..., "role_ar": ...}: a client quote you have written permission to publish
              (it is also published as a schema.org Review of io2, so only use real, approved quotes)
+"published" / "updated" (YYYY-MM-DD) are shown on the page and used as datePublished / dateModified: change "updated"
+whenever the visible copy of a case changes.
 Videos are in assets/work/<video>.mp4 with a <video>.webp poster (see tools/work_videos.sh).
 """
 
@@ -22,6 +24,7 @@ CASES = [
         "slug": "oman-national-day-cgi",
         "tag": "cgi",
         "services": ["content", "social"],
+        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
         "videos": [("oman-national-day", 24, ("Oman National Day CGI video", "فيديو CGI لليوم الوطني العُماني"))],
         "client": None,
         "brief": {'en': 'Mark Oman National Day with a short piece people stop for and share. The national symbols (the embroidered kumma, the khanjar and the red, white and green of the flag) are shown at a scale only CGI makes possible, and placed on a real landmark so the video feels local. It is made in a vertical frame for social media.', 'ar': 'الاحتفاء باليوم الوطني العُماني بعمل قصير يتوقف عنده الناس ويشاركونه. تظهر الرموز الوطنية (الكمّة المطرزة والخنجر والأحمر والأبيض والأخضر من ألوان العلم) بحجم لا تتيحه إلا تقنية CGI، وتوضع على معلم حقيقي ليبدو الفيديو قريبًا من الناس. صُنع بإطار عمودي للسوشال ميديا.'},
@@ -58,6 +61,7 @@ CASES = [
         "slug": "ministry-of-commerce-hologram",
         "tag": "holo",
         "services": ["content", "social"],
+        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
         "videos": [("moc-hologram", 19, ("Ministry of Commerce hologram video", "فيديو الهولوغرام لوزارة التجارة")),
                    ("moc-video", 16, ("Ministry of Commerce campaign video", "فيديو حملة وزارة التجارة"))],
         "client": ("Ministry of Commerce, Industry and Investment Promotion", "وزارة التجارة والصناعة وترويج الاستثمار"),
@@ -97,6 +101,7 @@ CASES = [
         "slug": "avenues-mall-labubu-trend",
         "tag": "reel",
         "services": ["social", "content"],
+        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
         "videos": [("avenues-labubu", 8, ("Avenues Mall Labubu trend reel", "ريل ترند لابوبو في أفنيوز مول"))],
         "client": None,
         "brief": {'en': 'Link a global collectibles trend to a place people in Muscat know. Two giant Labubu-style figures, with gift boxes and balloons, stand at the entrance of Avenues Mall. The reel is kept to eight seconds so it could go out quickly while the trend was being talked about.', 'ar': 'ربط ترند عالمي للمجسمات بمكان يعرفه الناس في مسقط. يقف مجسمان عملاقان على طراز لابوبو، مع صناديق الهدايا والبالونات، عند مدخل أفنيوز مول. اقتصر الريل على ثماني ثوانٍ ليُنشر بسرعة بينما كان الناس يتحدثون عن الترند.'},
@@ -157,6 +162,17 @@ UI = {
         "hub_results_p": "Combined totals from every client ad account io2 runs. Client names and account details stay private.",
         "reviews_h2": "What clients say",
         "video_note": "Tap play to watch with sound.",
+        # /work/ hub FAQ (FAQPage schema). Answers only restate what is already on the site.
+        "hub_faq_h2": "Questions about our work",
+        "hub_faq": [
+            ("Where do the campaign results come from?", "From the ad platforms' own reports: the Meta, Google Ads, TikTok and Snapchat ad managers, plus Google Analytics 4. They are lifetime totals for every client account io2 runs, to December 2026, rounded down. Reach is summed per account, so one person reached by two clients counts twice."),
+            ("Why don't you name the clients behind the results?", "Client names and account details stay private. That is why results are shown as combined totals and as single campaigns grouped by industry."),
+            ("How much does a video or campaign like these cost?", "It depends on the scope: the number of videos, photos and posts, the type of production (design, filmed video or CGI), the languages and whether paid ads are included. We agree the scope before any price, and the ad budget is a separate line from the agency fee. Start with a <a href=\"/#consultation\">free 30-minute consultation</a>."),
+            ("How long does a project take?", "It depends on the idea, the shoot and how much 3D work the piece needs. Every video goes through the same four stages (idea, shoot, build and finish), and the plan is agreed with you before production starts. For campaigns, ads start collecting data in the first weeks and improve over the following months as we keep testing."),
+            ("Do you produce in Arabic and English, and outside Muscat?", "Yes. Copy is written by native speakers of each language rather than translated word for word. We plan and run photo and video shoots in Muscat and can arrange shoots elsewhere in Oman and the GCC when a project needs it."),
+            ("What are your contract terms?", "Terms follow the scope we agree with you before any price: the services, platforms, content volume, languages, ad management and the reports you receive. You can go through them in the free consultation, which comes with no obligation to work with us."),
+            ("How do AI agents fit in with campaigns like these?", "Ads in the campaigns io2 runs have started more than 105,000 WhatsApp and Messenger conversations. An AI agent answers those conversations at any hour in Arabic and English, captures the lead in your CRM and passes buyers to your team. See <a href=\"/services/ai-agents/\">AI Agents &amp; Automation</a>."),
+        ],
     },
     "ar": {
         "work": "دراسات الحالة", "home": "الرئيسية",
@@ -183,5 +199,15 @@ UI = {
         "hub_results_p": "إجماليات مجمّعة من كل حسابات إعلانات العملاء التي تديرها io2. أسماء العملاء وتفاصيل الحسابات تبقى خاصة.",
         "reviews_h2": "ماذا يقول عملاؤنا",
         "video_note": "اضغط تشغيل للمشاهدة بالصوت.",
+        "hub_faq_h2": "أسئلة عن أعمالنا",
+        "hub_faq": [
+            ("من أين تأتي نتائج الحملات؟", "من تقارير المنصات الإعلانية نفسها: مديرو إعلانات Meta وGoogle Ads وTikTok وSnapchat، إضافة إلى Google Analytics 4. وهي إجماليات كاملة لكل حسابات العملاء التي تديرها io2 حتى ديسمبر 2026، مقرّبة للأسفل. الوصول مجموع لكل حساب، فالشخص الذي وصلت إليه حملتان لعميلين مختلفين يُحسب مرتين."),
+            ("لماذا لا تذكرون أسماء العملاء وراء النتائج؟", "أسماء العملاء وتفاصيل الحسابات تبقى خاصة، ولذلك نعرض النتائج كإجماليات مجمّعة وكحملات منفردة مصنّفة حسب القطاع."),
+            ("كم تكلفة فيديو أو حملة مثل هذه؟", "يعتمد ذلك على النطاق: عدد الفيديوهات والصور والمنشورات، ونوع الإنتاج (تصميم أو فيديو مصوّر أو CGI)، واللغات، وهل تشمل الخدمة الإعلانات المدفوعة. نتفق على النطاق قبل أي سعر، وميزانية الإعلانات بند منفصل عن رسوم الوكالة. ابدأ <a href=\"/ar/#consultation\">باستشارة مجانية مدتها 30 دقيقة</a>."),
+            ("كم يستغرق المشروع؟", "يعتمد ذلك على الفكرة والتصوير وحجم العمل ثلاثي الأبعاد الذي يحتاجه. كل فيديو يمر بالمراحل الأربع نفسها (الفكرة والتصوير والبناء والإنهاء)، ونتفق معك على الخطة قبل بدء الإنتاج. أما الحملات فتبدأ بجمع البيانات في الأسابيع الأولى وتتحسن في الأشهر التالية مع استمرار الاختبار."),
+            ("هل تنتجون بالعربية والإنجليزية، وخارج مسقط؟", "نعم. يكتب النصوص متحدثون أصليون بكل لغة بدل الترجمة الحرفية. نخطط لجلسات التصوير وننفذها في مسقط، ويمكننا ترتيب التصوير في أماكن أخرى في عُمان والخليج عندما يحتاج المشروع ذلك."),
+            ("ما شروط التعاقد لديكم؟", "تتبع الشروط النطاق الذي نتفق عليه معك قبل أي سعر: الخدمات والمنصات وكمية المحتوى واللغات وإدارة الإعلانات والتقارير التي تستلمها. يمكنك مراجعتها معنا في الاستشارة المجانية، دون أي التزام بالعمل معنا."),
+            ("كيف يتكامل وكلاء الذكاء الاصطناعي مع حملات مثل هذه؟", "بدأت الإعلانات في الحملات التي تديرها io2 أكثر من 105,000 محادثة على واتساب وماسنجر. يرد وكيل الذكاء الاصطناعي على هذه المحادثات في أي ساعة بالعربية والإنجليزية، ويسجّل العميل المحتمل في نظام CRM، ويحوّل الجاهزين للشراء إلى فريقك. اطّلع على <a href=\"/ar/services/ai-agents/\">وكلاء الذكاء الاصطناعي والأتمتة</a>."),
+        ],
     },
 }

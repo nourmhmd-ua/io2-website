@@ -146,6 +146,51 @@ def card(lang, i, key, cta):
       </article>'''
 
 
+def faq_schema(items):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r'<[^>]+>', '', a))}}
+        for q, a in items]}
+
+
+def faq_section(h2, items, eyebrow=''):
+    faq = '\n'.join(f'      <details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
+    eb = f'\n      <p class="eyebrow mono"><span class="idx">{eyebrow[0]}</span> {eyebrow[1]}</p>' if eyebrow else ''
+    return f'''<section class="faq" id="faq" data-theme="light">
+  <div class="wrap faq__wrap">
+    <div>{eb}
+      <h2 class="h2">{h2}</h2>
+    </div>
+    <div class="faq__list">
+{faq}
+    </div>
+  </div>
+</section>'''
+
+
+def insights_section(lang, key):
+    """Articles from tools/insights_data.py that match this service (its key in "services", or "all_services": True)."""
+    import build_content as bc  # lazy: build_content imports this module
+    import insights_data as idata
+    arts = [a for a in idata.ARTICLES if key in a['services'] or a.get('all_services')]
+    if not arts:
+        return ''
+    u = idata.UI[lang]
+    cards = '\n'.join(bc.article_card(lang, a) for a in arts)
+    return f'''
+<section class="case-more" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head sp-rel__head">
+      <h2 class="h2">{u["svc_related"]}</h2>
+      <a class="sp-rel__all" href="{bc.ins_path(lang)}">{u["all"]} {ARROW}</a>
+    </div>
+    <ul class="post-grid">
+{cards}
+    </ul>
+  </div>
+</section>
+'''
+
+
 def tail(foot):
     return f'''{foot}
 
@@ -184,15 +229,13 @@ def service_page(lang, key, i):
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": plain, "itemListElement": [
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": html.unescape(t)}} for t, _ in p['inc']]}},
         crumbs_schema(trail),
-        {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]},
+        faq_schema(p['faq']),
     ]}
     inc = '\n'.join(f'''      <li class="sp-inc__item"><span class="mono sp-inc__n">{n:02d}</span><h3>{t}</h3><p>{d}</p></li>'''
                     for n, (t, d) in enumerate(p['inc'], 1))
     steps = '\n'.join(f'''      <li class="sp-step"><span class="mono sp-step__n">{n:02d}</span><h3>{t}</h3><p>{d}</p></li>'''
                       for n, (t, d) in enumerate(u['steps'], 1))
     who = '\n'.join(f'      <li>{w}</li>' for w in p['who'])
-    faq = '\n'.join(f'      <details><summary>{q}</summary><p>{a}</p></details>' for q, a in p['faq'])
     chips = ''.join(f'<li>{c}</li>' for c in CHIPS[lang][key])
     rel = '\n'.join(card(lang, ORDER.index(k) + 1, k, u['more']) for k in PAGES[key]['related'])
     body = f'''{nav}
@@ -256,18 +299,8 @@ def service_page(lang, key, i):
   </div>
 </section>
 
-<section class="faq" id="faq" data-theme="light">
-  <div class="wrap faq__wrap">
-    <div>
-      <p class="eyebrow mono"><span class="idx">04</span> {u["faq_eyebrow"]}</p>
-      <h2 class="h2">{u["faq_h2"]}</h2>
-    </div>
-    <div class="faq__list">
-{faq}
-    </div>
-  </div>
-</section>
-
+{faq_section(u["faq_h2"], p["faq"], ("04", u["faq_eyebrow"]))}
+{insights_section(lang, key)}
 {cta_band(lang, u, p["name"], key)}
 
 <section class="services sp-rel" data-theme="light">
@@ -303,6 +336,7 @@ def hub_page(lang):
              {"@type": "ListItem", "position": n, "url": SITE + path(lang, k), "name": html.unescape(PAGES[k][lang]['name'])}
              for n, k in enumerate(ORDER, 1)]}},
         crumbs_schema(trail),
+        faq_schema(u['hub_faq']),
     ]}
     cards = '\n'.join(card(lang, n, k, u['more']) for n, k in enumerate(ORDER, 1))
     body = f'''{nav}
@@ -334,6 +368,8 @@ def hub_page(lang):
     </div>
   </div>
 </section>
+
+{faq_section(u["hub_faq_h2"], u["hub_faq"], ("02", u["faq_eyebrow"]))}
 
 {cta_band(lang, u, u["services"], "hub")}
 </main>

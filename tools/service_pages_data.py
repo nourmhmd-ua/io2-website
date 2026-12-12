@@ -29,6 +29,16 @@ UI = {
         "hub_h1": "Growth marketing services in Oman and the GCC",
         "hub_intro": "io2 is a full-service growth marketing agency in Muscat. Pick one service or combine several: every one is planned with data, delivered by specialists and measured by the leads and sales it brings.",
         "hub_h2": "Nine services, one team",
+        # Hub FAQ (FAQPage schema). Every answer restates what the service pages, the homepage or the insights already say.
+        "hub_faq_h2": "Questions before you start",
+        "hub_faq": [
+            ("How much do io2's services cost?", "It depends on the scope: which services you need, the platforms, how much content you need each month, the languages and whether paid ads are included. We agree the scope with you before any price. The ad budget you spend on Google, Meta, TikTok or Snapchat is a separate line from the agency fee. The <a href=\"/#consultation\">free 30-minute consultation</a> is where we look at your goals and suggest a starting plan and budget before you commit. Our guide <a href=\"/insights/social-media-marketing-cost-oman/\">How much does social media marketing cost in Oman?</a> explains what drives the price."),
+            ("How long does it take to see results?", "It depends on the service. Paid campaigns start collecting data in the first weeks, and results improve over the following months as we keep testing. SEO technical fixes can help within weeks, but rankings for competitive searches usually take several months of steady work. A landing page can take a couple of weeks, and a full brand identity usually takes several weeks. We share a timeline at the start."),
+            ("Do you work in Arabic and English?", "Yes. Copy is written by native speakers of each language rather than translated word for word, Arabic websites are built as proper right-to-left pages, Arabic SEO keywords are researched separately, and AI agents hold conversations in both languages. The free consultation is also in Arabic or English."),
+            ("What are your contract terms?", "Terms follow the scope we agree with you before any price: the services, platforms, content volume, languages, ad management and the reports you receive. You can go through them in the free 30-minute consultation, which comes with no obligation to work with us."),
+            ("How do AI agents fit in with the other services?", "AI agents answer your customers on WhatsApp, Instagram, your website and phone lines in Arabic and English, take bookings, capture leads in your CRM and pass conversations to your team when a person is needed. Paired with ads and social media, they make sure the enquiries your campaigns bring get a reply at any hour. See <a href=\"/services/ai-agents/\">AI Agents &amp; Automation</a> and our <a href=\"/#packages\">Starter, Growth and Enterprise packages</a>."),
+            ("Can we start with just one service?", "Yes. Pick one service or combine several. Every one is planned with data, delivered by specialists and measured by the leads and sales it brings. We serve businesses in Oman, the UAE, Saudi Arabia, Qatar, Kuwait and Bahrain from Muscat."),
+        ],
     },
     "ar": {
         "home": "الرئيسية", "services": "الخدمات", "all": "كل الخدمات",
@@ -54,6 +64,15 @@ UI = {
         "hub_h1": "خدمات التسويق للنمو في عُمان والخليج",
         "hub_intro": "io2 وكالة تسويق للنمو متكاملة الخدمات في مسقط. اختر خدمة واحدة أو اجمع بين عدة خدمات، فكل خدمة تُخطَّط بالبيانات وينفّذها مختصون وتُقاس بالعملاء المحتملين والمبيعات التي تحققها.",
         "hub_h2": "تسع خدمات، فريق واحد",
+        "hub_faq_h2": "أسئلة قبل أن تبدأ",
+        "hub_faq": [
+            ("كم تكلفة خدمات io2؟", "يعتمد ذلك على النطاق: الخدمات التي تحتاجها، والمنصات، وكمية المحتوى شهريًا، واللغات، وهل تشمل الخدمة الإعلانات المدفوعة. نتفق معك على النطاق قبل أي سعر. ميزانية الإعلانات التي تُصرف على Google وMeta وTikTok وSnapchat بند منفصل عن رسوم الوكالة. في <a href=\"/ar/#consultation\">الاستشارة المجانية ومدتها 30 دقيقة</a> نراجع أهدافك ونقترح خطة بداية وميزانية قبل أي التزام. ويشرح دليلنا <a href=\"/ar/insights/social-media-marketing-cost-oman/\">كم تكلفة التسويق عبر السوشال ميديا في عُمان؟</a> ما الذي يحدد السعر."),
+            ("متى تظهر النتائج؟", "يعتمد ذلك على الخدمة. تبدأ الحملات المدفوعة بجمع البيانات في الأسابيع الأولى، وتتحسن النتائج في الأشهر التالية مع استمرار الاختبار. الإصلاحات التقنية في SEO قد تساعد خلال أسابيع، لكن الترتيب في عمليات البحث التنافسية يحتاج عادة إلى عدة أشهر من العمل المنتظم. صفحة الهبوط قد تستغرق أسبوعين تقريبًا، والهوية الكاملة تستغرق عادة عدة أسابيع. نشاركك جدولًا زمنيًا من البداية."),
+            ("هل تعملون بالعربية والإنجليزية؟", "نعم. يكتب النصوص متحدثون أصليون بكل لغة بدل الترجمة الحرفية، وتُبنى المواقع العربية كصفحات حقيقية من اليمين إلى اليسار، ونبحث الكلمات المفتاحية العربية في SEO بشكل منفصل، ويتحدث وكلاء الذكاء الاصطناعي باللغتين. والاستشارة المجانية متاحة بالعربية أو الإنجليزية."),
+            ("ما شروط التعاقد لديكم؟", "تتبع الشروط النطاق الذي نتفق عليه معك قبل أي سعر: الخدمات والمنصات وكمية المحتوى واللغات وإدارة الإعلانات والتقارير التي تستلمها. يمكنك مراجعتها معنا في الاستشارة المجانية ومدتها 30 دقيقة، دون أي التزام بالعمل معنا."),
+            ("كيف يتكامل وكلاء الذكاء الاصطناعي مع باقي الخدمات؟", "يرد وكلاء الذكاء الاصطناعي على عملائك عبر واتساب وإنستغرام وموقعك وخطوط الهاتف بالعربية والإنجليزية، ويأخذون الحجوزات، ويسجّلون العملاء المحتملين في نظام CRM، ويحوّلون المحادثة إلى فريقك عند الحاجة إلى شخص. ومع الإعلانات والسوشال ميديا، يضمنون أن تحصل الاستفسارات التي تجلبها حملاتك على رد في أي ساعة. اطّلع على <a href=\"/ar/services/ai-agents/\">وكلاء الذكاء الاصطناعي والأتمتة</a> و<a href=\"/ar/#packages\">باقات البداية والنمو والمؤسسات</a>."),
+            ("هل يمكن أن نبدأ بخدمة واحدة فقط؟", "نعم. اختر خدمة واحدة أو اجمع بين عدة خدمات، فكل خدمة تُخطَّط بالبيانات وينفّذها مختصون وتُقاس بالعملاء المحتملين والمبيعات التي تحققها. نخدم الشركات في عُمان والإمارات والسعودية وقطر والكويت والبحرين من مسقط."),
+        ],
     },
 }
 

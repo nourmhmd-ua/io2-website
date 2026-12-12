@@ -6,6 +6,9 @@ Each article answers one question buyers ask, in both languages, with a short "I
 Writing rules: no made-up prices, statistics or quotes. Numbers about io2's own campaigns come from
 tools/results_data.py (keep the two in step when the results are updated). No em dashes.
 Paragraphs may contain simple HTML (<a>, <strong>); escape & as &amp;. A section item that is a list is ("ul", [...]).
+"services" lists the matching service keys: the article shows them as related-service cards and each of those service pages
+links back to the article. "all_services": True lists a general article on every service page.
+"updated" is shown on the page as "Last updated" and used as dateModified: change it whenever the article's copy changes.
 
 AUTHOR: set "author" to a real person on the io2 team (name, EN/AR job title, optional photo and profile URL)
 to show a named author and Person schema. Until then articles are credited to the io2 team (Organization).
@@ -14,6 +17,150 @@ to show a named author and Person schema. Until then articles are credited to th
 AUTHOR = None  # e.g. {"name": "...", "name_ar": "...", "role_en": "Head of Growth", "role_ar": "...", "url": "https://www.linkedin.com/in/..."}
 
 ARTICLES = [
+    {
+        "slug": "how-to-choose-marketing-agency-oman",
+        "published": "2026-12-12", "updated": "2026-12-12",
+        "services": ["strategy", "social", "ads"],
+        "all_services": True,  # a general buying guide: listed on every service page, and its first section links to all nine
+        "en": {
+            "title": "How to Choose a Marketing Agency in Oman: 7 Questions",
+            "desc": "Choosing a marketing agency in Oman? Seven questions to ask about services, Arabic content, reporting, ad budgets, ownership, contract terms and proof.",
+            "h1": "How to choose a marketing agency in Oman: 7 questions to ask",
+            "kicker": "Buyer's guide",
+            "short": [
+                "Before you compare prices, compare answers. Ask every agency the same seven questions: what they do in-house, who writes your Arabic, how they measure results, how the ad budget is handled, who owns your accounts, what the scope and terms are, and what real work and numbers they can show.",
+                "Good answers are specific and in writing. Vague answers on reporting, ownership or the ad budget are the ones that cause problems later.",
+                "Judge an agency on the leads and sales its work brings and what each one costs, not on reach or likes alone.",
+            ],
+            "sections": [
+                ("1. Does the agency do the work you actually need?", [
+                    "Start with your goal (more enquiries, more online sales, a new launch) and check that the agency covers every step it needs. If content, ads and the website sit with three different suppliers, nobody owns the result across all three.",
+                    "Ask which of these the agency does with its own team, and which it passes to someone else:",
+                    ("ul", [
+                        "<a href=\"/services/social-media-marketing/\">Social media marketing</a>: strategy, content calendars and community management.",
+                        "<a href=\"/services/performance-marketing/\">Performance marketing and paid ads</a> on Google, Meta, TikTok and Snapchat.",
+                        "<a href=\"/services/seo/\">SEO and AI search</a>, in Arabic and English.",
+                        "<a href=\"/services/content-production/\">Content and video production</a>, including shoots and CGI.",
+                        "<a href=\"/services/branding/\">Branding and identity</a>.",
+                        "<a href=\"/services/web-design/\">Website design and development</a>.",
+                        "<a href=\"/services/email-crm-automation/\">Email, CRM and marketing automation</a>.",
+                        "<a href=\"/services/marketing-strategy/\">Marketing strategy and analytics</a>.",
+                        "<a href=\"/services/ai-agents/\">AI agents</a> that answer customers on WhatsApp, chat and phone.",
+                    ]),
+                ]),
+                ("2. Who writes your Arabic content, and is it written natively?", [
+                    "If your customers read Arabic and English, ask who writes the Arabic: a native writer, or a translation of the English. Copy written natively for each audience reads naturally; a word-for-word translation usually does not.",
+                    "The same applies to your website (proper right-to-left Arabic pages, not an automatic translation) and to SEO, because people search differently in Arabic and the keywords need their own research.",
+                ]),
+                ("3. How will results be measured and reported?", [
+                    "Ask to see a sample report before you sign. Reach, views and likes are useful signals, but they are not the goal. A useful report shows enquiries, WhatsApp conversations, leads and sales, and what each one cost.",
+                    "Ask when tracking is set up. It should be in place before the first rial of ad budget is spent (analytics, pixels and conversion tracking), otherwise nobody can say which campaigns brought the sales.",
+                ]),
+                ("4. Is the ad budget separate from the fee, and will you see the platform reports?", [
+                    "An agency quote usually has two parts: the agency fee for strategy, content and management, and the ad budget that is spent on Meta, Google, TikTok or Snapchat. Ask for them as separate lines.",
+                    "Ask whether you will have access to the ad platforms' own reports, so you can see exactly where the budget went. Our guide <a href=\"/insights/social-media-marketing-cost-oman/\">How much does social media marketing cost in Oman?</a> explains what drives the fee and how to compare quotes.",
+                ]),
+                ("5. Who owns the ad accounts, pages, website and content files?", [
+                    "Your ad accounts, social pages, website, domain, tracking and content files are business assets. Ask who owns each one, who has admin access, and what you receive if you stop working with the agency. Get the answer in writing.",
+                ]),
+                ("6. What exactly is in the scope, and what are the terms?", [
+                    "A clear scope makes quotes comparable. Ask for it in writing:",
+                    ("ul", [
+                        "Which platforms and channels are included.",
+                        "How many posts, reels, videos or pages each month, and of what type.",
+                        "Which languages, and who writes each one.",
+                        "Response hours for comments and messages, and who handles them after hours (a person or an <a href=\"/insights/whatsapp-ai-agent-business-oman/\">AI agent</a>).",
+                        "Whether ad management is included, and how often campaigns are reviewed.",
+                        "Which report you receive, and how often.",
+                        "The notice period if you want to stop.",
+                    ]),
+                ]),
+                ("7. Can they show real work and real numbers?", [
+                    "Ask to see work the agency made itself, and ask where any numbers come from. Results that come from the ad platforms' reports or from analytics, with the period they cover, are worth more than round figures with no source.",
+                    "Be careful with guarantees. Cost per lead and sales depend on the sector, the offer, the season, the creative and the audience, so an agency that promises a fixed result before it has seen your data is guessing.",
+                ]),
+                ("How io2 answers these questions", [
+                    "io2 is a growth marketing agency in Muscat serving businesses across Oman and the GCC. Our <a href=\"/services/\">nine services</a> are delivered by one team, in Arabic and English, with copy written natively in each language. We agree the scope before any price, report monthly on leads and sales, and publish combined results from our clients' ad accounts, taken from the ad platforms' own reports, on our <a href=\"/work/\">case studies and results</a> page.",
+                    "You can put all seven questions to us in a <a href=\"/#consultation\">free 30-minute consultation</a>, online or in Muscat, in Arabic or English, with no obligation to work with us.",
+                ]),
+            ],
+            "faq": [
+                ("Should I choose one agency for everything or a specialist for each channel?", "Either can work. One team keeps strategy, content, ads and reporting connected; specialists can go deeper in a single channel. What matters is that someone is responsible for results across all your channels, and that the reporting brings them together."),
+                ("What should I prepare before talking to agencies?", "Your goals, the channels you use today, what has and has not worked, a rough budget range, and access to your analytics and ad accounts if you have them. The more an agency can see, the more specific its answers can be."),
+                ("Is it a warning sign if an agency guarantees results?", "Be careful. Results depend on the sector, the offer, the season, the creative and the audience. An agency can commit to a clear plan, tracking and honest reporting; a fixed cost per lead or a ranking promised before it has seen your data is a guess."),
+                ("Does io2 offer a free consultation?", "Yes. Every business can book one free 30-minute consultation with io2's marketing and business experts, online or in Muscat, in Arabic or English, with no obligation."),
+            ],
+        },
+        "ar": {
+            "title": "كيف تختار وكالة تسويق في عُمان: 7 أسئلة تطرحها",
+            "desc": "تبحث عن وكالة تسويق في عُمان؟ سبعة أسئلة تطرحها عن الخدمات والمحتوى العربي والتقارير وميزانية الإعلانات والملكية وشروط التعاقد والأعمال الحقيقية.",
+            "h1": "كيف تختار وكالة تسويق في عُمان: 7 أسئلة تطرحها قبل التعاقد",
+            "kicker": "دليل الاختيار",
+            "short": [
+                "قبل أن تقارن الأسعار، قارن الإجابات. اطرح على كل وكالة الأسئلة السبعة نفسها: ماذا تنفذ بفريقها، ومن يكتب محتواك العربي، وكيف تقيس النتائج، وكيف تُدار ميزانية الإعلانات، ومن يملك حساباتك، وما النطاق والشروط، وما الأعمال والأرقام الحقيقية التي تستطيع أن تريك إياها.",
+                "الإجابات الجيدة محددة ومكتوبة. أما الإجابات المبهمة عن التقارير أو الملكية أو ميزانية الإعلانات فهي التي تسبب المشاكل لاحقًا.",
+                "احكم على الوكالة بالعملاء المحتملين والمبيعات التي يجلبها عملها وتكلفة كل منها، لا بالوصول والإعجابات وحدها.",
+            ],
+            "sections": [
+                ("1. هل تقدّم الوكالة العمل الذي تحتاجه فعلًا؟", [
+                    "ابدأ بهدفك (استفسارات أكثر، أو مبيعات إلكترونية أكثر، أو إطلاق جديد) وتأكد أن الوكالة تغطي كل خطوة يحتاجها. إذا كان المحتوى عند مورّد والإعلانات عند آخر والموقع عند ثالث، فلا أحد مسؤول عن النتيجة عبر الثلاثة.",
+                    "اسأل أيًا من هذه الخدمات تنفذه الوكالة بفريقها، وأيها تسلّمه لجهة أخرى:",
+                    ("ul", [
+                        "<a href=\"/ar/services/social-media-marketing/\">التسويق عبر السوشال ميديا</a>: الاستراتيجية وتقويم المحتوى وإدارة المجتمع.",
+                        "<a href=\"/ar/services/performance-marketing/\">التسويق بالأداء والإعلانات المدفوعة</a> على Google وMeta وTikTok وSnapchat.",
+                        "<a href=\"/ar/services/seo/\">تحسين محركات البحث والبحث بالذكاء الاصطناعي</a>، بالعربية والإنجليزية.",
+                        "<a href=\"/ar/services/content-production/\">صناعة المحتوى والفيديو</a>، بما في ذلك التصوير وCGI.",
+                        "<a href=\"/ar/services/branding/\">الهوية التجارية</a>.",
+                        "<a href=\"/ar/services/web-design/\">تصميم المواقع وتطويرها</a>.",
+                        "<a href=\"/ar/services/email-crm-automation/\">التسويق بالبريد وCRM والأتمتة</a>.",
+                        "<a href=\"/ar/services/marketing-strategy/\">الاستراتيجية التسويقية والتحليلات</a>.",
+                        "<a href=\"/ar/services/ai-agents/\">وكلاء الذكاء الاصطناعي</a> الذين يردون على العملاء عبر واتساب والدردشة والهاتف.",
+                    ]),
+                ]),
+                ("2. من يكتب محتواك العربي، وهل يُكتب أصلًا بالعربية؟", [
+                    "إذا كان عملاؤك يقرؤون العربية والإنجليزية، فاسأل من يكتب المحتوى العربي: كاتب عربي أصيل، أم ترجمة للنص الإنجليزي؟ النص المكتوب أصلًا لكل جمهور يُقرأ بشكل طبيعي، أما الترجمة الحرفية فغالبًا لا.",
+                    "ينطبق الأمر نفسه على موقعك (صفحات عربية حقيقية من اليمين إلى اليسار، لا ترجمة آلية) وعلى SEO، لأن الناس يبحثون بالعربية بطريقة مختلفة وتحتاج الكلمات المفتاحية العربية إلى بحث خاص بها.",
+                ]),
+                ("3. كيف ستُقاس النتائج ويُرفع التقرير عنها؟", [
+                    "اطلب نموذج تقرير قبل التوقيع. الوصول والمشاهدات والإعجابات مؤشرات مفيدة، لكنها ليست الهدف. التقرير المفيد يعرض الاستفسارات ومحادثات واتساب والعملاء المحتملين والمبيعات، وتكلفة كل منها.",
+                    "اسأل متى يُعدّ التتبع. يجب أن يكون جاهزًا قبل صرف أول ريال من ميزانية الإعلانات (التحليلات والبكسل وتتبع التحويلات)، وإلا فلن يستطيع أحد أن يعرف أي الحملات جلبت المبيعات.",
+                ]),
+                ("4. هل ميزانية الإعلانات منفصلة عن الرسوم، وهل سترى تقارير المنصات؟", [
+                    "عرض سعر الوكالة يتكون عادة من جزأين: رسوم الوكالة مقابل الاستراتيجية والمحتوى والإدارة، وميزانية الإعلانات التي تُصرف على Meta وGoogle وTikTok وSnapchat. اطلب كلًا منهما كبند منفصل.",
+                    "اسأل هل ستتمكن من الاطلاع على تقارير المنصات الإعلانية نفسها، لترى أين صُرفت الميزانية بالضبط. يشرح دليلنا <a href=\"/ar/insights/social-media-marketing-cost-oman/\">كم تكلفة التسويق عبر السوشال ميديا في عُمان؟</a> ما الذي يحدد الرسوم وكيف تقارن العروض.",
+                ]),
+                ("5. من يملك الحسابات الإعلانية والصفحات والموقع وملفات المحتوى؟", [
+                    "حساباتك الإعلانية وصفحاتك على السوشال ميديا وموقعك ونطاقه وأدوات التتبع وملفات المحتوى أصول تخص نشاطك. اسأل من يملك كلًا منها، ومن لديه صلاحية المدير، وماذا تستلم إن توقفت عن العمل مع الوكالة. واطلب الإجابة مكتوبة.",
+                ]),
+                ("6. ما الذي يشمله النطاق بالضبط، وما الشروط؟", [
+                    "النطاق الواضح يجعل العروض قابلة للمقارنة. اطلبه مكتوبًا:",
+                    ("ul", [
+                        "المنصات والقنوات المشمولة.",
+                        "عدد المنشورات أو الريلز أو الفيديوهات أو الصفحات شهريًا، ونوعها.",
+                        "اللغات، ومن يكتب كل لغة.",
+                        "ساعات الرد على التعليقات والرسائل، ومن يتولاها خارج ساعات العمل (شخص أو <a href=\"/ar/insights/whatsapp-ai-agent-business-oman/\">وكيل ذكاء اصطناعي</a>).",
+                        "هل تشمل الخدمة إدارة الإعلانات، وكم مرة تُراجع الحملات.",
+                        "التقرير الذي ستستلمه، وكم مرة.",
+                        "مدة الإشعار إن أردت التوقف.",
+                    ]),
+                ]),
+                ("7. هل تستطيع أن تريك أعمالًا وأرقامًا حقيقية؟", [
+                    "اطلب رؤية أعمال صنعتها الوكالة بنفسها، واسأل من أين تأتي الأرقام. النتائج المأخوذة من تقارير المنصات الإعلانية أو من أدوات التحليل، مع الفترة التي تغطيها، أهم من أرقام مدوّرة بلا مصدر.",
+                    "احذر من الضمانات. تكلفة العميل المحتمل والمبيعات تعتمد على القطاع والعرض والموسم والإبداع والجمهور، فالوكالة التي تعد بنتيجة ثابتة قبل أن ترى بياناتك تخمّن.",
+                ]),
+                ("كيف تجيب io2 عن هذه الأسئلة", [
+                    "io2 وكالة تسويق للنمو في مسقط تخدم الشركات في عُمان والخليج. يقدّم <a href=\"/ar/services/\">خدماتنا التسع</a> فريق واحد بالعربية والإنجليزية، ويُكتب المحتوى أصلًا بكل لغة. نتفق على النطاق قبل أي سعر، ونرفع تقارير شهرية مرتبطة بالعملاء المحتملين والمبيعات، وننشر نتائج مجمّعة من حسابات إعلانات عملائنا، مأخوذة من تقارير المنصات الإعلانية نفسها، في صفحة <a href=\"/ar/work/\">دراسات الحالة والنتائج</a>.",
+                    "يمكنك أن تطرح علينا الأسئلة السبعة كلها في <a href=\"/ar/#consultation\">استشارة مجانية مدتها 30 دقيقة</a>، عبر الإنترنت أو في مسقط، بالعربية أو الإنجليزية، دون أي التزام بالعمل معنا.",
+                ]),
+            ],
+            "faq": [
+                ("هل أختار وكالة واحدة لكل شيء أم متخصصًا لكل قناة؟", "كلاهما قد ينجح. الفريق الواحد يربط الاستراتيجية والمحتوى والإعلانات والتقارير، والمتخصصون قد يتعمقون أكثر في قناة واحدة. المهم أن يكون هناك من هو مسؤول عن النتائج عبر كل قنواتك، وأن تجمعها التقارير في مكان واحد."),
+                ("ماذا أجهّز قبل التحدث مع الوكالات؟", "أهدافك، والقنوات التي تستخدمها اليوم، وما نجح وما لم ينجح، ونطاقًا تقريبيًا للميزانية، وصلاحية الاطلاع على أدوات التحليل والحسابات الإعلانية إن وُجدت. كلما رأت الوكالة أكثر، كانت إجاباتها أدق."),
+                ("هل ضمان النتائج علامة تحذير؟", "كن حذرًا. النتائج تعتمد على القطاع والعرض والموسم والإبداع والجمهور. تستطيع الوكالة أن تلتزم بخطة واضحة وتتبع دقيق وتقارير صادقة، أما تكلفة ثابتة للعميل المحتمل أو ترتيب مضمون قبل رؤية بياناتك فهو تخمين."),
+                ("هل تقدّم io2 استشارة مجانية؟", "نعم. يمكن لكل نشاط تجاري حجز استشارة مجانية واحدة مدتها 30 دقيقة مع خبراء التسويق والأعمال في io2، عبر الإنترنت أو في مسقط، بالعربية أو الإنجليزية، دون أي التزام."),
+            ],
+        },
+    },
     {
         "slug": "social-media-marketing-cost-oman",
         "published": "2026-12-05", "updated": "2026-12-05",
@@ -299,8 +446,9 @@ ARTICLES = [
 UI = {
     "en": {
         "home": "Home", "insights": "Insights", "short": "In short", "faq_h2": "Questions people also ask",
-        "by": "By", "team": "the io2 team", "published": "Published", "updated": "Updated",
+        "by": "By", "team": "the io2 team", "published": "Published", "updated": "Last updated",
         "related": "Related services", "more": "More insights", "read": "Read the article",
+        "svc_related": "Related insights", "all": "All insights",
         "hub_title": "Marketing Insights for Oman and the GCC | io2",
         "hub_desc": "Practical answers on marketing in Oman and the GCC from io2 in Muscat: costs, AI agents, social media, SEO and paid ads, in English and Arabic.",
         "hub_h1": "Marketing insights for Oman and the GCC",
@@ -311,8 +459,9 @@ UI = {
     },
     "ar": {
         "home": "الرئيسية", "insights": "مقالات", "short": "باختصار", "faq_h2": "أسئلة يطرحها الناس أيضًا",
-        "by": "بقلم", "team": "فريق io2", "published": "نُشر في", "updated": "حُدّث في",
+        "by": "بقلم", "team": "فريق io2", "published": "نُشر في", "updated": "آخر تحديث",
         "related": "خدمات ذات صلة", "more": "مقالات أخرى", "read": "اقرأ المقال",
+        "svc_related": "مقالات ذات صلة", "all": "كل المقالات",
         "hub_title": "مقالات تسويقية لعُمان والخليج | io2",
         "hub_desc": "إجابات عملية عن التسويق في عُمان والخليج من io2 في مسقط: التكاليف ووكلاء الذكاء الاصطناعي والسوشال ميديا وSEO والإعلانات، بالعربية والإنجليزية.",
         "hub_h1": "مقالات تسويقية لعُمان والخليج",

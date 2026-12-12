@@ -41,12 +41,14 @@ Booking uses https://calendly.com/io2agency/30min, set once per page in
 - Copy lives in `tools/service_pages_data.py` (intro, what's included, who it's for, FAQ, related services). Edit there, then run the build.
 - `tools/build_services.py` generates the pages and copies the nav, mobile menu and footer from the built home pages, so they stay in sync.
 - Each page has Service + BreadcrumbList + FAQPage schema, hreflang pairs and is listed in `sitemap.xml`.
+- The hub (`/services/`) has its own FAQ (cost, timelines, languages, contract terms, AI agents) with FAQPage schema: `UI[lang]["hub_faq"]` in `tools/service_pages_data.py`.
+- Each service page lists its matching insights ("Related insights"): every article whose `services` includes that service, plus articles marked `all_services`.
 - Script: `page.js` (no GSAP): nav, menu, dark/light mode, Calendly popup (utm_content `service-<key>-hero|cta`), scroll reveal, GA4 `consultation_booked` and `whatsapp_click` with `service_page`.
 - The home page service cards and footer link to these pages; `404.html` sends old service URLs to the matching page.
 
 ## Case studies, results and reviews (/work/)
 `tools/build_content.py` builds `/work/` (selected work + the combined campaign results from `tools/results_data.py`) and one page per case study, EN + AR, with Article, VideoObject and BreadcrumbList schema.
-- Case copy lives in `tools/cases_data.py`. Each case only states what is visible in its video or already on the site. Add `brief`, `results` (with `source`) and `quote` when io2 has real, approved material; each section appears only when its field is filled. A quote is also published as a schema.org Review.
+- Case copy lives in `tools/cases_data.py`. `published` / `updated` per case are shown on the page and used in the Article schema; bump `updated` when a case's copy changes. The `/work/` hub FAQ is `UI[lang]["hub_faq"]` in the same file. Each case only states what is visible in its video or already on the site. Add `brief`, `results` (with `source`) and `quote` when io2 has real, approved material; each section appears only when its field is filled. A quote is also published as a schema.org Review.
 - Client reviews: `tools/reviews_data.py`. Empty = no reviews section and no rating markup. Add only real reviews you have permission to publish; the hub then shows them with Review + AggregateRating schema.
 - Homepage "Work" reel links to `/work/`; the footer "Explore" column links to case studies, insights and design.
 
@@ -54,7 +56,8 @@ Booking uses https://calendly.com/io2agency/30min, set once per page in
 Bilingual articles in `tools/insights_data.py` (one entry = an English and an Arabic page at the same slug, hreflang-paired). Each has an "In short" answer box, sections, an FAQ (FAQPage schema), BlogPosting schema and related-service links.
 - Set `AUTHOR` to a real team member to show a named author with Person schema (until then articles are credited to the io2 team).
 - No made-up prices or statistics: figures about io2's own campaigns come from `tools/results_data.py`.
-- New articles are added to the sitemap and hub automatically; also add them to `llms.txt`.
+- New articles are added to the sitemap, the hub and the matching service pages automatically; also add them to `llms.txt` (English and Arabic URL).
+- Every article shows "Published" and "Last updated": bump `updated` whenever its copy changes.
 
 ## Listings and reviews
 `marketing/listings-kit.md`: profile copy (EN + AR), the list of directories, a roundup pitch and review-request messages. Note: GitHub Pages also serves this file publicly.
