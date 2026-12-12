@@ -11,7 +11,7 @@ Slogan: "From input to impact." Contact: contact@io2.agency · WhatsApp +968 772
 
 ## Services
 
-Each service has its own page in English and in Arabic (same path under /ar/, e.g. https://io2.agency/ar/services/seo/). Overview: [All services](https://io2.agency/services/).
+Each service has its own page in English and in Arabic (same path under /ar/, e.g. https://io2.agency/ar/services/seo/). Overview: [All services](https://io2.agency/services/), with an FAQ on cost, timelines, languages, contract terms and AI agents.
 
 - [Social Media Marketing](https://io2.agency/services/social-media-marketing/): Strategy, content calendars, community management and paid social on Instagram, TikTok, Snapchat, LinkedIn and X
 - [Performance Marketing & Paid Ads](https://io2.agency/services/performance-marketing/): Google, Meta, TikTok and Snapchat campaigns with conversion-rate optimisation
@@ -36,8 +36,11 @@ Every page is also in Arabic under /ar/ (e.g. https://io2.agency/ar/work/).
 ## Insights (English and Arabic)
 
 - [All insights](https://io2.agency/insights/): Practical answers about marketing in Oman and the GCC
+- [How to choose a marketing agency in Oman: 7 questions to ask](https://io2.agency/insights/how-to-choose-marketing-agency-oman/): What to ask before you sign: services covered in-house, native Arabic content, how results are measured, ad budget and platform reports, ownership of accounts and files, scope and contract terms, and proof of real work
+- [كيف تختار وكالة تسويق في عُمان: 7 أسئلة تطرحها قبل التعاقد](https://io2.agency/ar/insights/how-to-choose-marketing-agency-oman/): Arabic version of the agency buyer's guide
 - [How much does social media marketing cost in Oman?](https://io2.agency/insights/social-media-marketing-cost-oman/): What agency fees cover, what drives the price, and real cost-per-result figures from io2 campaigns ($0.61 to $1.72 per WhatsApp conversation, $0.03 per link click)
 - [WhatsApp AI agents for businesses in Oman](https://io2.agency/insights/whatsapp-ai-agent-business-oman/): What a WhatsApp AI agent does, what you need to launch one, handover to staff and how to measure it
+- Arabic versions: [كم تكلفة التسويق عبر السوشال ميديا في عُمان؟](https://io2.agency/ar/insights/social-media-marketing-cost-oman/) · [وكلاء الذكاء الاصطناعي على واتساب للشركات في عُمان](https://io2.agency/ar/insights/whatsapp-ai-agent-business-oman/)
 
 ## AI agent packages
 

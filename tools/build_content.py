@@ -4,7 +4,7 @@
 Run after build_services.py (build.sh does this)."""
 import html, json, math, re, shutil
 import build_services as bs
-from build_services import SITE, ARROW, base, chrome, head, tail, crumbs_schema, crumbs_html, card, write, path as svc_path
+from build_services import SITE, ARROW, base, chrome, head, tail, crumbs_schema, crumbs_html, card, write, faq_schema, faq_section, path as svc_path
 from service_pages_data import ORDER, PAGES as SVC_PAGES
 import cases_data as cd
 import insights_data as idata
@@ -37,6 +37,12 @@ def other(lang):
 
 def svc_name(lang, key):
     return SVC_PAGES[key][lang]['name']
+
+
+def svc_ref(lang, key):
+    """Points at the Service node on the matching service page (its @id is <page url>#service, see build_services.service_page)."""
+    url = SITE + svc_path(lang, key)
+    return {"@type": "Service", "@id": url + "#service", "name": plain(svc_name(lang, key)), "url": url}
 
 
 def check(page, where):
@@ -123,12 +129,11 @@ def case_page(lang, c):
                "uploadDate": VIDEO_DATE, "duration": f"PT{sec}S", "inLanguage": lang, "publisher": AGENCY}
               for v, sec, n in c["videos"]]
     art = {"@type": "Article", "@id": url + "#article", "headline": plain(p['h1']), "description": plain(p['desc']),
-           "url": url, "inLanguage": lang, "datePublished": "2026-12-05", "dateModified": "2026-12-05",
+           "url": url, "inLanguage": lang, "datePublished": c["published"], "dateModified": c["updated"],
            "image": f"{SITE}/assets/work/{c['videos'][0][0]}.webp", "author": AGENCY, "publisher": AGENCY,
            "mainEntityOfPage": url, "video": videos,
-           "about": [{"@type": "Service", "name": plain(svc_name(lang, k)), "url": SITE + svc_path(lang, k)} for k in c["services"]]}
-    if c["client"]:
-        art["mentions"] = {"@type": "Organization", "name": c["client"][i]}
+           "about": [svc_ref(lang, k) for k in c["services"]],
+           "mentions": [AGENCY] + ([{"@type": "Organization", "name": c["client"][i]}] if c["client"] else [])}
     graph = [art, crumbs_schema(trail)]
     if c.get("quote"):
         q = c["quote"]
@@ -142,7 +147,7 @@ def case_page(lang, c):
       <div><dt class="mono">{u["client"]}</dt><dd>{p["client_label"]}</dd></div>
       <div><dt class="mono">{u["format"]}</dt><dd>{u["format_v"]}, {u["seconds"].format(n=total) if len(c["videos"]) == 1 else " + ".join(u["seconds"].format(n=s) for _, s, _ in c["videos"])}</dd></div>
       <div><dt class="mono">{u["services"]}</dt><dd>{svc_links}</dd></div>
-    </dl>'''
+    </dl>{dates(lang, c["published"], c["updated"])}'''
     figs = '\n'.join(f'''      <figure class="case-video">
         <video controls playsinline preload="none" poster="/assets/work/{v}.webp" width="720" height="1280" aria-label="{esc(n[i])}">
           <source src="/assets/work/{v}.mp4" type="video/mp4">
@@ -239,7 +244,7 @@ def work_hub(lang):
               "mainEntity": {"@type": "ItemList", "itemListElement": [
                   {"@type": "ListItem", "position": n, "url": SITE + work_path(lang, c["slug"]), "name": plain(c[lang]['h1'])}
                   for n, c in enumerate(cd.CASES, 1)]}},
-             crumbs_schema(trail)]
+             crumbs_schema(trail), faq_schema(u['hub_faq'])]
     reviews = ''
     if REVIEWS:
         rated = [r["rating"] for r in REVIEWS if r.get("rating")]
@@ -279,6 +284,8 @@ def work_hub(lang):
 
 {res}
 {reviews}
+{faq_section(u["hub_faq_h2"], u["hub_faq"])}
+
 {cta(lang, u["cta_h2"], u["cta_p"], "work-hub")}'''
     warn_len(f'{lang}/work', u['hub_title'], u['hub_desc'])
     return page(lang, u['hub_title'], u['hub_desc'], url, alt, schema, body)
@@ -302,6 +309,13 @@ def fmt_date(d, lang):
     months = (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
               ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'])
     return f'{int(day)} {months[1 if lang == "ar" else 0][int(m) - 1]} {y}'
+
+
+def dates(lang, published, updated, extra=''):
+    """Visible published / last-updated line (case studies and insights). Labels come from insights_data.UI."""
+    u = idata.UI[lang]
+    return (f'\n    <p class="post-meta mono">{extra}{u["published"]} <time datetime="{published}">{fmt_date(published, lang)}</time>'
+            f' · {u["updated"]} <time datetime="{updated}">{fmt_date(updated, lang)}</time></p>')
 
 
 def author(lang):
@@ -346,10 +360,9 @@ def article_page(lang, a):
          "url": url, "mainEntityOfPage": url, "inLanguage": lang, "datePublished": a['published'], "dateModified": a['updated'],
          "author": who_schema, "publisher": AGENCY, "image": SITE + "/og-image.png", "wordCount": words(a, lang),
          "isPartOf": {"@type": "Blog", "@id": SITE + ins_path(lang) + "#blog"},
-         "about": [{"@type": "Service", "name": plain(svc_name(lang, k)), "url": SITE + svc_path(lang, k)} for k in a['services']],
+         "about": [svc_ref(lang, k) for k in a['services']], "mentions": [AGENCY],
          "abstract": plain(' '.join(p['short']))},
-        {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in p['faq']]},
+        faq_schema(p['faq']),
         crumbs_schema(trail),
     ]}
     short = '\n'.join(f'        <li>{x}</li>' for x in p['short'])
@@ -369,8 +382,7 @@ def article_page(lang, a):
     </ul>
   </div>
 </section>''' if more else ''
-    meta = f'''
-    <p class="post-meta mono">{u["by"]} {who} · {u["published"]} <time datetime="{a["published"]}">{fmt_date(a["published"], lang)}</time>{f' · {u["updated"]} <time datetime="{a["updated"]}">{fmt_date(a["updated"], lang)}</time>' if a["updated"] != a["published"] else ''} · {u["minutes"].format(n=mins)}</p>'''
+    meta = dates(lang, a["published"], a["updated"], f'{u["by"]} {who} · ').replace('</p>', f' · {u["minutes"].format(n=mins)}</p>')
     body = f'''{hero(lang, trail, p["kicker"], p["h1"], plain(p["desc"]), meta)}
 
 <article class="prose-sec" data-theme="light">
