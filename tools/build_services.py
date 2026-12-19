@@ -6,7 +6,8 @@ Run after build_ar.py (build.sh does this)."""
 import html, json, os, re, shutil
 from urllib.parse import quote
 from services_data import ICONS, EN as SVC_EN, AR as SVC_AR, SLUGS
-from service_pages_data import ORDER, UI, PAGES
+from service_pages_data import ORDER, UI, PAGES, DATES
+from home_content import dates
 import design_data
 
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
@@ -228,6 +229,9 @@ def service_page(lang, key, i):
          "areaServed": [{"@type": "Country", "name": c} for c in COUNTRIES],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": plain, "itemListElement": [
              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": html.unescape(t)}} for t, _ in p['inc']]}},
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": html.unescape(p['title']), "inLanguage": lang,
+         "datePublished": DATES[key]['published'], "dateModified": DATES[key]['updated'],
+         "isPartOf": {"@id": SITE + "/#website"}, "mainEntity": {"@id": url + "#service"}},
         crumbs_schema(trail),
         faq_schema(p['faq']),
     ]}
@@ -259,7 +263,7 @@ def service_page(lang, key, i):
       </div>
       <div class="sp-hero__badge" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[key]}</svg></div>
     </div>
-    <ul class="chips sp-hero__chips">{chips}</ul>
+    <ul class="chips sp-hero__chips">{chips}</ul>{dates(lang, DATES[key]["published"], DATES[key]["updated"])}
   </div>
 </section>
 
@@ -402,6 +406,7 @@ def design_page(lang):
         {"@type": "Person", "@id": SITE + "/design/#mostafa-aboulnour", "name": design_data.CREDIT[0],
          "jobTitle": "Art Director", "image": f"{SITE}/assets/team/mostafa-aboulnour.webp", "worksFor": {"@id": SITE + "/#agency"}},
         crumbs_schema(trail),
+        faq_schema(p['faq']),
     ]}
     d = design_data.AR if lang == 'ar' else design_data.EN
     section = design_data.render(d, '/assets/', page=True)
@@ -441,6 +446,8 @@ def design_page(lang):
 </section>
 
 {section}
+
+{faq_section(p["faq_h2"], p["faq"])}
 
 <section class="sp-cta" data-theme="yellow">
   <div class="wrap sp-cta__in">

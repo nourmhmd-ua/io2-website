@@ -28,7 +28,8 @@
 [dir="rtl"] .nav { padding: 10px 22px 10px 10px; }
 [dir="rtl"] .nav__links { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .menu { clip-path: circle(0% at 44px 44px); }
-[dir="rtl"] .menu-open .menu { clip-path: circle(150% at 44px 44px); }
+/* dir="rtl" and .menu-open are both on <html>, so the two selectors are joined (a descendant selector never matched) */
+[dir="rtl"].menu-open .menu { clip-path: circle(150% at 44px 44px); }
 @media (max-width: 900px) {
   [dir="rtl"] .nav { padding: 8px 20px 8px 8px; }
   [dir="rtl"] .lang-switch { margin-left: 0; margin-right: auto; }
