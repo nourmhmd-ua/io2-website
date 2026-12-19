@@ -1,34 +1,21 @@
 """Generate the proof and content pages, EN + AR, with the same head, nav, menu and footer as the service pages:
   /work/, /work/<slug>/, /ar/work/, /ar/work/<slug>/              case studies + combined results (tools/cases_data.py, results_data.py, reviews_data.py)
   /insights/, /insights/<slug>/, /ar/insights/, /ar/insights/<slug>/  bilingual insights blog (tools/insights_data.py)
+  /sitemap/, /ar/sitemap/                                          plain HTML site index: every page, by section (linked from the footer)
 Run after build_services.py (build.sh does this)."""
 import html, json, math, re, shutil
 import build_services as bs
 from build_services import SITE, ARROW, base, chrome, head, tail, crumbs_schema, crumbs_html, card, write, faq_schema, faq_section, path as svc_path
 from service_pages_data import ORDER, PAGES as SVC_PAGES
 import cases_data as cd
+import design_data
 import insights_data as idata
 import results_data
 from reviews_data import REVIEWS
+from home_content import plain, esc, work_path, ins_path, words, case_card, article_card, fmt_date, dates  # shared with the home page sections
 
 AGENCY = {"@id": SITE + "/#agency"}
 VIDEO_DATE = "2026-10-29T12:00:00+04:00"  # same uploadDate as the home page's portfolio video list (tools/work_data.py)
-
-
-def plain(s):
-    return html.unescape(re.sub(r'<[^>]+>', '', s))
-
-
-def esc(s):
-    return html.escape(html.unescape(s), quote=True)
-
-
-def work_path(lang, slug=None):
-    return base(lang) + 'work/' + (slug + '/' if slug else '')
-
-
-def ins_path(lang, slug=None):
-    return base(lang) + 'insights/' + (slug + '/' if slug else '')
 
 
 def other(lang):
@@ -106,17 +93,6 @@ def review_schema(r, lang):
             "author": {"@type": "Person", "name": r["name"], **({"worksFor": {"@type": "Organization", "name": r["company"]}} if r.get("company") else {})},
             **({"reviewRating": {"@type": "Rating", "ratingValue": r["rating"], "bestRating": 5}} if r.get("rating") else {}),
             **({"datePublished": r["date"]} if r.get("date") else {})}
-
-
-def case_card(lang, c):
-    p = c[lang]
-    v = c["videos"][0][0]
-    return f'''      <li class="case-card">
-        <a href="{work_path(lang, c["slug"])}">
-          <img src="/assets/work/{v}.webp" alt="{esc(c["videos"][0][2][1 if lang == "ar" else 0])}" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="case-card__meta"><span class="mono case-card__tag">{cd.TAGS[c["tag"]][1 if lang == "ar" else 0]}</span><span class="case-card__title">{p["name"]}</span><span class="case-card__more">{cd.UI[lang]["read"]} {ARROW}</span></span>
-        </a>
-      </li>'''
 
 
 def case_page(lang, c):
@@ -293,31 +269,6 @@ def work_hub(lang):
 
 # ---------------------------------------------------------------- insights
 
-def words(a, lang):
-    p = a[lang]
-    parts = p['short'] + [p['h1']]
-    for h2, items in p['sections']:
-        parts.append(h2)
-        for x in items:
-            parts += x[1] if isinstance(x, tuple) else [x]
-    parts += [q + ' ' + t for q, t in p['faq']]
-    return len(plain(' '.join(parts)).split())
-
-
-def fmt_date(d, lang):
-    y, m, day = d.split('-')
-    months = (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-              ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'])
-    return f'{int(day)} {months[1 if lang == "ar" else 0][int(m) - 1]} {y}'
-
-
-def dates(lang, published, updated, extra=''):
-    """Visible published / last-updated line (case studies and insights). Labels come from insights_data.UI."""
-    u = idata.UI[lang]
-    return (f'\n    <p class="post-meta mono">{extra}{u["published"]} <time datetime="{published}">{fmt_date(published, lang)}</time>'
-            f' · {u["updated"]} <time datetime="{updated}">{fmt_date(updated, lang)}</time></p>')
-
-
 def author(lang):
     A = idata.AUTHOR
     if not A:
@@ -328,19 +279,6 @@ def author(lang):
     name = A.get('name_ar', A['name']) if lang == 'ar' else A['name']
     role = A.get('role_ar' if lang == 'ar' else 'role_en')
     return person, name + (f', {role}' if role else '')
-
-
-def article_card(lang, a):
-    p, u = a[lang], idata.UI[lang]
-    mins = max(1, math.ceil(words(a, lang) / 200))
-    return f'''      <li class="post-card">
-        <a href="{ins_path(lang, a["slug"])}">
-          <span class="mono post-card__kicker">{p["kicker"]} · {u["minutes"].format(n=mins)}</span>
-          <span class="post-card__title">{p["h1"]}</span>
-          <span class="post-card__desc">{p["desc"]}</span>
-          <span class="post-card__more">{u["read"]} {ARROW}</span>
-        </a>
-      </li>'''
 
 
 def block(x):
@@ -438,7 +376,7 @@ def insights_hub(lang):
          "inLanguage": lang, "publisher": AGENCY,
          "blogPost": [{"@type": "BlogPosting", "headline": plain(a[lang]['h1']), "url": SITE + ins_path(lang, a['slug']),
                        "datePublished": a['published'], "dateModified": a['updated']} for a in idata.ARTICLES]},
-        crumbs_schema(trail)]}
+        crumbs_schema(trail), faq_schema(u['hub_faq'])]}
     cards = '\n'.join(article_card(lang, a) for a in idata.ARTICLES)
     body = f'''{hero(lang, trail, u["insights"], u["hub_h1"], u["hub_intro"])}
 
@@ -450,13 +388,77 @@ def insights_hub(lang):
   </div>
 </section>
 
+{faq_section(u["hub_faq_h2"], u["hub_faq"])}
+
 {cta(lang, u["cta_h2"], u["cta_p"], "insights-hub")}'''
     warn_len(f'{lang}/insights', u['hub_title'], u['hub_desc'])
     return page(lang, u['hub_title'], u['hub_desc'], url, alt, schema, body)
 
 
+# ---------------------------------------------------------------- site index (/sitemap/)
+
+SITE_INDEX = {
+    "en": {"title": "Site Index: Every Page on io2.agency | io2",
+           "desc": "Every page on io2.agency in one list, by section: services, case studies, insights and design work. Each page is also in Arabic.",
+           "crumb": "Site index", "h1": "Site index",
+           "intro": "Every page on this site, grouped by section. Each page is also available in Arabic.",
+           "main": "Main pages", "home": "Home", "other": "This index in Arabic", "other_t": "فهرس الموقع بالعربية",
+           "xml": "For search engines: the XML sitemap"},
+    "ar": {"title": "فهرس الموقع: كل صفحات io2.agency | io2",
+           "desc": "كل صفحات io2.agency في قائمة واحدة حسب القسم: الخدمات ودراسات الحالة والمقالات وأعمال التصميم. كل صفحة متاحة بالإنجليزية أيضًا.",
+           "crumb": "فهرس الموقع", "h1": "فهرس الموقع",
+           "intro": "كل صفحات هذا الموقع، مرتبة حسب القسم. كل صفحة متاحة بالإنجليزية أيضًا.",
+           "main": "الصفحات الرئيسية", "home": "الرئيسية", "other": "هذا الفهرس بالإنجليزية", "other_t": "Site index in English",
+           "xml": "لمحركات البحث: خريطة الموقع بصيغة XML"},
+}
+
+
+def site_index_sections(lang):
+    """(heading, [(name, path), ...]) for every page of the site in one language, in sitemap order."""
+    t, b = SITE_INDEX[lang], base(lang)
+    svc_ui, dp = bs.UI[lang], design_data.PAGE[lang]
+    return [
+        (t["main"], [(t["home"], b), (svc_ui["services"], svc_path(lang)), (cd.UI[lang]["work"], work_path(lang)),
+                     (idata.UI[lang]["insights"], ins_path(lang)), (dp["crumb"], b + 'design/')]),
+        (svc_ui["services"], [(svc_name(lang, k), svc_path(lang, k)) for k in ORDER]),
+        (cd.UI[lang]["work"], [(c[lang]["h1"], work_path(lang, c["slug"])) for c in cd.CASES]),
+        (idata.UI[lang]["insights"], [(a[lang]["h1"], ins_path(lang, a["slug"])) for a in idata.ARTICLES]),
+    ]
+
+
+def site_index(lang):
+    t = SITE_INDEX[lang]
+    url, alt = SITE + base(lang) + 'sitemap/', SITE + base(other(lang)) + 'sitemap/'
+    trail = [(cd.UI[lang]['home'], base(lang)), (t['crumb'], base(lang) + 'sitemap/')]
+    secs = site_index_sections(lang)
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": plain(t['title']), "description": plain(t['desc']),
+         "inLanguage": lang, "isPartOf": {"@id": SITE + "/#website"},
+         "hasPart": [{"@type": "WebPage", "name": plain(n), "url": SITE + u} for _, items in secs for n, u in items]},
+        crumbs_schema(trail)]}
+    lists = '\n'.join(f'      <h2>{h}</h2>\n      <ul>\n' + '\n'.join(f'        <li><a href="{u}">{n}</a></li>' for n, u in items) + '\n      </ul>'
+                      for h, items in secs)
+    other_lang = 'en' if lang == 'ar' else 'ar'
+    body = f'''{hero(lang, trail, t["crumb"], t["h1"], t["intro"])}
+
+<section class="prose-sec site-index" data-theme="light">
+  <div class="wrap">
+    <div class="prose">
+{lists}
+      <h2>{t["other"]}</h2>
+      <ul>
+        <li><a href="{base(other_lang)}sitemap/" hreflang="{other_lang}" lang="{other_lang}">{t["other_t"]}</a></li>
+        <li><a href="/sitemap.xml">{t["xml"]}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>'''
+    warn_len(f'{lang}/sitemap', t['title'], t['desc'])
+    return page(lang, t['title'], t['desc'], url, alt, schema, body)
+
+
 def main():
-    for d in ('work', 'ar/work', 'insights', 'ar/insights'):
+    for d in ('work', 'ar/work', 'insights', 'ar/insights', 'sitemap', 'ar/sitemap'):
         shutil.rmtree(d, ignore_errors=True)
     n = 0
     for lang in ('en', 'ar'):
@@ -464,11 +466,12 @@ def main():
         jobs = [(f'{pre}work/index.html', work_hub(lang)), (f'{pre}insights/index.html', insights_hub(lang))]
         jobs += [(f'{pre}work/{c["slug"]}/index.html', case_page(lang, c)) for c in cd.CASES]
         jobs += [(f'{pre}insights/{a["slug"]}/index.html', article_page(lang, a)) for a in idata.ARTICLES]
+        jobs += [(f'{pre}sitemap/index.html', site_index(lang))]
         for rel, (content, ver) in jobs:
             check(content, rel)
             write(rel, content, ver)
             n += 1
-    print(f'content pages: {n} written (case studies and insights, EN + AR)')
+    print(f'content pages: {n} written (case studies, insights and the site index, EN + AR)')
 
 
 if __name__ == '__main__':

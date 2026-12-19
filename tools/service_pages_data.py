@@ -4,6 +4,12 @@ Copy rules: no em dashes, no buzzwords, no invented numbers or client claims."""
 # order = homepage grid order; key = icon key in services_data.ICONS
 ORDER = ["social", "ads", "seo", "content", "brand", "web", "email", "strategy", "ai"]
 
+# Shown on each service page as "Published ... · Last updated ..." (same line as the case studies and insights)
+# and used as the page's datePublished / dateModified. Change a service's "updated" whenever its visible copy changes.
+# published 2026-10-29: the nine service pages went live (commit 4999e90).
+# updated 2026-12-12: every service page gained the "Related insights" buyer's guide card (commit ec83db3).
+DATES = {k: {"published": "2026-10-29", "updated": "2026-12-12"} for k in ORDER}
+
 UI = {
     "en": {
         "home": "Home", "services": "Services", "all": "All services",

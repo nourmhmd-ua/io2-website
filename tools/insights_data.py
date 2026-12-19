@@ -456,6 +456,18 @@ UI = {
         "cta_h2": "Have a question we haven't answered?",
         "cta_p": "Book a free 30-minute consultation with our marketing and business experts, online or in Muscat, in Arabic or English.",
         "book": "Book a free consultation", "minutes": "{n} min read",
+        # /insights/ hub FAQ (FAQPage schema). Answers only restate copy already on the site: the hub intro,
+        # each article's "In short" box and sources line, and the consultation CTA. No new numbers, no client names.
+        "hub_faq_h2": "Questions about our insights",
+        "hub_faq": [
+            ("What do the io2 insights cover?", "Clear answers to the questions business owners in Oman and the Gulf ask us most: what marketing costs, what works and how to start. The articles cover <a href=\"/insights/social-media-marketing-cost-oman/\">what social media marketing costs in Oman</a>, <a href=\"/insights/whatsapp-ai-agent-business-oman/\">WhatsApp AI agents for businesses in Oman</a> and <a href=\"/insights/how-to-choose-marketing-agency-oman/\">how to choose a marketing agency in Oman</a>."),
+            ("Are the articles available in Arabic?", "Yes. Every article is also in Arabic. Use the language switch at the top of any article, or start from the <a href=\"/ar/insights/\">Arabic insights page</a>."),
+            ("Where do the numbers in the articles come from?", "Figures about io2's own campaigns come from the ad platforms' own reports (lifetime totals to December 2026), the same source as the combined results on our <a href=\"/work/\">case studies and results</a> page. They are real but not guaranteed: cost per result changes with the sector, the offer, the season, the creative and the audience."),
+            ("How much does social media marketing cost in Oman?", "There are two separate costs: the agency or team fee (strategy, content, community management and reporting) and the ad budget you pay to Meta, TikTok, Snapchat or LinkedIn. The fee depends mostly on how many platforms you need, how much content you post each month, the type of production (design, video or CGI) and whether you need Arabic and English. Read the <a href=\"/insights/social-media-marketing-cost-oman/\">pricing guide</a>."),
+            ("How do I choose a marketing agency in Oman?", "Before you compare prices, compare answers. Ask every agency the same seven questions: what they do in-house, who writes your Arabic, how they measure results, how the ad budget is handled, who owns your accounts, what the scope and terms are, and what real work and numbers they can show. Read the <a href=\"/insights/how-to-choose-marketing-agency-oman/\">buyer's guide</a>."),
+            ("What does a WhatsApp AI agent do for a business?", "It answers customers on your business WhatsApp number at any hour, in Arabic and English. It can answer questions, share prices, take bookings and capture leads into your CRM, and it passes the conversation to a person on your team when it should. Read the <a href=\"/insights/whatsapp-ai-agent-business-oman/\">AI agents guide</a>."),
+            ("Can I ask a question that isn't answered here?", "Yes. Book a <a href=\"/#consultation\">free 30-minute consultation</a> with our marketing and business experts, online or in Muscat, in Arabic or English."),
+        ],
     },
     "ar": {
         "home": "الرئيسية", "insights": "مقالات", "short": "باختصار", "faq_h2": "أسئلة يطرحها الناس أيضًا",
@@ -469,5 +481,15 @@ UI = {
         "cta_h2": "لديك سؤال لم نجب عنه؟",
         "cta_p": "احجز استشارة مجانية مدتها 30 دقيقة مع خبراء التسويق والأعمال لدينا، عبر الإنترنت أو في مسقط، بالعربية أو الإنجليزية.",
         "book": "احجز استشارة مجانية", "minutes": "{n} دقائق للقراءة",
+        "hub_faq_h2": "أسئلة عن مقالاتنا",
+        "hub_faq": [
+            ("ماذا تتناول مقالات io2؟", "إجابات واضحة عن أكثر الأسئلة التي يطرحها علينا أصحاب الأعمال في عُمان والخليج: كم يكلف التسويق، وما الذي ينجح، وكيف تبدأ. تتناول المقالات <a href=\"/ar/insights/social-media-marketing-cost-oman/\">تكلفة التسويق عبر السوشال ميديا في عُمان</a> و<a href=\"/ar/insights/whatsapp-ai-agent-business-oman/\">وكلاء الذكاء الاصطناعي على واتساب للشركات في عُمان</a> و<a href=\"/ar/insights/how-to-choose-marketing-agency-oman/\">كيف تختار وكالة تسويق في عُمان</a>."),
+            ("هل المقالات متاحة بالإنجليزية؟", "نعم. كل مقال متاح بالإنجليزية أيضًا. استخدم زر تبديل اللغة أعلى أي مقال، أو ابدأ من <a href=\"/insights/\">صفحة المقالات بالإنجليزية</a>."),
+            ("من أين تأتي الأرقام في المقالات؟", "الأرقام الخاصة بحملات io2 تأتي من تقارير المنصات الإعلانية نفسها (إجماليات كاملة حتى ديسمبر 2026)، وهو المصدر نفسه للنتائج المجمّعة في صفحة <a href=\"/ar/work/\">دراسات الحالة والنتائج</a>. هذه أرقام حقيقية لكنها ليست مضمونة: تكلفة النتيجة تتغير بحسب القطاع والعرض والموسم والإبداع والجمهور."),
+            ("كم تكلفة التسويق عبر السوشال ميديا في عُمان؟", "هناك تكلفتان منفصلتان: رسوم الوكالة أو الفريق (الاستراتيجية والمحتوى وإدارة المجتمع والتقارير) وميزانية الإعلانات التي تُدفع لمنصات Meta وTikTok وSnapchat وLinkedIn. تعتمد الرسوم أساسًا على عدد المنصات، وكمية المحتوى الشهري، ونوع الإنتاج (تصميم أو فيديو أو CGI)، وهل تحتاج إلى العربية والإنجليزية معًا. اقرأ <a href=\"/ar/insights/social-media-marketing-cost-oman/\">دليل الأسعار</a>."),
+            ("كيف أختار وكالة تسويق في عُمان؟", "قبل أن تقارن الأسعار، قارن الإجابات. اطرح على كل وكالة الأسئلة السبعة نفسها: ماذا تنفذ بفريقها، ومن يكتب محتواك العربي، وكيف تقيس النتائج، وكيف تُدار ميزانية الإعلانات، ومن يملك حساباتك، وما النطاق والشروط، وما الأعمال والأرقام الحقيقية التي تستطيع أن تريك إياها. اقرأ <a href=\"/ar/insights/how-to-choose-marketing-agency-oman/\">دليل الاختيار</a>."),
+            ("ماذا يقدّم وكيل الذكاء الاصطناعي على واتساب للشركة؟", "يرد على عملائك عبر رقم واتساب الخاص بنشاطك في أي ساعة، بالعربية والإنجليزية. يجيب عن الأسئلة ويرسل الأسعار ويأخذ الحجوزات ويسجّل العملاء المحتملين في نظام CRM، ويحوّل المحادثة إلى شخص من فريقك عند الحاجة. اقرأ <a href=\"/ar/insights/whatsapp-ai-agent-business-oman/\">دليل الوكلاء الأذكياء</a>."),
+            ("هل يمكنني طرح سؤال لم تجيبوا عنه هنا؟", "نعم. احجز <a href=\"/ar/#consultation\">استشارة مجانية مدتها 30 دقيقة</a> مع خبراء التسويق والأعمال لدينا، عبر الإنترنت أو في مسقط، بالعربية أو الإنجليزية."),
+        ],
     },
 }

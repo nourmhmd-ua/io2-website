@@ -22,7 +22,8 @@ def url(loc, prio, page, en, ar):
 # (path without language prefix, EN priority, AR priority)
 PAGES = ([('', '1.0', '0.9'), ('design/', '0.8', '0.7'), ('services/', '0.8', '0.7')] + [(f'services/{SLUGS[k]}/', '0.8', '0.7') for k in ORDER]
          + [('work/', '0.8', '0.7')] + [(f'work/{c["slug"]}/', '0.7', '0.6') for c in CASES]
-         + [('insights/', '0.7', '0.6')] + [(f'insights/{a["slug"]}/', '0.7', '0.6') for a in ARTICLES])
+         + [('insights/', '0.7', '0.6')] + [(f'insights/{a["slug"]}/', '0.7', '0.6') for a in ARTICLES]
+         + [('sitemap/', '0.3', '0.3')])
 urls = []
 for p, pe, pa in PAGES:
     en, ar = B + p, B + 'ar/' + p

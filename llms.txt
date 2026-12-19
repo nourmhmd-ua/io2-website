@@ -65,4 +65,5 @@ Every page is also in Arabic under /ar/ (e.g. https://io2.agency/ar/work/).
 ## Optional
 
 - [FAQ](https://io2.agency/#faq): Services, markets, Arabic-language AI agents, timelines and how to start
+- [Site index](https://io2.agency/sitemap/): Every page on the site in one list, by section (Arabic: https://io2.agency/ar/sitemap/)
 - [Sitemap](https://io2.agency/sitemap.xml)

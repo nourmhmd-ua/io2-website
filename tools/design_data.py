@@ -72,7 +72,19 @@ PAGE = {
            "ad_p": "Mostafa leads the look of every brand io2 works on, from the first logo sketch to the full identity and the campaign creative that puts it to work. The projects on this page come from his desk.",
            "ad_alt": "Portrait of Mostafa Aboulnour, art director at io2",
            "cta_h2": "Need a brand identity?",
-           "cta_p": "We design logos, brand identities and campaign creative for businesses in Oman and the GCC, then put them to work in your marketing."},
+           "cta_p": "We design logos, brand identities and campaign creative for businesses in Oman and the GCC, then put them to work in your marketing.",
+           # FAQ (FAQPage schema). Answers only restate copy already on the site: this page and the Branding &amp; Identity
+           # service page (tools/service_pages_data.py, "brand"). No new numbers, no client names.
+           "faq_h2": "Questions about our design work",
+           "faq": [
+               ("What design work does io2 do?", "Logos, visual identities and campaign concepts. We design logos, brand identities and campaign creative for businesses in Oman and the GCC, then put them to work in your marketing. See our <a href=\"/services/branding/\">Branding &amp; Identity</a> service."),
+               ("Who leads io2's design work?", "Mostafa Aboulnour, Art Director at io2. He leads the look of every brand io2 works on, from the first logo sketch to the full identity and the campaign creative that puts it to work. The projects on this page come from his desk."),
+               ("What sectors are the projects on this page from?", "Brand identities, logos and campaign concepts for brands in fashion, beauty, jewellery, real estate, sport and more. Tap any project to see more of it."),
+               ("What does a brand identity project include?", "Brand strategy, naming and tagline, a logo with Arabic and English versions that work at every size, a visual identity (colours, typography, imagery and graphic elements designed as one system), brand guidelines, and brand applications such as stationery, packaging, signage and social media templates."),
+               ("How long does a branding project take?", "A full identity usually takes several weeks, depending on the scope and the number of review rounds. We share a timeline at the start."),
+               ("Do you design bilingual logos?", "Yes. We design the Arabic and English versions together so both feel like the same brand."),
+               ("Can you refresh our brand instead of starting over?", "Yes. If your brand is already recognised, we can modernise the logo and identity while keeping what customers already know."),
+           ]},
     "ar": {"title": "أعمال الهوية البصرية والتصميم | io2، مسقط",
            "desc": "هويات بصرية وشعارات وأفكار حملات صمّمتها io2 في مسقط، عُمان، لعلامات في الأزياء والتجميل والمجوهرات والعقارات والرياضة وغيرها.",
            "crumb": "التصميم", "eyebrow": "أعمال التصميم", "h1": "أعمال الهوية البصرية والتصميم.",
@@ -82,7 +94,17 @@ PAGE = {
            "ad_p": "يقود مصطفى الشكل البصري لكل علامة تعمل عليها io2، من أول رسم للشعار إلى الهوية الكاملة ومواد الحملات التي توظّفها. المشاريع في هذه الصفحة من تصميمه.",
            "ad_alt": "صورة مصطفى أبو النور، المدير الفني في io2",
            "cta_h2": "تحتاج إلى هوية لعلامتك؟",
-           "cta_p": "نصمّم الشعارات والهويات البصرية ومواد الحملات للشركات في عُمان والخليج، ثم نوظّفها في تسويقك."},
+           "cta_p": "نصمّم الشعارات والهويات البصرية ومواد الحملات للشركات في عُمان والخليج، ثم نوظّفها في تسويقك.",
+           "faq_h2": "أسئلة عن أعمال التصميم",
+           "faq": [
+               ("ما أعمال التصميم التي تقدّمها io2؟", "شعارات وهويات بصرية وأفكار حملات. نصمّم الشعارات والهويات البصرية ومواد الحملات للشركات في عُمان والخليج، ثم نوظّفها في تسويقك. اطّلع على خدمة <a href=\"/ar/services/branding/\">الهوية التجارية والعلامة</a>."),
+               ("من يقود أعمال التصميم في io2؟", "مصطفى أبو النور، المدير الفني في io2. يقود الشكل البصري لكل علامة تعمل عليها io2، من أول رسم للشعار إلى الهوية الكاملة ومواد الحملات التي توظّفها. المشاريع في هذه الصفحة من تصميمه."),
+               ("من أي قطاعات المشاريع في هذه الصفحة؟", "هويات بصرية وشعارات وأفكار حملات لعلامات في الأزياء والتجميل والمجوهرات والعقارات والرياضة وغيرها. اضغط على أي مشروع لمشاهدة المزيد منه."),
+               ("ماذا يشمل مشروع الهوية التجارية؟", "استراتيجية العلامة، والتسمية والشعار اللفظي، وشعار بنسختين عربية وإنجليزية يعمل بوضوح في كل الأحجام، وهوية بصرية (الألوان والخطوط والصور والعناصر الجرافيكية كنظام واحد)، ودليل الهوية، وتطبيقات الهوية مثل المطبوعات والتغليف واللافتات وقوالب السوشال ميديا."),
+               ("كم يستغرق مشروع الهوية التجارية؟", "تستغرق الهوية الكاملة عادةً عدة أسابيع حسب النطاق وعدد جولات المراجعة. نشاركك جدولاً زمنياً في البداية."),
+               ("هل تصممون شعارات بالعربية والإنجليزية؟", "نعم. نصمم النسختين العربية والإنجليزية معاً لتبدوا علامة واحدة."),
+               ("هل يمكن تحديث هويتنا بدلاً من البدء من جديد؟", "نعم. إذا كانت علامتك معروفة، يمكننا تحديث الشعار والهوية مع الحفاظ على ما يعرفه عملاؤك."),
+           ]},
 }
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'

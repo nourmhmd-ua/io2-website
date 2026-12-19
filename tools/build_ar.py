@@ -7,6 +7,7 @@ from clients_data import AR as CLI_AR, render as render_clients
 from work_data import AR as WORK_AR, render as render_work
 from design_data import AR as DESIGN_AR, render as render_design
 from results_data import AR as RES_AR, render as render_results
+import home_content
 root = sys.argv[1]
 h = open(f'{root}/index.html', encoding='utf-8').read()
 B = 'https://io2.agency/'
@@ -83,8 +84,12 @@ R('aria-label="io2 Agency home"', 'aria-label="io2، الصفحة الرئيسي
 R('<nav class="nav__links" aria-label="Primary">', '<nav class="nav__links" aria-label="القائمة الرئيسية">')
 for en, ar in [("Services", "الخدمات"), ("Design", "التصميم"), ("System", "النظام"), ("Growth", "النمو"), ("AI Agents", "الوكلاء الأذكياء"), ("Process", "المنهجية"), ("Packages", "الباقات"), ("Markets", "الأسواق"), ("Contact", "تواصل")]:
     h = h.replace(f'</span>{en}</a>', f'</span>{ar}</a>')
-    h = re.sub(rf'(<a href="#[a-z]+">){re.escape(en)}(</a>)', rf'\g<1>{ar}\g<2>', h)
+    h = re.sub(rf'(<a href="#[a-z]+"(?: class="[a-z_-]+")?>){re.escape(en)}(</a>)', rf'\g<1>{ar}\g<2>', h)
 R('<a href="design/">Design</a>', '<a href="design/">التصميم</a>')
+R('<a href="work/">Work</a>', '<a href="work/">أعمالنا</a>')
+R('<a href="insights/">Insights</a>', '<a href="insights/">مقالات</a>')
+R('<span class="mono">02</span>Work</a>', '<span class="mono">02</span>أعمالنا</a>')
+R('<span class="mono">03</span>Insights</a>', '<span class="mono">03</span>مقالات</a>')
 R('<a class="lang-switch" href="ar/" hreflang="ar" lang="ar" aria-label="العربية">ع</a>',
   '<a class="lang-switch" href="../" hreflang="en" lang="en" aria-label="English">EN</a>')
 R('aria-label="Switch to light mode"', 'aria-label="التبديل إلى الوضع الفاتح"')
@@ -156,6 +161,8 @@ R('<li>Revenue KPIs</li><li>Live dashboards</li><li>Monthly reviews</li>', '<li>
 h = re.sub(r'<section class="clients".*?</section>', lambda m: render_clients(CLI_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="work".*?</section>', lambda m: render_work(WORK_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="design".*?</section>', lambda m: render_design(DESIGN_AR, '../assets/'), h, count=1, flags=re.S)
+h, _n = re.subn(r'<section class="case-more home-cases".*?</section>', lambda m: home_content.render_cases('ar'), h, count=1, flags=re.S); assert _n == 1, 'home cases section'
+h, _n = re.subn(r'<section class="case-more home-insights".*?</section>', lambda m: home_content.render_insights('ar'), h, count=1, flags=re.S); assert _n == 1, 'home insights section'
 h = re.sub(r'<section class="results".*?</section>', lambda m: render_results(RES_AR, '../assets/'), h, count=1, flags=re.S)
 h = re.sub(r'<section class="consult".*?</section>', lambda m: render_consult(CON_AR).replace('="assets/', '="../assets/'), h, count=1, flags=re.S)
 
@@ -310,8 +317,8 @@ R('name="website_language" value="English"', 'name="website_language" value="Ara
 R('<span class="slash" aria-hidden="true"></span>From input to impact.</p>', '<span class="slash" aria-hidden="true"></span>من المُدخل إلى الأثر.</p>')
 R('<h3 class="mono footer__h">Services</h3><a href="services/social-media-marketing/">Social Media Marketing</a><a href="services/performance-marketing/">Paid Ads &amp; Performance</a><a href="services/seo/">SEO</a><a href="services/content-production/">Content Production</a><a href="services/branding/">Branding</a><a href="services/web-design/">Web Design</a><a href="services/email-crm-automation/">Email &amp; CRM</a><a href="services/marketing-strategy/">Marketing Strategy</a><a href="services/ai-agents/">AI Agents</a><a href="services/">All services</a>',
   '<h3 class="mono footer__h">الخدمات</h3><a href="services/social-media-marketing/">التسويق عبر السوشال ميديا</a><a href="services/performance-marketing/">الإعلانات المدفوعة والأداء</a><a href="services/seo/">تحسين محركات البحث</a><a href="services/content-production/">صناعة المحتوى</a><a href="services/branding/">الهوية التجارية</a><a href="services/web-design/">تصميم المواقع</a><a href="services/email-crm-automation/">البريد وCRM</a><a href="services/marketing-strategy/">الاستراتيجية التسويقية</a><a href="services/ai-agents/">وكلاء الذكاء الاصطناعي</a><a href="services/">كل الخدمات</a>')
-R('<h3 class="mono footer__h">Explore</h3><a href="work/">Case studies</a><a href="insights/">Insights</a><a href="design/">Design</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a>',
-  '<h3 class="mono footer__h">استكشف</h3><a href="work/">دراسات الحالة</a><a href="insights/">مقالات</a><a href="design/">التصميم</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a>')
+R('<h3 class="mono footer__h">Explore</h3><a href="work/">Case studies</a><a href="insights/">Insights</a><a href="design/">Design</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a><a href="sitemap/">Site index</a>',
+  '<h3 class="mono footer__h">استكشف</h3><a href="work/">دراسات الحالة</a><a href="insights/">مقالات</a><a href="design/">التصميم</a><a href="#agents">الوكلاء الأذكياء</a><a href="#packages">الباقات</a><a href="sitemap/">فهرس الموقع</a>')
 R('<h3 class="mono footer__h">Contact</h3>', '<h3 class="mono footer__h">تواصل</h3>')
 R('<span>Muscat, Sultanate of Oman</span>', '<span>مسقط، سلطنة عُمان</span>')
 R('<h3 class="mono footer__h">Social</h3>', '<h3 class="mono footer__h">تابعنا</h3>')
