@@ -37,7 +37,10 @@ python3 tools/build_services.py
 # 6. Case studies (/work/) and insights blog (/insights/), EN + AR, same chrome as the service pages
 python3 tools/build_content.py
 
-# 7. Sitemap (all pages, hreflang pairs, images in use)
+# 7. Image versions: ?v=<content hash> on every image URL, so a replaced image gets a new URL
+python3 tools/version_images.py
+
+# 8. Sitemap (all pages, hreflang pairs, images in use)
 python3 tools/sitemap.py
 
 echo "Built v$V:"; ls -la $OUT | awk 'NR>3 {print "  "$5" bytes  "$9}'
