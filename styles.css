@@ -1477,6 +1477,7 @@ html.intro-lock, html.menu-open, html:has(.vbox[open]) { overflow: hidden; }
 .results__case b { font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
 [dir="rtl"] .results__case b, [dir="rtl"] .results__stats .stat b { text-align: right; }
 .results__case p { color: var(--muted-light); font-size: 15px; line-height: 1.5; }
+.results__scope { margin-top: 14px; font-weight: 600; }
 .results__note { margin-top: 28px; font-size: 13px; color: var(--muted-light); max-width: 70em; }
 [data-mode="light"] .results__tag { background: rgba(94,45,247,.1); color: var(--indigo); }
 [data-mode="light"] .results__case:hover { border-color: var(--indigo); }
@@ -1554,6 +1555,15 @@ html.intro-lock, html.menu-open, html:has(.vbox[open]) { overflow: hidden; }
 .prose li::marker { color: var(--indigo); }
 .prose strong { color: var(--text-dark); }
 .prose a { color: var(--indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+/* comparison table in an article: scrolls sideways inside its own box on small screens */
+.prose .table-wrap { margin: 1.6em 0 1.05em; overflow-x: auto; background: #fff; border: 1.5px solid rgba(18,12,51,.08); border-radius: var(--radius); }
+.prose .table-wrap:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+.prose table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; line-height: 1.5; text-align: start; }
+.prose caption { padding: 18px 20px; text-align: start; font-size: 14px; color: var(--muted-dark); }
+.prose th, .prose td { padding: 16px 20px; text-align: start; vertical-align: top; border-top: 1.5px solid rgba(18,12,51,.08); }
+.prose th { width: 28%; color: var(--text-dark); font-weight: 700; }
+.prose td { width: 36%; color: var(--muted-dark); }
+.prose thead th { background: rgba(94,45,247,.07); color: var(--indigo); }
 .tldr { background: #fff; border: 1.5px solid rgba(18,12,51,.08); border-inline-start: 6px solid var(--yellow); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); margin-bottom: clamp(48px, 6vw, 72px); }
 .tldr__h { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--indigo); margin-bottom: 12px; }
 .tldr ul { margin: 0; }

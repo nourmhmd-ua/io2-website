@@ -44,7 +44,10 @@ def words(a, lang):
     for h2, items in p['sections']:
         parts.append(h2)
         for x in items:
-            parts += x[1] if isinstance(x, tuple) else [x]
+            if isinstance(x, tuple) and x[0] == 'table':
+                parts += [x[1]] + x[2] + [cell for row in x[3] for cell in row]
+            else:
+                parts += x[1] if isinstance(x, tuple) else [x]
     parts += [q + ' ' + t for q, t in p['faq']]
     return len(plain(' '.join(parts)).split())
 
@@ -85,6 +88,11 @@ def dates(lang, published, updated, extra=''):
     u = idata.UI[lang]
     return (f'\n    <p class="post-meta mono">{extra}{u["published"]} <time datetime="{published}">{fmt_date(published, lang)}</time>'
             f' · {u["updated"]} <time datetime="{updated}">{fmt_date(updated, lang)}</time></p>')
+
+
+def hub_dates(own, items):
+    """(published, updated) of a hub page: its own dates, moved forward when one of its case studies or articles is newer."""
+    return own["published"], max([own["updated"]] + [x["updated"] for x in items])
 
 
 def latest(n=HOME_INSIGHTS):
