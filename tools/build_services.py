@@ -51,7 +51,7 @@ def absolutize(chunk, lang):
 def chrome(lang, other_url):
     """Head bits, nav, menu and footer taken from the built home page."""
     s = SRC[lang]
-    ga = grab(lang, r'<!-- Google tag.*?</script>\s*<script>.*?</script>')
+    ga = grab(lang, r'<!-- Google tag.*?</script>')
     nav = grab(lang, r'<header class="nav".*?</header>')
     menu = grab(lang, r'<div class="menu" id="menu".*?\n</div>')
     foot = grab(lang, r'<footer class="footer".*?</footer>')
