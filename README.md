@@ -24,7 +24,7 @@ python3 -m http.server 5178
 - `tools/` — build scripts (see Editing workflow)
 - `assets/` — web exports of the **original** logo files in `IO2/logo-02/` (trimmed and resized only; the artwork isn't changed)
 - `assets/video/` — cinematic background loops generated with Higgsfield (Seedance 2.0): 720p H.264 for desktop/iPad, `-sm` 480p for phones, `.webp` poster; full-quality originals in ../video-masters/. Played at low opacity, lazy-loaded, paused off-screen, poster-only with reduced motion or Data Saver
-- `assets/img/` — photos as responsive WebP (720 / 1440 px). The Kuwait Towers photo has 480 / 720 / 1080 px steps (the `-1440` file is 1080 px wide, under 100 KB). People & workplace scenes generated with Magnific; GCC city skylines, Muscat corniche and the analytics screen are from Unsplash (free licence, commercial use allowed)
+- `assets/img/` — photos as responsive WebP (720 / 1440 px). The Kuwait Towers, Muscat corniche, Dubai and Doha photos have 480 / 720 / 1080 px steps (the `-1440` file is 1080 px wide; Kuwait is under 100 KB, the other three under 80 KB). People & workplace scenes generated with Magnific; GCC city skylines, Muscat corniche and the analytics screen are from Unsplash (free licence, commercial use allowed)
 - `robots.txt`, `sitemap.xml` (with image entries), `site.webmanifest` — SEO + add-to-home-screen on iPhone/iPad
 
 ## Free consultation → Calendly
@@ -49,6 +49,8 @@ Booking uses https://calendly.com/io2agency/30min, set once per page in
 ## Case studies, results and reviews (/work/)
 `tools/build_content.py` builds `/work/` (selected work + the combined campaign results from `tools/results_data.py`) and one page per case study, EN + AR, with Article, VideoObject and BreadcrumbList schema.
 - Case copy lives in `tools/cases_data.py`. `published` / `updated` per case are shown on the page and used in the Article schema; bump `updated` when a case's copy changes. The `/work/` hub FAQ is `UI[lang]["hub_faq"]` in the same file. Each case only states what is visible in its video or already on the site. Add `brief`, `results` (with `source`) and `quote` when io2 has real, approved material; each section appears only when its field is filled. A quote is also published as a schema.org Review.
+- Every case page also carries io2's combined totals that apply to social video (`CASE_PAGE_STATS` in `tools/results_data.py`), with the hub's lead and source note, and a line saying they are agency totals and not that case's results. "Related case studies" links each case to all the others.
+- Hub dates: `HUB_DATES` in `tools/cases_data.py` (/work/) and `tools/insights_data.py` (/insights/). "Last updated" moves forward by itself when a case or article has a newer `updated`; bump it by hand only when the hub's own copy changes.
 - Client reviews: `tools/reviews_data.py`. Empty = no reviews section and no rating markup. Add only real reviews you have permission to publish; the hub then shows them with Review + AggregateRating schema.
 - Homepage "Work" reel links to `/work/`; the footer "Explore" column links to case studies, insights, design and the site index.
 

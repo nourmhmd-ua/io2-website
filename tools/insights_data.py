@@ -5,7 +5,8 @@ Each article answers one question buyers ask, in both languages, with a short "I
 
 Writing rules: no made-up prices, statistics or quotes. Numbers about io2's own campaigns come from
 tools/results_data.py (keep the two in step when the results are updated). No em dashes.
-Paragraphs may contain simple HTML (<a>, <strong>); escape & as &amp;. A section item that is a list is ("ul", [...]).
+Paragraphs may contain simple HTML (<a>, <strong>); escape & as &amp;. A section item that is a list is ("ul", [...]);
+a table is ("table", caption, [column headings], [[row heading, cell, ...], ...]).
 "services" lists the matching service keys: the article shows them as related-service cards and each of those service pages
 links back to the article. "all_services": True lists a general article on every service page.
 "updated" is shown on the page as "Last updated" and used as dateModified: change it whenever the article's copy changes.
@@ -14,12 +15,16 @@ AUTHOR: set "author" to a real person on the io2 team (name, EN/AR job title, op
 to show a named author and Person schema. Until then articles are credited to the io2 team (Organization).
 """
 
+# /insights/ hub: "published" is the day it went live. "updated" is the last change to the hub's own copy; the page shows
+# the newer of this and the latest article update (see hub_dates in tools/home_content.py).
+HUB_DATES = {"published": "2026-12-05", "updated": "2026-12-26"}
+
 AUTHOR = None  # e.g. {"name": "...", "name_ar": "...", "role_en": "Head of Growth", "role_ar": "...", "url": "https://www.linkedin.com/in/..."}
 
 ARTICLES = [
     {
         "slug": "how-to-choose-marketing-agency-oman",
-        "published": "2026-12-12", "updated": "2026-12-12",
+        "published": "2026-12-12", "updated": "2026-12-26",
         "services": ["strategy", "social", "ads"],
         "all_services": True,  # a general buying guide: listed on every service page, and its first section links to all nine
         "en": {
@@ -79,8 +84,26 @@ ARTICLES = [
                     "Ask to see work the agency made itself, and ask where any numbers come from. Results that come from the ad platforms' reports or from analytics, with the period they cover, are worth more than round figures with no source.",
                     "Be careful with guarantees. Cost per lead and sales depend on the sector, the offer, the season, the creative and the audience, so an agency that promises a fixed result before it has seen your data is guessing.",
                 ]),
+                ("The seven questions at a glance", [
+                    "Use this table to compare what each agency tells you. It sums up the seven sections above.",
+                    ("table", "Seven questions to ask a marketing agency in Oman, with good answers and warning signs", ["Question", "A good answer looks like", "A warning sign looks like"], [
+                        ["1. Does the agency do the work you actually need?", "It covers every step your goal needs, and says which services its own team does and which it passes to someone else.", "Content, ads and the website sit with different suppliers, and nobody owns the result across all of them."],
+                        ["2. Who writes your Arabic content, and is it written natively?", "A native writer writes the Arabic, your website has proper right-to-left pages, and Arabic keywords get their own research.", "The Arabic is a word-for-word or automatic translation of the English."],
+                        ["3. How will results be measured and reported?", "You see a sample report before you sign. It shows enquiries, WhatsApp conversations, leads and sales, and what each one cost. Tracking is in place before any ad budget is spent.", "The report stops at reach, views and likes, or nobody can say when tracking will be set up."],
+                        ["4. Is the ad budget separate from the fee, and will you see the platform reports?", "The fee and the ad budget are separate lines, and you have access to the ad platforms' own reports.", "You get one combined figure and cannot see where the ad budget went."],
+                        ["5. Who owns the ad accounts, pages, website and content files?", "It is in writing: who owns each one, who has admin access, and what you receive if you stop.", "The answer on ownership is vague, or the agency will not put it in writing."],
+                        ["6. What exactly is in the scope, and what are the terms?", "A written scope covers platforms, monthly content, languages, response hours, ad management, reports and the notice period.", "You get a price without a written scope, so you cannot compare it with other quotes."],
+                        ["7. Can they show real work and real numbers?", "It shows work it made itself, and numbers that come with a source and the period they cover.", "Round figures with no source, or a fixed result promised before it has seen your data."],
+                    ]),
+                ]),
                 ("How io2 answers these questions", [
                     "io2 is a growth marketing agency in Muscat serving businesses across Oman and the GCC. Our <a href=\"/services/\">nine services</a> are delivered by one team, in Arabic and English, with copy written natively in each language. We agree the scope before any price, report monthly on leads and sales, and publish combined results from our clients' ad accounts, taken from the ad platforms' own reports, on our <a href=\"/work/\">case studies and results</a> page.",
+                    "For question seven, you can watch the work itself in our three case studies:",
+                    ("ul", [
+                        "<a href=\"/work/oman-national-day-cgi/\">Oman National Day: a CGI celebration video</a>.",
+                        "<a href=\"/work/ministry-of-commerce-hologram/\">Ministry of Commerce: a hologram presenter and a CGI campaign video</a>.",
+                        "<a href=\"/work/avenues-mall-labubu-trend/\">Avenues Mall: riding the Labubu trend with CGI</a>.",
+                    ]),
                     "You can put all seven questions to us in a <a href=\"/#consultation\">free 30-minute consultation</a>, online or in Muscat, in Arabic or English, with no obligation to work with us.",
                 ]),
             ],
@@ -148,8 +171,26 @@ ARTICLES = [
                     "اطلب رؤية أعمال صنعتها الوكالة بنفسها، واسأل من أين تأتي الأرقام. النتائج المأخوذة من تقارير المنصات الإعلانية أو من أدوات التحليل، مع الفترة التي تغطيها، أهم من أرقام مدوّرة بلا مصدر.",
                     "احذر من الضمانات. تكلفة العميل المحتمل والمبيعات تعتمد على القطاع والعرض والموسم والإبداع والجمهور، فالوكالة التي تعد بنتيجة ثابتة قبل أن ترى بياناتك تخمّن.",
                 ]),
+                ("الأسئلة السبعة في جدول واحد", [
+                    "استخدم هذا الجدول لمقارنة ما تقوله لك كل وكالة. وهو يلخّص الأقسام السبعة أعلاه.",
+                    ("table", "سبعة أسئلة تطرحها على وكالة التسويق في عُمان، مع الإجابات الجيدة وعلامات التحذير", ["السؤال", "كيف تبدو الإجابة الجيدة", "كيف تبدو علامة التحذير"], [
+                        ["1. هل تقدّم الوكالة العمل الذي تحتاجه فعلًا؟", "تغطي كل خطوة يحتاجها هدفك، وتوضح أي الخدمات ينفذها فريقها وأيها تسلّمه لجهة أخرى.", "المحتوى والإعلانات والموقع عند مورّدين مختلفين، ولا أحد مسؤول عن النتيجة عبرها كلها."],
+                        ["2. من يكتب محتواك العربي، وهل يُكتب أصلًا بالعربية؟", "يكتب المحتوى العربي كاتب عربي أصيل، ولموقعك صفحات عربية حقيقية من اليمين إلى اليسار، وللكلمات المفتاحية العربية بحث خاص بها.", "النص العربي ترجمة حرفية أو آلية للنص الإنجليزي."],
+                        ["3. كيف ستُقاس النتائج ويُرفع التقرير عنها؟", "ترى نموذج تقرير قبل التوقيع، يعرض الاستفسارات ومحادثات واتساب والعملاء المحتملين والمبيعات وتكلفة كل منها. ويكون التتبع جاهزًا قبل صرف أي مبلغ من ميزانية الإعلانات.", "يتوقف التقرير عند الوصول والمشاهدات والإعجابات، أو لا أحد يعرف متى سيُعدّ التتبع."],
+                        ["4. هل ميزانية الإعلانات منفصلة عن الرسوم، وهل سترى تقارير المنصات؟", "الرسوم وميزانية الإعلانات بندان منفصلان، ويمكنك الاطلاع على تقارير المنصات الإعلانية نفسها.", "تحصل على رقم واحد يجمع الاثنين، ولا تستطيع أن ترى أين صُرفت ميزانية الإعلانات."],
+                        ["5. من يملك الحسابات الإعلانية والصفحات والموقع وملفات المحتوى؟", "الإجابة مكتوبة: من يملك كلًا منها، ومن لديه صلاحية المدير، وماذا تستلم إن توقفت.", "الإجابة عن الملكية مبهمة، أو ترفض الوكالة كتابتها."],
+                        ["6. ما الذي يشمله النطاق بالضبط، وما الشروط؟", "نطاق مكتوب يشمل المنصات والمحتوى الشهري واللغات وساعات الرد وإدارة الإعلانات والتقارير ومدة الإشعار.", "تحصل على سعر بلا نطاق مكتوب، فلا تستطيع مقارنته بالعروض الأخرى."],
+                        ["7. هل تستطيع أن تريك أعمالًا وأرقامًا حقيقية؟", "تريك أعمالًا صنعتها بنفسها، وأرقامًا مع مصدرها والفترة التي تغطيها.", "أرقام مدوّرة بلا مصدر، أو وعد بنتيجة ثابتة قبل أن ترى بياناتك."],
+                    ]),
+                ]),
                 ("كيف تجيب io2 عن هذه الأسئلة", [
                     "io2 وكالة تسويق للنمو في مسقط تخدم الشركات في عُمان والخليج. يقدّم <a href=\"/ar/services/\">خدماتنا التسع</a> فريق واحد بالعربية والإنجليزية، ويُكتب المحتوى أصلًا بكل لغة. نتفق على النطاق قبل أي سعر، ونرفع تقارير شهرية مرتبطة بالعملاء المحتملين والمبيعات، وننشر نتائج مجمّعة من حسابات إعلانات عملائنا، مأخوذة من تقارير المنصات الإعلانية نفسها، في صفحة <a href=\"/ar/work/\">دراسات الحالة والنتائج</a>.",
+                    "أما السؤال السابع، فيمكنك مشاهدة العمل نفسه في دراسات الحالة الثلاث:",
+                    ("ul", [
+                        "<a href=\"/ar/work/oman-national-day-cgi/\">اليوم الوطني العُماني: فيديو احتفالي بتقنية CGI</a>.",
+                        "<a href=\"/ar/work/ministry-of-commerce-hologram/\">وزارة التجارة: مقدّمة بتقنية الهولوغرام وفيديو حملة بتقنية CGI</a>.",
+                        "<a href=\"/ar/work/avenues-mall-labubu-trend/\">أفنيوز مول: مواكبة ترند لابوبو بتقنية CGI</a>.",
+                    ]),
                     "يمكنك أن تطرح علينا الأسئلة السبعة كلها في <a href=\"/ar/#consultation\">استشارة مجانية مدتها 30 دقيقة</a>، عبر الإنترنت أو في مسقط، بالعربية أو الإنجليزية، دون أي التزام بالعمل معنا.",
                 ]),
             ],

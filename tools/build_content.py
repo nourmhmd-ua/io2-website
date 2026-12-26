@@ -12,7 +12,7 @@ import design_data
 import insights_data as idata
 import results_data
 from reviews_data import REVIEWS
-from home_content import plain, esc, work_path, ins_path, words, case_card, article_card, fmt_date, dates  # shared with the home page sections
+from home_content import plain, esc, work_path, ins_path, words, case_card, article_card, fmt_date, dates, hub_dates  # shared with the home page sections
 
 AGENCY = {"@id": SITE + "/#agency"}
 VIDEO_DATE = "2026-10-29T12:00:00+04:00"  # same uploadDate as the home page's portfolio video list (tools/work_data.py)
@@ -180,6 +180,8 @@ def case_page(lang, c):
   </div>
 </section>
 {results}{quote}
+{results_data.render_combined(lang, u["combined_h2"], u["combined_scope"])}
+
 <section class="sp-steps" data-theme="indigo">
   <div class="wrap">
     <div class="sec-head">
@@ -215,8 +217,10 @@ def work_hub(lang):
     i = 1 if lang == 'ar' else 0
     url, alt = SITE + work_path(lang), SITE + work_path(other(lang))
     trail = [(u['home'], base(lang)), (u['work'], work_path(lang))]
+    pub, upd = hub_dates(cd.HUB_DATES, cd.CASES)
     graph = [{"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": plain(u['hub_title']),
               "description": plain(u['hub_desc']), "inLanguage": lang, "about": AGENCY,
+              "datePublished": pub, "dateModified": upd,
               "mainEntity": {"@type": "ItemList", "itemListElement": [
                   {"@type": "ListItem", "position": n, "url": SITE + work_path(lang, c["slug"]), "name": plain(c[lang]['h1'])}
                   for n, c in enumerate(cd.CASES, 1)]}},
@@ -247,7 +251,7 @@ def work_hub(lang):
     cards = '\n'.join(case_card(lang, c) for c in cd.CASES)
     res = results_data.render(results_data.AR if lang == 'ar' else results_data.EN, '/assets/', cases_block=False)
     res += '\n\n' + results_data.render_industry(lang)  # homepage figures, industry labels only, not linked to any case study
-    body = f'''{hero(lang, trail, u["work"], u["hub_h1"], u["hub_intro"])}
+    body = f'''{hero(lang, trail, u["work"], u["hub_h1"], u["hub_intro"], dates(lang, pub, upd))}
 
 <section class="case-more case-more--hub" data-theme="dark">
   <div class="wrap">
@@ -284,6 +288,21 @@ def author(lang):
 def block(x):
     if isinstance(x, tuple) and x[0] == 'ul':
         return '      <ul>\n' + '\n'.join(f'        <li>{li}</li>' for li in x[1]) + '\n      </ul>'
+    if isinstance(x, tuple) and x[0] == 'table':
+        _, caption, heads, rows = x
+        th = ''.join(f'<th scope="col">{t}</th>' for t in heads)
+        trs = '\n'.join(f'            <tr><th scope="row">{r[0]}</th>' + ''.join(f'<td>{t}</td>' for t in r[1:]) + '</tr>' for r in rows)
+        return f'''      <div class="table-wrap" role="region" aria-label="{esc(caption)}" tabindex="0">
+        <table>
+          <caption>{caption}</caption>
+          <thead>
+            <tr>{th}</tr>
+          </thead>
+          <tbody>
+{trs}
+          </tbody>
+        </table>
+      </div>'''
     return f'      <p>{x}</p>'
 
 
@@ -371,14 +390,15 @@ def insights_hub(lang):
     u = idata.UI[lang]
     url, alt = SITE + ins_path(lang), SITE + ins_path(other(lang))
     trail = [(u['home'], base(lang)), (u['insights'], ins_path(lang))]
+    pub, upd = hub_dates(idata.HUB_DATES, idata.ARTICLES)
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Blog", "@id": url + "#blog", "url": url, "name": plain(u['hub_title']), "description": plain(u['hub_desc']),
-         "inLanguage": lang, "publisher": AGENCY,
+         "inLanguage": lang, "publisher": AGENCY, "datePublished": pub, "dateModified": upd,
          "blogPost": [{"@type": "BlogPosting", "headline": plain(a[lang]['h1']), "url": SITE + ins_path(lang, a['slug']),
                        "datePublished": a['published'], "dateModified": a['updated']} for a in idata.ARTICLES]},
         crumbs_schema(trail), faq_schema(u['hub_faq'])]}
     cards = '\n'.join(article_card(lang, a) for a in idata.ARTICLES)
-    body = f'''{hero(lang, trail, u["insights"], u["hub_h1"], u["hub_intro"])}
+    body = f'''{hero(lang, trail, u["insights"], u["hub_h1"], u["hub_intro"], dates(lang, pub, upd))}
 
 <section class="case-more case-more--hub" data-theme="dark">
   <div class="wrap">

@@ -51,13 +51,15 @@ AR = {"lang": "ar", "eyebrow": "النتائج", "h2a": "حملات حقيقية
       "note": "المصدر: مديرو إعلانات Meta وGoogle Ads وTikTok وSnapchat وGoogle Analytics 4. إجماليات كاملة لكل حسابات العملاء التي ندير حتى {d}. تحتفظ Meta ببيانات 37 شهرًا. الأرقام مقرّبة للأسفل، والوصول مجموع لكل حساب."}
 
 
+def stat(s, ar):
+    pre, num, dec, suf, en, a = s
+    return f'<div class="stat"><b dir="ltr">{pre}<span class="counter" data-to="{num}" data-dec="{dec}">{num:.{dec}f}</span>{suf}</b><span>{a if ar else en}</span></div>'
+
+
 def render(d, prefix="assets/", cases_block=True):
     """cases_block=False leaves out the "Campaign highlights" list (the /work/ hub shows it as its own block, see render_industry)."""
     ar = d["lang"] == "ar"
-    stats = []
-    for pre, num, dec, suf, en, a in STATS:
-        shown = f"{num:.{dec}f}"
-        stats.append(f'<div class="stat"><b dir="ltr">{pre}<span class="counter" data-to="{num}" data-dec="{dec}">{shown}</span>{suf}</b><span>{a if ar else en}</span></div>')
+    stats = [stat(s, ar) for s in STATS]
     cases = []
     for se, sa, big, en, a in CASES:
         cases.append(f'<li class="results__case"><span class="results__tag mono">{sa if ar else se}</span><b dir="ltr">{big}</b><p>{a if ar else en}</p></li>')
@@ -108,5 +110,30 @@ def render_industry(lang):
       {items}
     </ul>
     <p class="results__note">{t["note"].format(d=AS_OF[lang])}</p>
+  </div>
+</section>'''
+
+
+
+# Combined totals on each case-study page: only the STATS that apply to social video (by EN label), with the lead and
+# source note of the /work/ hub word for word. "scope" says they are agency totals, not results of that case.
+CASE_PAGE_STATS = ("Ad impressions", "Video plays", "Post engagements on Meta", "People reached on Meta, combined across accounts")
+
+
+def render_combined(lang, h2, scope):
+    d = AR if lang == "ar" else EN
+    picked = [s for s in STATS if s[4] in CASE_PAGE_STATS]
+    assert len(picked) == len(CASE_PAGE_STATS), "CASE_PAGE_STATS labels must match STATS"
+    return f'''<section class="results results--combined" id="combined-results" data-theme="dark" aria-label="{h2}">
+  <div class="wrap">
+    <div class="results__head">
+      <h2 class="h2">{h2}</h2>
+      <p class="lead">{d["lead"]}</p>
+      <p class="results__scope">{scope}</p>
+    </div>
+    <div class="stats results__stats">
+      {"".join(stat(s, lang == "ar") for s in picked)}
+    </div>
+    <p class="results__note">{d["note"].format(d=AS_OF[lang])}</p>
   </div>
 </section>'''

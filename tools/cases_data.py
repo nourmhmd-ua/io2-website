@@ -9,8 +9,13 @@ The optional fields stay None until io2 supplies real material; a section is onl
              (it is also published as a schema.org Review of io2, so only use real, approved quotes)
 "published" / "updated" (YYYY-MM-DD) are shown on the page and used as datePublished / dateModified: change "updated"
 whenever the visible copy of a case changes.
+Every case page also shows io2's combined totals (results_data.render_combined), labelled as agency totals and not as results of that case.
 Videos are in assets/work/<video>.mp4 with a <video>.webp poster (see tools/work_videos.sh).
 """
+
+# /work/ hub: "published" is the day it went live. "updated" is the last change to the hub's own copy; the page shows
+# the newer of this and the latest case update (see hub_dates in tools/home_content.py).
+HUB_DATES = {"published": "2026-12-05", "updated": "2026-12-26"}
 
 # Sector/technique labels
 TAGS = {
@@ -24,7 +29,7 @@ CASES = [
         "slug": "oman-national-day-cgi",
         "tag": "cgi",
         "services": ["content", "social"],
-        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
         "videos": [("oman-national-day", 24, ("Oman National Day CGI video", "فيديو CGI لليوم الوطني العُماني"))],
         "client": None,
         "brief": {'en': 'Mark Oman National Day with a short piece people stop for and share. The national symbols (the embroidered kumma, the khanjar and the red, white and green of the flag) are shown at a scale only CGI makes possible, and placed on a real landmark so the video feels local. It is made in a vertical frame for social media.', 'ar': 'الاحتفاء باليوم الوطني العُماني بعمل قصير يتوقف عنده الناس ويشاركونه. تظهر الرموز الوطنية (الكمّة المطرزة والخنجر والأحمر والأبيض والأخضر من ألوان العلم) بحجم لا تتيحه إلا تقنية CGI، وتوضع على معلم حقيقي ليبدو الفيديو قريبًا من الناس. صُنع بإطار عمودي للسوشال ميديا.'},
@@ -61,7 +66,7 @@ CASES = [
         "slug": "ministry-of-commerce-hologram",
         "tag": "holo",
         "services": ["content", "social"],
-        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
         "videos": [("moc-hologram", 19, ("Ministry of Commerce hologram video", "فيديو الهولوغرام لوزارة التجارة")),
                    ("moc-video", 16, ("Ministry of Commerce campaign video", "فيديو حملة وزارة التجارة"))],
         "client": ("Ministry of Commerce, Industry and Investment Promotion", "وزارة التجارة والصناعة وترويج الاستثمار"),
@@ -101,7 +106,7 @@ CASES = [
         "slug": "avenues-mall-labubu-trend",
         "tag": "reel",
         "services": ["social", "content"],
-        "published": "2026-12-05", "updated": "2026-12-05",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
         "videos": [("avenues-labubu", 8, ("Avenues Mall Labubu trend reel", "ريل ترند لابوبو في أفنيوز مول"))],
         "client": None,
         "brief": {'en': 'Link a global collectibles trend to a place people in Muscat know. Two giant Labubu-style figures, with gift boxes and balloons, stand at the entrance of Avenues Mall. The reel is kept to eight seconds so it could go out quickly while the trend was being talked about.', 'ar': 'ربط ترند عالمي للمجسمات بمكان يعرفه الناس في مسقط. يقف مجسمان عملاقان على طراز لابوبو، مع صناديق الهدايا والبالونات، عند مدخل أفنيوز مول. اقتصر الريل على ثماني ثوانٍ ليُنشر بسرعة بينما كان الناس يتحدثون عن الترند.'},
@@ -143,6 +148,8 @@ UI = {
         "format_v": "Vertical video, 9:16", "seconds": "{n} seconds",
         "watch": "Watch the work", "made_h2": "What we made", "why_h2": "Why it works",
         "brief_h2": "The idea", "results_h2": "Results", "quote_h2": "What the client says",
+        "combined_h2": "Combined campaign results",
+        "combined_scope": "These are io2's combined totals across client ad accounts, not the results of this case study.",
         "how_eyebrow": "How we make it", "how_h2": "From idea to finished video",
         "how": [
             ("Idea", "A concept tied to a moment people already care about: a national day, a launch or a trend."),
@@ -150,7 +157,7 @@ UI = {
             ("Build", "3D elements modelled, lit and tracked to the camera so they belong in the scene."),
             ("Finish", "Edited for vertical platforms, with versions for Instagram, TikTok and Snapchat."),
         ],
-        "more_h2": "More case studies", "all": "All case studies", "read": "Read the case study",
+        "more_h2": "Related case studies", "all": "All case studies", "read": "Read the case study",
         "cta_h2": "Want a piece like this?",
         "cta_p": "Book a free 30-minute consultation and tell us about your launch, season or campaign. We reply in Arabic or English.",
         "book": "Book a free consultation", "service_link": "Content production service",
@@ -180,6 +187,8 @@ UI = {
         "format_v": "فيديو عمودي، 9:16", "seconds": "{n} ثانية",
         "watch": "شاهد العمل", "made_h2": "ماذا صنعنا", "why_h2": "لماذا ينجح",
         "brief_h2": "الفكرة", "results_h2": "النتائج", "quote_h2": "ماذا يقول العميل",
+        "combined_h2": "نتائج الحملات المجمّعة",
+        "combined_scope": "هذه إجماليات io2 المجمّعة عبر حسابات إعلانات العملاء، وليست نتائج دراسة الحالة هذه.",
         "how_eyebrow": "كيف نصنعه", "how_h2": "من الفكرة إلى الفيديو النهائي",
         "how": [
             ("الفكرة", "فكرة مرتبطة بلحظة يهتم بها الناس أصلًا: يوم وطني أو إطلاق أو ترند."),
@@ -187,7 +196,7 @@ UI = {
             ("البناء", "عناصر ثلاثية الأبعاد تُصمَّم وتُضاء وتُتبَّع مع الكاميرا لتبدو جزءًا من المشهد."),
             ("الإنهاء", "مونتاج للمنصات العمودية، بنسخ لإنستغرام وتيك توك وسناب شات."),
         ],
-        "more_h2": "دراسات حالة أخرى", "all": "كل دراسات الحالة", "read": "اقرأ دراسة الحالة",
+        "more_h2": "دراسات حالة ذات صلة", "all": "كل دراسات الحالة", "read": "اقرأ دراسة الحالة",
         "cta_h2": "تريد عملًا مثل هذا؟",
         "cta_p": "احجز استشارة مجانية مدتها 30 دقيقة وحدّثنا عن إطلاقك أو موسمك أو حملتك. نرد بالعربية أو الإنجليزية.",
         "book": "احجز استشارة مجانية", "service_link": "خدمة صناعة المحتوى",
