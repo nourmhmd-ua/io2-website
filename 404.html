@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Google tag (gtag.js) - GA4 property "io2", stream io2.agency -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9J465CT9MQ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-9J465CT9MQ");</script>
+<!-- Google tag (gtag.js) - GA4 property "io2", stream io2.agency. Loads only on io2.agency, so local previews and tests are not counted. -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}if(/(^|\.)io2\.agency$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-9J465CT9MQ";document.head.appendChild(g);gtag("js",new Date());gtag("config","G-9J465CT9MQ");}</script>
 <title>Page not found | io2 Agency</title>
 <meta name="robots" content="noindex, follow">
 <noscript><meta http-equiv="refresh" content="3;url=/"></noscript>

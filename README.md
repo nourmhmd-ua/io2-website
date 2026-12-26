@@ -81,7 +81,7 @@ Bilingual articles in `tools/insights_data.py` (one entry = an English and an Ar
 - Then run `sh tools/build.sh`.
 
 ## Google Analytics 4
-GA4 property "io2", web stream io2.agency, Measurement ID `G-9J465CT9MQ`. The gtag snippet sits in the `<head>` of `index.html` (copied into `ar/index.html` by the build) and `404.html`.
+GA4 property "io2", web stream io2.agency, Measurement ID `G-9J465CT9MQ`. The gtag snippet sits in the `<head>` of `index.html` (copied into `ar/index.html` by the build, and into every generated page) and `404.html`. It loads gtag.js only when the host is io2.agency (or a subdomain), so local previews (`127.0.0.1`), Playwright checks and other hosts send nothing. `gtag()` and `dataLayer` still exist everywhere, so `trackEvent()` calls are harmless off-site.
 Enhanced measurement covers page views, scrolls, outbound clicks (incl. wa.me), etc. Custom events from `main.js` (`trackEvent()`):
 - `generate_lead` (`lead_source`: contact_form | consultation_form, `lead_goal`) when a WhatsApp form is submitted
 - `consultation_booked` (`lead_source`: calendly) when a Calendly meeting is booked
