@@ -1,6 +1,6 @@
 """Make the Design section images from ../io2 portfolio/design/<slug>/NN.jpg:
   assets/design/<slug>/cover.webp  900x506 centre crop (16:9) of the first listed image
-  assets/design/<slug>/NN.webp     gallery images, max 1400px wide, numbered in display order
+  assets/design/<slug>/NN.webp     gallery images, 960 to 1400px wide and under 100 KB (image_budget.py), numbered in display order
   assets/team/mostafa-aboulnour.webp  art director portrait, 4:5 crop of ../io2 portfolio/team/mostafa-aboulnour.jpg
   assets/design/logos/<slug>.webp  original colours on transparent background, plus <slug>-lt.webp for light mode
                                    (same treatment as the clients strip, helpers from clients_logos.py)
@@ -9,6 +9,7 @@ import os, sys, numpy as np
 from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(__file__))
 from design_data import DESIGN, LOGOS
+from image_budget import save_webp
 from clients_logos import mask, colour, adapt, save, boost
 BOOST = {"colanium": .6, "svf-league": .6}  # dark green marks: lighten on the dark site
 
@@ -28,11 +29,11 @@ def smooth(x, a, b):
 
 for slug, _, _, _, imgs in DESIGN:
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
-    ImageOps.fit(src(slug, imgs[0]), (900, 506), Image.LANCZOS).save(os.path.join(OUT, slug, 'cover.webp'), quality=78, method=6)
+    save_webp(ImageOps.fit(src(slug, imgs[0]), (900, 506), Image.LANCZOS), os.path.join(OUT, slug, 'cover.webp'), best=78)
     for k, n in enumerate(imgs, 1):
         im = src(slug, n)
         im.thumbnail((1400, 1400 * 3), Image.LANCZOS)
-        im.save(os.path.join(OUT, slug, f'{k:02d}.webp'), quality=80, method=6)
+        save_webp(im, os.path.join(OUT, slug, f'{k:02d}.webp'))
 
 os.makedirs(os.path.join(OUT, 'logos'), exist_ok=True)
 for slug, _, project, n in LOGOS:
