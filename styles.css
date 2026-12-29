@@ -1503,14 +1503,14 @@ html.intro-lock, html.menu-open, html:has(.vbox[open]) { overflow: hidden; }
 .design--page { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(80px, 9vw, 130px); }
 .design__sub { margin-top: clamp(64px, 8vw, 104px); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-light); text-align: center; }
 .design__logos { margin-top: clamp(28px, 3.4vw, 44px); }
-.gbox__img { display: block; max-width: calc(100vw - 150px); max-height: 80dvh; width: auto; height: auto; border-radius: 14px; background: #000; }
+.gbox__img { display: block; width: min(1400px, calc(100vw - 150px), calc(80dvh * var(--ar, 1.777))); height: auto; border-radius: 14px; background: #000; }
 .gbox .vbox__title { text-align: center; line-height: 1.5; }
 .gbox__count { color: var(--yellow); font-size: .85rem; margin-inline-start: 6px; }
 .gbox__by { font-weight: 500; font-size: .85rem; color: rgba(255,255,255,.6); }
 @media (max-width: 1100px) { .design__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 680px) {
   .design__grid { grid-template-columns: 1fr; }
-  .gbox__img { max-width: calc(100vw - 24px); max-height: 66dvh; }
+  .gbox__img { width: min(1400px, calc(100vw - 24px), calc(66dvh * var(--ar, 1.777))); }
 }
 @media (prefers-reduced-motion: reduce) { .design__card, .design__img { transition: none; } }
 

@@ -790,6 +790,7 @@
     const title = $(".gbox__title", box);
     const count = $(".gbox__count", box);
     const by = $(".gbox__by", box);
+    img.addEventListener("load", () => img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight)); // slides are 960 to 1400 px wide: CSS shows them all at the same size
     let images = [];
     let current = 0;
     const show = (i) => {

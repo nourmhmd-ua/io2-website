@@ -27,3 +27,5 @@ enc zomorod-cgi "zomorod agency CGI.mp4"
 enc star-wars-vfx "Starwars Movie CGFEX.mp4" 3 4.5  # skip the "Part 1" title card
 enc cinema-vfx "Cinema VFX Project.mp4"
 enc cars-cgi "Cars CGI.mov"
+
+python3 tools/image_budget.py "$OUT"/*.webp  # posters over 100 KB
