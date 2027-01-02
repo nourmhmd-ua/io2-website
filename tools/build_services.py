@@ -115,6 +115,7 @@ def head(lang, title, desc, url, alt_url, ver, schema, ga):
 </script>
 </head>
 <body class="sp">
+<!--email_off-->
 <a class="skip" href="#main">{'تخطَّ إلى المحتوى' if rtl else 'Skip to content'}</a>
 <div class="progress" aria-hidden="true"><span></span></div>
 '''
@@ -220,6 +221,7 @@ def tail(foot):
     return f'''{foot}
 
 <script src="/assets/build/page.min.js?v=VER" defer></script>
+<!--/email_off-->
 </body>
 </html>
 '''

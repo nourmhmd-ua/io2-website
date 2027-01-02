@@ -223,7 +223,7 @@ ARTICLES = [
         "published": "2026-12-05", "updated": "2026-12-05",
         "services": ["social", "ads", "content"],
         "en": {
-            "title": "How Much Does Social Media Marketing Cost in Oman?",
+            "title": "Social Media Marketing Cost in Oman: What Drives the Price",
             "desc": "What social media marketing costs in Oman: what agency fees cover, what drives the price, cost-per-result figures from io2 campaigns and how to compare quotes.",
             "h1": "How much does social media marketing cost in Oman?",
             "kicker": "Pricing guide",
@@ -296,7 +296,7 @@ ARTICLES = [
             ],
         },
         "ar": {
-            "title": "كم تكلفة التسويق عبر السوشال ميديا في عُمان؟",
+            "title": "تكلفة التسويق عبر السوشال ميديا في عُمان: ما الذي يحدد السعر",
             "desc": "تكلفة التسويق عبر السوشال ميديا في عُمان: ماذا تشمل رسوم الوكالة، وما الذي يحدد السعر، وأرقام حقيقية لتكلفة النتيجة من حملات io2، وكيف تقارن العروض.",
             "h1": "كم تكلفة التسويق عبر السوشال ميديا في عُمان؟",
             "kicker": "دليل الأسعار",
