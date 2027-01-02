@@ -97,6 +97,8 @@ def save(rgb, a, path):
         al = al.filter(ImageFilter.GaussianBlur(min(2.5, s * .3))).point(lambda v: int(max(0, min(255, (v - 128) * 1.9 + 128))))
     im.putalpha(al)
     im.save(path, 'WEBP', lossless=True, quality=100, method=6)
+    if os.path.getsize(path) > 79_000:  # keep logos under 80 KB: lossy colour, exact transparency
+        im.save(path, 'WEBP', quality=95, alpha_quality=100, method=6)
     return s
 
 
