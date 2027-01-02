@@ -8,7 +8,10 @@ ORDER = ["social", "ads", "seo", "content", "brand", "web", "email", "strategy",
 # and used as the page's datePublished / dateModified. Change a service's "updated" whenever its visible copy changes.
 # published 2026-10-29: the nine service pages went live (commit 4999e90).
 # updated 2026-12-12: every service page gained the "Related insights" buyer's guide card (commit ec83db3).
+# updated 2027-01-02: social and content gained the "Related case studies" cards.
 DATES = {k: {"published": "2026-10-29", "updated": "2026-12-12"} for k in ORDER}
+for _k in ("social", "content"):
+    DATES[_k]["updated"] = "2027-01-02"
 
 UI = {
     "en": {

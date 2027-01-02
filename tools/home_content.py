@@ -52,27 +52,26 @@ def words(a, lang):
     return len(plain(' '.join(parts)).split())
 
 
-def case_card(lang, c):
+def case_card(lang, c, full=False):
+    """The title is the link (its anchor text names the case study) and CSS stretches it over the whole card.
+    full=True (service pages) uses the full headline instead of the short name."""
     p = c[lang]
     v = c["videos"][0][0]
     return f'''      <li class="case-card">
-        <a href="{work_path(lang, c["slug"])}">
-          <img src="/assets/work/{v}.webp" alt="{esc(c["videos"][0][2][1 if lang == "ar" else 0])}" width="720" height="1280" loading="lazy" decoding="async">
-          <span class="case-card__meta"><span class="mono case-card__tag">{cd.TAGS[c["tag"]][1 if lang == "ar" else 0]}</span><span class="case-card__title">{p["name"]}</span><span class="case-card__more">{cd.UI[lang]["read"]} {ARROW}</span></span>
-        </a>
+        <img src="/assets/work/{v}.webp" alt="{esc(c["videos"][0][2][1 if lang == "ar" else 0])}" width="720" height="1280" loading="lazy" decoding="async">
+        <span class="case-card__meta"><span class="mono case-card__tag">{cd.TAGS[c["tag"]][1 if lang == "ar" else 0]}</span><a class="case-card__title" href="{work_path(lang, c["slug"])}">{p["h1"] if full else p["name"]}</a><span class="case-card__more" aria-hidden="true">{cd.UI[lang]["read"]} {ARROW}</span></span>
       </li>'''
 
 
 def article_card(lang, a):
+    """Same pattern as case_card: the link's anchor text is the article title."""
     p, u = a[lang], idata.UI[lang]
     mins = max(1, math.ceil(words(a, lang) / 200))
     return f'''      <li class="post-card">
-        <a href="{ins_path(lang, a["slug"])}">
-          <span class="mono post-card__kicker">{p["kicker"]} · {u["minutes"].format(n=mins)}</span>
-          <span class="post-card__title">{p["h1"]}</span>
-          <span class="post-card__desc">{p["desc"]}</span>
-          <span class="post-card__more">{u["read"]} {ARROW}</span>
-        </a>
+        <span class="mono post-card__kicker">{p["kicker"]} · {u["minutes"].format(n=mins)}</span>
+        <a class="post-card__title" href="{ins_path(lang, a["slug"])}">{p["h1"]}</a>
+        <span class="post-card__desc">{p["desc"]}</span>
+        <span class="post-card__more" aria-hidden="true">{u["read"]} {ARROW}</span>
       </li>'''
 
 

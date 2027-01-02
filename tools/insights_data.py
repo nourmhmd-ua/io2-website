@@ -24,7 +24,7 @@ AUTHOR = None  # e.g. {"name": "...", "name_ar": "...", "role_en": "Head of Grow
 ARTICLES = [
     {
         "slug": "how-to-choose-marketing-agency-oman",
-        "published": "2026-12-12", "updated": "2026-12-26",
+        "published": "2026-12-12", "updated": "2027-01-02",
         "services": ["strategy", "social", "ads"],
         "all_services": True,  # a general buying guide: listed on every service page, and its first section links to all nine
         "en": {
@@ -94,6 +94,14 @@ ARTICLES = [
                         ["5. Who owns the ad accounts, pages, website and content files?", "It is in writing: who owns each one, who has admin access, and what you receive if you stop.", "The answer on ownership is vague, or the agency will not put it in writing."],
                         ["6. What exactly is in the scope, and what are the terms?", "A written scope covers platforms, monthly content, languages, response hours, ad management, reports and the notice period.", "You get a price without a written scope, so you cannot compare it with other quotes."],
                         ["7. Can they show real work and real numbers?", "It shows work it made itself, and numbers that come with a source and the period they cover.", "Round figures with no source, or a fixed result promised before it has seen your data."],
+                    ]),
+                ]),
+                ('What this means for your business', [
+                    ("ul", [
+                        'Put the same seven questions to every agency before you compare prices, and ask for the answers in writing.',
+                        'Ask for the agency fee and the ad budget as separate lines, and have tracking in place before the first rial of ad budget is spent.',
+                        'Treat your ad accounts, pages, website and content files as business assets: know who owns each one, and what you receive if you stop.',
+                        'Judge the work on the leads and sales it brings and what each one costs, not on reach or likes alone.',
                     ]),
                 ]),
                 ("How io2 answers these questions", [
@@ -181,6 +189,14 @@ ARTICLES = [
                         ["5. من يملك الحسابات الإعلانية والصفحات والموقع وملفات المحتوى؟", "الإجابة مكتوبة: من يملك كلًا منها، ومن لديه صلاحية المدير، وماذا تستلم إن توقفت.", "الإجابة عن الملكية مبهمة، أو ترفض الوكالة كتابتها."],
                         ["6. ما الذي يشمله النطاق بالضبط، وما الشروط؟", "نطاق مكتوب يشمل المنصات والمحتوى الشهري واللغات وساعات الرد وإدارة الإعلانات والتقارير ومدة الإشعار.", "تحصل على سعر بلا نطاق مكتوب، فلا تستطيع مقارنته بالعروض الأخرى."],
                         ["7. هل تستطيع أن تريك أعمالًا وأرقامًا حقيقية؟", "تريك أعمالًا صنعتها بنفسها، وأرقامًا مع مصدرها والفترة التي تغطيها.", "أرقام مدوّرة بلا مصدر، أو وعد بنتيجة ثابتة قبل أن ترى بياناتك."],
+                    ]),
+                ]),
+                ('ماذا يعني هذا لنشاطك التجاري', [
+                    ("ul", [
+                        'اطرح الأسئلة السبعة نفسها على كل وكالة قبل أن تقارن الأسعار، واطلب الإجابات مكتوبة.',
+                        'اطلب رسوم الوكالة وميزانية الإعلانات كبندين منفصلين، وتأكد أن التتبع جاهز قبل صرف أول ريال من ميزانية الإعلانات.',
+                        'تعامل مع حساباتك الإعلانية وصفحاتك وموقعك وملفات المحتوى على أنها أصول تخص نشاطك: اعرف من يملك كلًا منها، وماذا تستلم إن توقفت.',
+                        'احكم على العمل بالعملاء المحتملين والمبيعات التي يجلبها وتكلفة كل منها، لا بالوصول والإعجابات وحدها.',
                     ]),
                 ]),
                 ("كيف تجيب io2 عن هذه الأسئلة", [

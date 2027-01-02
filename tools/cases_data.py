@@ -7,6 +7,8 @@ The optional fields stay None until io2 supplies real material; a section is onl
   "results": [(figure, EN label, AR label), ...]: real numbers from the client's reports, with "source" (EN, AR) saying where they come from
   "quote":   {"en": ..., "ar": ..., "name": ..., "role_en": ..., "role_ar": ...}: a client quote you have written permission to publish
              (it is also published as a schema.org Review of io2, so only use real, approved quotes)
+"business" (the "What this means for your business" list) and "faq" (FAQPage schema) only restate what the page already says:
+no new numbers, no client names, no promises about results. UI[lang]["faq_common"] adds the two questions every case page shares.
 "published" / "updated" (YYYY-MM-DD) are shown on the page and used as datePublished / dateModified: change "updated"
 whenever the visible copy of a case changes.
 Every case page also shows io2's combined totals (results_data.render_combined), labelled as agency totals and not as results of that case.
@@ -29,7 +31,7 @@ CASES = [
         "slug": "oman-national-day-cgi",
         "tag": "cgi",
         "services": ["content", "social"],
-        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2027-01-02",  # updated: date of the last change to this case's visible copy
         "videos": [("oman-national-day", 24, ("Oman National Day CGI video", "فيديو CGI لليوم الوطني العُماني"))],
         "client": None,
         "brief": {'en': 'Mark Oman National Day with a short piece people stop for and share. The national symbols (the embroidered kumma, the khanjar and the red, white and green of the flag) are shown at a scale only CGI makes possible, and placed on a real landmark so the video feels local. It is made in a vertical frame for social media.', 'ar': 'الاحتفاء باليوم الوطني العُماني بعمل قصير يتوقف عنده الناس ويشاركونه. تظهر الرموز الوطنية (الكمّة المطرزة والخنجر والأحمر والأبيض والأخضر من ألوان العلم) بحجم لا تتيحه إلا تقنية CGI، وتوضع على معلم حقيقي ليبدو الفيديو قريبًا من الناس. صُنع بإطار عمودي للسوشال ميديا.'},
@@ -47,6 +49,17 @@ CASES = [
                 "Every detail points to Oman: the embroidery on the kumma, the curved khanjar and the colours of the flag. The video is filmed and finished in a 9:16 frame for the platforms where National Day content is shared most.",
             ],
             "why": "National days are some of the most shared moments of the year in Oman and the GCC. A short CGI piece that shows something impossible in a familiar place gives people a reason to stop, watch again and share, without needing a long message.",
+            "business": [
+                'If your brand wants to join a national moment on Instagram, TikTok or Snapchat, a short vertical CGI video is one way to do it.',
+                'The setting can be a place people know. The video starts with real footage of a landmark, and the 3D elements are lit and tracked to the camera so they look as if they had always been there.',
+                'The idea does the work, not a long message: national symbols at a scale only CGI makes possible give people a reason to stop, watch again and share.',
+            ],
+            "faq": [
+                ('What does the Oman National Day video show?', 'A giant embroidered kumma, a khanjar and balloons in the national colours on a real landmark, as if they had always been there.'),
+                ('How was the CGI added to the real footage?', 'The video starts as ordinary footage of a landmark on a clear day. The CGI elements are built in 3D, then lit and tracked to the real camera move, so they sit in the scene with matching light and shadow.'),
+                ('How long is the video, and where is it meant to be shown?', 'It is 24 seconds long, in a vertical 9:16 frame made for social media. It is the kind of piece brands use to join a national moment on Instagram, TikTok and Snapchat.'),
+                ('Why use CGI for a national day video?', 'National days are some of the most shared moments of the year in Oman and the GCC. Showing something impossible in a familiar place gives people a reason to stop, watch again and share, without needing a long message.'),
+            ],
         },
         "ar": {
             "name": "اليوم الوطني العُماني",
@@ -60,13 +73,24 @@ CASES = [
                 "كل تفصيلة تشير إلى عُمان: تطريز الكمّة والخنجر المعقوف وألوان العلم. صُوّر الفيديو وأُنجز بمقاس 9:16 للمنصات التي تنتشر فيها محتويات اليوم الوطني أكثر من غيرها.",
             ],
             "why": "الأيام الوطنية من أكثر المناسبات مشاركة في عُمان والخليج. فيديو CGI قصير يُظهر شيئًا مستحيلًا في مكان مألوف يمنح الناس سببًا للتوقف وإعادة المشاهدة والمشاركة، دون الحاجة إلى رسالة طويلة.",
+            "business": [
+                'إذا أرادت علامتك المشاركة في مناسبة وطنية على إنستغرام أو تيك توك أو سناب شات، ففيديو CGI عمودي قصير إحدى الطرق لذلك.',
+                'يمكن أن يكون المشهد مكانًا يعرفه الناس. يبدأ الفيديو بلقطات حقيقية لمعلم، ثم تُضاء العناصر ثلاثية الأبعاد وتُتبَّع مع حركة الكاميرا لتبدو وكأنها كانت هناك دائمًا.',
+                'الفكرة هي التي تعمل، لا الرسالة الطويلة: الرموز الوطنية بحجم لا تتيحه إلا تقنية CGI تمنح الناس سببًا للتوقف وإعادة المشاهدة والمشاركة.',
+            ],
+            "faq": [
+                ('ماذا يُظهر فيديو اليوم الوطني العُماني؟', 'كمّة مطرزة عملاقة وخنجرًا وبالونات بألوان العلم على معلم حقيقي، وكأنها كانت هناك دائمًا.'),
+                ('كيف أُضيفت عناصر CGI إلى اللقطات الحقيقية؟', 'يبدأ الفيديو بلقطات عادية لمعلم في يوم صافٍ. تُبنى عناصر CGI بتقنية ثلاثية الأبعاد، ثم تُضاء وتُتبَّع مع حركة الكاميرا الحقيقية، فتظهر داخل المشهد بإضاءة وظلال متطابقة.'),
+                ('كم مدة الفيديو، وأين يُعرض؟', 'مدته 24 ثانية، بإطار عمودي 9:16 مصمم للسوشال ميديا. هذا النوع من الأعمال تستخدمه العلامات التجارية للمشاركة في المناسبات الوطنية على إنستغرام وتيك توك وسناب شات.'),
+                ('لماذا تُستخدم تقنية CGI في فيديو لليوم الوطني؟', 'الأيام الوطنية من أكثر المناسبات مشاركة في عُمان والخليج. إظهار شيء مستحيل في مكان مألوف يمنح الناس سببًا للتوقف وإعادة المشاهدة والمشاركة، دون الحاجة إلى رسالة طويلة.'),
+            ],
         },
     },
     {
         "slug": "ministry-of-commerce-hologram",
         "tag": "holo",
         "services": ["content", "social"],
-        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2027-01-02",  # updated: date of the last change to this case's visible copy
         "videos": [("moc-hologram", 19, ("Ministry of Commerce hologram video", "فيديو الهولوغرام لوزارة التجارة")),
                    ("moc-video", 16, ("Ministry of Commerce campaign video", "فيديو حملة وزارة التجارة"))],
         "client": ("Ministry of Commerce, Industry and Investment Promotion", "وزارة التجارة والصناعة وترويج الاستثمار"),
@@ -86,6 +110,17 @@ CASES = [
                 "Both videos are vertical, made for social media, and run without needing sound to understand them.",
             ],
             "why": "Government messages compete for attention with everything else in the feed. A hologram or an oversized app screen turns an announcement into something people want to watch, while keeping the message clear and official.",
+            "business": [
+                'If you have an announcement or a digital service to present, it can be explained with pictures rather than long text.',
+                'A hologram presenter or an oversized app screen is a way to turn an announcement into something people want to watch, while keeping the message clear and official.',
+                'Both videos are vertical, made for social media, and can be understood without sound.',
+            ],
+            "faq": [
+                ('What do the two videos show?', 'The first shows a life-size presenter as a hologram in a public square. In the second, a visitor uses a giant, floating mobile app screen.'),
+                ('Was the hologram really in the square?', 'No. The hologram look is created in post-production and matched to the real footage of the square.'),
+                ('How does the second video explain a digital service?', 'A man stands in front of a phone screen many times his size, reaches out and moves through the app, while light trails connect the screen to a model of the city on the table. It shows the service with pictures rather than a long explanation.'),
+                ('How long are the videos, and do they need sound?', 'They are 19 and 16 seconds long, in a vertical 9:16 frame made for social media. Neither needs sound to be understood.'),
+            ],
         },
         "ar": {
             "name": "وزارة التجارة",
@@ -100,13 +135,24 @@ CASES = [
                 "الفيديوهان عموديان ومصممان للسوشال ميديا، ويمكن فهمهما دون صوت.",
             ],
             "why": "رسائل الجهات الحكومية تتنافس على الانتباه مع كل ما في صفحة المتابعة. الهولوغرام أو شاشة التطبيق العملاقة يحوّلان الإعلان إلى شيء يرغب الناس في مشاهدته، مع بقاء الرسالة واضحة ورسمية.",
+            "business": [
+                'إذا كان لديك إعلان أو خدمة رقمية تريد تقديمها، فيمكن شرحها بالصورة بدل النص الطويل.',
+                'مقدّمة بتقنية الهولوغرام أو شاشة تطبيق عملاقة طريقة لتحويل الإعلان إلى شيء يرغب الناس في مشاهدته، مع بقاء الرسالة واضحة ورسمية.',
+                'الفيديوهان عموديان ومصممان للسوشال ميديا، ويمكن فهمهما دون صوت.',
+            ],
+            "faq": [
+                ('ماذا يُظهر الفيديوهان؟', 'يُظهر الأول مقدّمة بالحجم الطبيعي كهولوغرام في ساحة عامة. وفي الثاني يستخدم زائر شاشة تطبيق ضخمة تطفو في الهواء.'),
+                ('هل كان الهولوغرام موجودًا فعلًا في الساحة؟', 'لا. يُصنع مظهر الهولوغرام في مرحلة ما بعد الإنتاج ويُطابَق مع اللقطات الحقيقية للساحة.'),
+                ('كيف يشرح الفيديو الثاني خدمة رقمية؟', 'يقف رجل أمام شاشة هاتف أكبر منه بأضعاف، ويمد يده ويتنقل في التطبيق بينما تربط خطوط ضوئية الشاشة بمجسم للمدينة على الطاولة. هكذا تُعرض الخدمة بالصورة بدل الشرح الطويل.'),
+                ('كم مدة الفيديوهين، وهل يحتاجان إلى الصوت؟', 'مدتهما 19 و16 ثانية، بإطار عمودي 9:16 مصمم للسوشال ميديا، ويمكن فهمهما دون صوت.'),
+            ],
         },
     },
     {
         "slug": "avenues-mall-labubu-trend",
         "tag": "reel",
         "services": ["social", "content"],
-        "published": "2026-12-05", "updated": "2026-12-26",  # updated: date of the last change to this case's visible copy
+        "published": "2026-12-05", "updated": "2027-01-02",  # updated: date of the last change to this case's visible copy
         "videos": [("avenues-labubu", 8, ("Avenues Mall Labubu trend reel", "ريل ترند لابوبو في أفنيوز مول"))],
         "client": None,
         "brief": {'en': 'Link a global collectibles trend to a place people in Muscat know. Two giant Labubu-style figures, with gift boxes and balloons, stand at the entrance of Avenues Mall. The reel is kept to eight seconds so it could go out quickly while the trend was being talked about.', 'ar': 'ربط ترند عالمي للمجسمات بمكان يعرفه الناس في مسقط. يقف مجسمان عملاقان على طراز لابوبو، مع صناديق الهدايا والبالونات، عند مدخل أفنيوز مول. اقتصر الريل على ثماني ثوانٍ ليُنشر بسرعة بينما كان الناس يتحدثون عن الترند.'},
@@ -124,6 +170,17 @@ CASES = [
                 "The reel is eight seconds long: short enough to watch several times, and built to be posted while the trend was still at its peak.",
             ],
             "why": "Trends move fast on Instagram and TikTok. A reel that links a global trend to a place people in Muscat know gets attention because it is both familiar and surprising, and speed matters more than length.",
+            "business": [
+                'If you want to join a trend, speed matters more than length. This reel was kept to eight seconds so it could go out quickly while people were still talking about the trend.',
+                'Linking a global trend to a place your customers know makes the piece both familiar and surprising, and that is what gets attention.',
+                'The setting is real footage of the location. The figures are 3D models tracked into it, so they keep their place and scale as the camera moves.',
+            ],
+            "faq": [
+                ('What does the reel show?', 'Two giant Labubu-style figures, one pink and one green, standing with gift boxes and balloons at the entrance of Avenues Mall in Muscat.'),
+                ('Are the giant figures real?', 'No. They are 3D models tracked into the real footage, so they keep their place and scale as the camera moves.'),
+                ('Why is the reel only eight seconds long?', 'It is short enough to watch several times, and it was built to be posted while the trend was still at its peak. With trends, speed matters more than length.'),
+                ('Why link a global trend to a local place?', 'A reel that links a global trend to a place people in Muscat know gets attention because it is both familiar and surprising.'),
+            ],
         },
         "ar": {
             "name": "أفنيوز مول، ترند لابوبو",
@@ -137,6 +194,17 @@ CASES = [
                 "مدة الريل ثماني ثوانٍ: قصير بما يكفي ليُشاهَد عدة مرات، وصُنع ليُنشر والترند في ذروته.",
             ],
             "why": "الترندات تتحرك بسرعة على إنستغرام وتيك توك. الريل الذي يربط ترندًا عالميًا بمكان يعرفه الناس في مسقط يجذب الانتباه لأنه مألوف ومفاجئ في الوقت نفسه، والسرعة هنا أهم من الطول.",
+            "business": [
+                'إذا أردت مواكبة ترند، فالسرعة أهم من الطول. اقتصر هذا الريل على ثماني ثوانٍ ليُنشر بسرعة بينما كان الناس يتحدثون عن الترند.',
+                'ربط ترند عالمي بمكان يعرفه عملاؤك يجعل العمل مألوفًا ومفاجئًا في الوقت نفسه، وهذا ما يجذب الانتباه.',
+                'المشهد لقطات حقيقية للموقع. أما المجسمان فنماذج ثلاثية الأبعاد مُتتبَّعة داخلها، فيحافظان على مكانهما وحجمهما مع حركة الكاميرا.',
+            ],
+            "faq": [
+                ('ماذا يُظهر الريل؟', 'مجسمين عملاقين على طراز لابوبو، أحدهما وردي والآخر أخضر، يقفان مع صناديق الهدايا والبالونات عند مدخل أفنيوز مول في مسقط.'),
+                ('هل المجسمان العملاقان حقيقيان؟', 'لا. هما نموذجان ثلاثيا الأبعاد مُتتبَّعان داخل اللقطات الحقيقية، فيحافظان على مكانهما وحجمهما مع حركة الكاميرا.'),
+                ('لماذا مدة الريل ثماني ثوانٍ فقط؟', 'لأنه قصير بما يكفي ليُشاهَد عدة مرات، وصُنع ليُنشر والترند في ذروته. مع الترندات، السرعة أهم من الطول.'),
+                ('لماذا يُربط ترند عالمي بمكان محلي؟', 'الريل الذي يربط ترندًا عالميًا بمكان يعرفه الناس في مسقط يجذب الانتباه لأنه مألوف ومفاجئ في الوقت نفسه.'),
+            ],
         },
     },
 ]
@@ -147,6 +215,7 @@ UI = {
         "eyebrow": "Case study", "client": "Client", "format": "Format", "services": "Services",
         "format_v": "Vertical video, 9:16", "seconds": "{n} seconds",
         "watch": "Watch the work", "made_h2": "What we made", "why_h2": "Why it works",
+        "business_h2": "What this means for your business",
         "brief_h2": "The idea", "results_h2": "Results", "quote_h2": "What the client says",
         "combined_h2": "Combined campaign results",
         "combined_scope": "These are io2's combined totals across client ad accounts, not the results of this case study.",
@@ -156,6 +225,11 @@ UI = {
             ("Shoot", "Real footage of the location, filmed with the CGI or hologram in mind."),
             ("Build", "3D elements modelled, lit and tracked to the camera so they belong in the scene."),
             ("Finish", "Edited for vertical platforms, with versions for Instagram, TikTok and Snapchat."),
+        ],
+        "faq_h2": 'Questions about this case study',
+        "faq_common": [
+            ('Are the combined campaign results on this page from this case study?', "No. They are io2's combined totals across client ad accounts, not the results of this case study."),
+            ('How do I start a piece like this with io2?', 'Book a <a href="/#consultation">free 30-minute consultation</a> and tell us about your launch, season or campaign. We reply in Arabic or English. Pieces like this are part of our <a href="/services/content-production/">content production service</a>.'),
         ],
         "more_h2": "Related case studies", "all": "All case studies", "read": "Read the case study",
         "cta_h2": "Want a piece like this?",
@@ -186,6 +260,7 @@ UI = {
         "eyebrow": "دراسة حالة", "client": "العميل", "format": "الصيغة", "services": "الخدمات",
         "format_v": "فيديو عمودي، 9:16", "seconds": "{n} ثانية",
         "watch": "شاهد العمل", "made_h2": "ماذا صنعنا", "why_h2": "لماذا ينجح",
+        "business_h2": "ماذا يعني هذا لنشاطك التجاري",
         "brief_h2": "الفكرة", "results_h2": "النتائج", "quote_h2": "ماذا يقول العميل",
         "combined_h2": "نتائج الحملات المجمّعة",
         "combined_scope": "هذه إجماليات io2 المجمّعة عبر حسابات إعلانات العملاء، وليست نتائج دراسة الحالة هذه.",
@@ -195,6 +270,11 @@ UI = {
             ("التصوير", "لقطات حقيقية للموقع، تُصوَّر مع مراعاة عناصر CGI أو الهولوغرام."),
             ("البناء", "عناصر ثلاثية الأبعاد تُصمَّم وتُضاء وتُتبَّع مع الكاميرا لتبدو جزءًا من المشهد."),
             ("الإنهاء", "مونتاج للمنصات العمودية، بنسخ لإنستغرام وتيك توك وسناب شات."),
+        ],
+        "faq_h2": 'أسئلة عن دراسة الحالة هذه',
+        "faq_common": [
+            ('هل نتائج الحملات المجمّعة في هذه الصفحة هي نتائج دراسة الحالة هذه؟', 'لا. هي إجماليات io2 المجمّعة عبر حسابات إعلانات العملاء، وليست نتائج دراسة الحالة هذه.'),
+            ('كيف أبدأ عملًا مثل هذا مع io2؟', 'احجز <a href="/ar/#consultation">استشارة مجانية مدتها 30 دقيقة</a> وحدّثنا عن إطلاقك أو موسمك أو حملتك. نرد بالعربية أو الإنجليزية. هذا النوع من الأعمال جزء من <a href="/ar/services/content-production/">خدمة صناعة المحتوى</a>.'),
         ],
         "more_h2": "دراسات حالة ذات صلة", "all": "كل دراسات الحالة", "read": "اقرأ دراسة الحالة",
         "cta_h2": "تريد عملًا مثل هذا؟",
