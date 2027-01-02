@@ -76,6 +76,9 @@ Bilingual articles in `tools/insights_data.py` (one entry = an English and an Ar
 ## Listings and reviews
 `marketing/listings-kit.md`: profile copy (EN + AR), the list of directories, a roundup pitch and review-request messages. Note: GitHub Pages also serves this file publicly.
 
+## Email address and Cloudflare
+Cloudflare's Email Address Obfuscation rewrites every visible email into a `/cdn-cgi/l/email-protection` link, which is a 404 for crawlers and hides the address from them. The `<!--email_off-->` ... `<!--/email_off-->` comments around each page's body (`index.html`, `404.html`, `tools/build_services.py`) turn that off. Keep them, and don't minify them away.
+
 ## www redirect (one hop)
 `http://www.io2.agency` currently takes two hops (http://www → https://www → https://io2.agency). This is set in the DNS/CDN (Cloudflare), not in this repo. In Cloudflare → Rules → Redirect Rules, add a Single Redirect: *When hostname equals `www.io2.agency`* → *Dynamic* `concat("https://io2.agency", http.request.uri.path)`, status 301, preserve query string. If "Always Use HTTPS" still fires first for `http://www`, turn it off and add a second rule for `http://io2.agency` → `https://io2.agency` (same expression). Check with `curl -sIL http://www.io2.agency/`: there should be one 301, then 200.
 
