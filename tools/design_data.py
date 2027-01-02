@@ -1,9 +1,10 @@
 """Design section (EN + AR): brand identity and campaign design projects, a click-through image gallery,
 and a scrolling strip of logos in the same style as the clients section.
 Images are made by tools/design_images.py from ../io2 portfolio/design/<slug>/NN.jpg into assets/design/
-(<slug>/cover.webp, <slug>/NN.webp, logos/<slug>.webp). Run that script before tools/build.sh: the build reads the logo sizes."""
-import re
+(<slug>/cover.webp, <slug>/NN.webp, their -480 / -720 copies, logos/<slug>.webp). Run that script before tools/build.sh: the build reads the image sizes."""
+import os, re
 from html import escape
+from PIL import Image
 from clients_data import logo_rows
 
 TAGS = {
@@ -113,6 +114,16 @@ ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-
 PREVIEW = 3  # projects shown on the home page; the rest are on /design/
 
 
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'assets')
+
+
+def srcset(name, prefix):
+    """srcset for assets/<name>.webp: its -480 and -720 copies when they exist, then the file itself at its real width."""
+    out = [f'{prefix}{name}-{w}.webp {w}w' for w in (480, 720) if os.path.exists(f'{ROOT}/{name}-{w}.webp')]
+    with Image.open(f'{ROOT}/{name}.webp') as im:
+        return ', '.join(out + [f'{prefix}{name}.webp {im.width}w'])
+
+
 def render(d, prefix="assets/", page=False):
     """Home page (page=False): heading, first PREVIEW projects and a link to the design page.
     Design page (page=True, under its own hero): every project, no heading."""
@@ -123,9 +134,10 @@ def render(d, prefix="assets/", page=False):
         assert re.fullmatch(r'[a-z0-9-]+', slug)  # data-images is split on spaces
         title = escape((en, ar)[i])
         srcs = ' '.join(f'{prefix}design/{slug}/{k:02d}.webp' for k in range(1, len(imgs) + 1))
+        sets = ' | '.join(srcset(f'design/{slug}/{k:02d}', prefix) for k in range(1, len(imgs) + 1))
         cards.append(f'''      <li class="design__item">
-        <button type="button" class="design__card" data-images="{srcs}" data-title="{title}" data-credit="{d["by"]}: {escape(GALLERY_CREDIT.get(slug, CREDIT)[i])}" aria-label="{d["open"]}: {title}">
-          <img class="design__img" src="{prefix}design/{slug}/cover.webp" alt="{title}, {TAGS[tag][i]}" width="900" height="506" loading="lazy" decoding="async">
+        <button type="button" class="design__card" data-images="{srcs}" data-srcsets="{sets}" data-title="{title}" data-credit="{d["by"]}: {escape(GALLERY_CREDIT.get(slug, CREDIT)[i])}" aria-label="{d["open"]}: {title}">
+          <img class="design__img" src="{prefix}design/{slug}/cover.webp" srcset="{srcset(f"design/{slug}/cover", prefix)}" sizes="(min-width: 1101px) 31vw, (min-width: 681px) 46vw, 92vw" alt="{title}, {TAGS[tag][i]}" width="900" height="506" loading="lazy" decoding="async">
           <span class="design__meta"><span class="mono design__tag">{TAGS[tag][i]} · {len(imgs)}</span><span class="design__title">{title}</span><span class="design__by">{credit}</span></span>
         </button>
       </li>''')
@@ -150,7 +162,7 @@ def render(d, prefix="assets/", page=False):
   </div>
   <dialog class="vbox gbox" aria-label="{d["label"]}">
     <div class="vbox__frame">
-      <img class="gbox__img" alt="">
+      <img class="gbox__img" sizes="(max-width: 680px) 92vw, min(1400px, calc(100vw - 150px))" alt="">
       <p class="vbox__title"><span class="gbox__title"></span> <span class="gbox__count mono" dir="ltr"></span><br><span class="gbox__by">{credit}</span></p>
     </div>
     <button type="button" class="vbox__close" aria-label="{d["close"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>

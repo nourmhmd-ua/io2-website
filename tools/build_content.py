@@ -110,7 +110,8 @@ def case_page(lang, c):
            "mainEntityOfPage": url, "video": videos,
            "about": [svc_ref(lang, k) for k in c["services"]],
            "mentions": [AGENCY] + ([{"@type": "Organization", "name": c["client"][i]}] if c["client"] else [])}
-    graph = [art, crumbs_schema(trail)]
+    faq = p["faq"] + u["faq_common"]
+    graph = [art, crumbs_schema(trail), faq_schema(faq)]
     if c.get("quote"):
         q = c["quote"]
         graph.append(review_schema({"name": q["name"], "company": c["client"][0] if c["client"] else None, "en": q["en"], "ar": q.get("ar")}, lang))
@@ -131,6 +132,7 @@ def case_page(lang, c):
         <figcaption>{n[i]}</figcaption>
       </figure>''' for v, _, n in c["videos"])
     made = '\n'.join(f'      <p>{x}</p>' for x in p["made"])
+    business = '\n'.join(f'        <li>{x}</li>' for x in p["business"])
     brief = f'\n      <h2>{u["brief_h2"]}</h2>\n      <p>{c["brief"][lang]}</p>' if c.get("brief") else ''
     results = ''
     if c.get("results"):
@@ -176,6 +178,10 @@ def case_page(lang, c):
 {made}
       <h2>{u["why_h2"]}</h2>
       <p>{p["why"]}</p>
+      <h2>{u["business_h2"]}</h2>
+      <ul>
+{business}
+      </ul>
     </div>
   </div>
 </section>
@@ -193,6 +199,8 @@ def case_page(lang, c):
     </ol>
   </div>
 </section>
+
+{faq_section(u["faq_h2"], faq)}
 
 {cta(lang, u["cta_h2"], u["cta_p"], "case-" + c["slug"], f'{chr(10)}      <a href="{svc_path(lang, "content")}" class="sp-cta__wa">{u["service_link"]}</a>')}
 

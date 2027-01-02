@@ -790,18 +790,23 @@
     const title = $(".gbox__title", box);
     const count = $(".gbox__count", box);
     const by = $(".gbox__by", box);
-    img.addEventListener("load", () => img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight)); // slides are 960 to 1400 px wide: CSS shows them all at the same size
+    img.addEventListener("load", () => img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight)); // slides are 720 to 1400 px wide: CSS shows them all at the same size
     let images = [];
+    let sets = [];
+    const load = (el, i) => { el.srcset = sets[i] || ""; el.src = images[i]; }; // srcset: phones get the 480 or 720 px copy
     let current = 0;
     const show = (i) => {
       current = (i + images.length) % images.length;
-      img.src = images[current];
+      load(img, current);
       count.textContent = `${current + 1} / ${images.length}`;
       img.alt = `${title.textContent} ${count.textContent}`;
-      new Image().src = images[(current + 1) % images.length]; // warm the next image so stepping feels instant
+      const next = new Image();
+      next.sizes = img.sizes;
+      load(next, (current + 1) % images.length); // warm the next image so stepping feels instant
     };
     $$(".design__card", sec).forEach((c) => c.addEventListener("click", () => {
       images = c.dataset.images.split(" ");
+      sets = (c.dataset.srcsets || "").split(" | ");
       if (typeof box.showModal !== "function") { window.open(images[0], "_blank", "noopener"); return; }
       title.textContent = c.dataset.title;
       by.textContent = c.dataset.credit;
@@ -811,7 +816,7 @@
       trackEvent("design_view", { project_title: c.dataset.title });
     }));
     const close = () => { if (box.open) box.close(); };
-    box.addEventListener("close", () => { img.removeAttribute("src"); if (lenis) lenis.start(); });
+    box.addEventListener("close", () => { img.removeAttribute("src"); img.removeAttribute("srcset"); if (lenis) lenis.start(); });
     box.addEventListener("click", (e) => { if (e.target === box) close(); });
     $(".vbox__close", box).addEventListener("click", close);
     $(".vbox__step--prev", box).addEventListener("click", () => show(current - 1));

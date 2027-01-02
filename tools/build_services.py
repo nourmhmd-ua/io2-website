@@ -192,6 +192,30 @@ def insights_section(lang, key):
 '''
 
 
+def cases_section(lang, key):
+    """Case studies from tools/cases_data.py made with this service (its key in "services")."""
+    import build_content as bc  # lazy: build_content imports this module
+    import cases_data as cd
+    cases = [c for c in cd.CASES if key in c['services']]
+    if not cases:
+        return ''
+    u = cd.UI[lang]
+    cards = '\n'.join(bc.case_card(lang, c, full=True) for c in cases)
+    return f'''
+<section class="case-more" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head sp-rel__head">
+      <h2 class="h2">{u["more_h2"]}</h2>
+      <a class="sp-rel__all" href="{bc.work_path(lang)}">{u["all"]} {ARROW}</a>
+    </div>
+    <ul class="case-grid">
+{cards}
+    </ul>
+  </div>
+</section>
+'''
+
+
 def tail(foot):
     return f'''{foot}
 
@@ -304,7 +328,7 @@ def service_page(lang, key, i):
 </section>
 
 {faq_section(u["faq_h2"], p["faq"], ("04", u["faq_eyebrow"]))}
-{insights_section(lang, key)}
+{cases_section(lang, key)}{insights_section(lang, key)}
 {cta_band(lang, u, p["name"], key)}
 
 <section class="services sp-rel" data-theme="light">

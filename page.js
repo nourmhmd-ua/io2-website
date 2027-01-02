@@ -119,18 +119,23 @@
   const gbox = $(".design .gbox");
   if (gbox) {
     const img = $(".gbox__img", gbox), title = $(".gbox__title", gbox), count = $(".gbox__count", gbox), by = $(".gbox__by", gbox);
-    img.addEventListener("load", () => img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight)); // slides are 960 to 1400 px wide: CSS shows them all at the same size
+    img.addEventListener("load", () => img.style.setProperty("--ar", img.naturalWidth / img.naturalHeight)); // slides are 720 to 1400 px wide: CSS shows them all at the same size
     let images = [];
+    let sets = [];
+    const load = (el, i) => { el.srcset = sets[i] || ""; el.src = images[i]; }; // srcset: phones get the 480 or 720 px copy
     let current = 0;
     const show = (i) => {
       current = (i + images.length) % images.length;
-      img.src = images[current];
+      load(img, current);
       count.textContent = `${current + 1} / ${images.length}`;
       img.alt = `${title.textContent} ${count.textContent}`;
-      new Image().src = images[(current + 1) % images.length];
+      const next = new Image();
+      next.sizes = img.sizes;
+      load(next, (current + 1) % images.length);
     };
     $$(".design__card").forEach((c) => c.addEventListener("click", () => {
       images = c.dataset.images.split(" ");
+      sets = (c.dataset.srcsets || "").split(" | ");
       if (typeof gbox.showModal !== "function") { window.open(images[0], "_blank", "noopener"); return; }
       title.textContent = c.dataset.title;
       by.textContent = c.dataset.credit;
@@ -139,7 +144,7 @@
       trackEvent("design_view", { project_title: c.dataset.title });
     }));
     const close = () => { if (gbox.open) gbox.close(); };
-    gbox.addEventListener("close", () => img.removeAttribute("src"));
+    gbox.addEventListener("close", () => { img.removeAttribute("src"); img.removeAttribute("srcset"); });
     gbox.addEventListener("click", (e) => { if (e.target === gbox) close(); });
     $(".vbox__close", gbox).addEventListener("click", close);
     $(".vbox__step--prev", gbox).addEventListener("click", () => show(current - 1));
