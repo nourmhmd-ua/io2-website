@@ -1,14 +1,13 @@
-"""Keep photos under 100 KB. save_webp() picks the widest step that still looks good inside the limit:
+"""Keep photos under 80 KB. save_webp() picks the widest step that still looks good inside the limit:
 full width, then 1200, 1080 and 960 px, at quality 60 to 80. A very detailed photo that needs less than quality 60 at 960 px
 is saved at 960 px with the best quality that fits; below quality 40 it goes to 840 or 720 px instead.
-Used by design_images.py (gallery slides and covers, with the lower PHOTO_LIMIT) and work_videos.sh (posters).
+Used by design_images.py (gallery slides and covers) and work_videos.sh (posters).
 save_steps() also writes the smaller copies that srcset offers to phones: <name>-480.webp and <name>-720.webp.
 Shrink existing files that are over the limit, in place:  python3 tools/image_budget.py <file.webp> ..."""
 import io, os, sys
 from PIL import Image
 
-LIMIT = 99_000  # bytes
-PHOTO_LIMIT = 79_000  # design gallery: every file under 80 KB
+LIMIT = 79_000  # bytes
 STEPS = (1200, 1080, 960)
 TIGHT = (840, 720)  # only when 960 px would need less than quality FAIR
 FAIR, GOOD, BEST = 40, 60, 80
@@ -49,7 +48,7 @@ def save_webp(im, path, best=BEST, limit=LIMIT):
     return step.size, fit[0], len(fit[1])
 
 
-def save_steps(im, path, widths=(480, 720), best=BEST, limit=PHOTO_LIMIT):
+def save_steps(im, path, widths=(480, 720), best=BEST, limit=LIMIT):
     """save_webp() plus one smaller copy per width below the final one, named <path without .webp>-<width>.webp."""
     done = save_webp(im, path, best, limit)
     for w in (w for w in widths if w < done[0][0]):
